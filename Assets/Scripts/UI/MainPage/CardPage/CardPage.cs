@@ -22,13 +22,14 @@ public class CardPage : MonoBehaviour
     void Awake()
     {
         pageSwitcher = GetComponent<PageSwitcher>();
-        pageSwitcher.SwitchToPage(0);
 
         pageSwitcher.OnSwitchComplete += OnSubPageSwitch;
         deckPanel.OnCardSelected += detailPanel.ShowCardDetail;
         editButton.OnClick += Edit;
         SaveButton.OnClick += Save;
     }
+
+    void Start() => pageSwitcher.SwitchToPage(0);
 
     void OnDestroy()
     {

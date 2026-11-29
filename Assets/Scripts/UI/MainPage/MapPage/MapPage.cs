@@ -4,14 +4,11 @@ using UnityEngine.UI;
 public class MapPage : MonoBehaviour
 {
     [SerializeField] WorldDef world;
-
-    [SerializeField] Image mapImage;
-
     [SerializeField] MapView mapView;
     [SerializeField] MapNodeLayer mapNodeLayer;
     [SerializeField] MapCursor mapCursor;
-
-    int _token;
+    [SerializeField] StageInfoPanel stageInfoPanel;
+    [SerializeField] Vector2 focusOffset = default;
 
     void Start()
     {
@@ -27,7 +24,7 @@ public class MapPage : MonoBehaviour
 
     void LoadMap()
     {
-        if (world == null || mapView == null || mapImage == null || mapNodeLayer == null)
+        if (world == null || mapView == null || mapNodeLayer == null)
         {
             Debug.LogError("[MapPage] 引用未配齐");
             return;
@@ -39,30 +36,17 @@ public class MapPage : MonoBehaviour
         }
 
         RegionDef region = world.regions[0];
-        string mapPic = region.bgKey;
-
-        // 加载底图
-        int token = ++_token;
-        GameAssets.Sprites.Request(mapPic, sprite =>
-        {
-            if (token != _token) return;
-            if (sprite == null)
-            {
-                Debug.LogError($"[MapPage] 底图加载失败: {mapPic}");
-                return;
-            }
-
-            mapImage.sprite = sprite;
-            mapView.SetMapSize(sprite.rect.size);
-
-            mapNodeLayer.Build(region, sprite.rect.size);
-        });
+        mapView.LoadMap(region.bgKey, () => mapNodeLayer.Build(region, mapView.MapSize));
     }
 
+    // pos是某一点在地图未缩放时的坐标（相对于地图中心），与视窗无关
     void OnNodeClick(LevelNodeDef def, Vector2 pos)
     {
         Debug.Log($"[MapPage] 点击节点: {def.levelId}");
-        mapView.SetFocus(pos);
+        mapView.SetFocus(pos, focusOffset);
         mapCursor.EnableCursor(pos);
+
+        NodeInfo info = new NodeInfo(def, mapView.MapSize, pos, "Card001");
+        stageInfoPanel.ShowNodeInfo(info);
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class MapView : MonoBehaviour,
     [Header("引用")]
     [SerializeField] RectTransform mapRoot;      // 被拖动/缩放的地图层
     [SerializeField] RectTransform viewport;     // 裁剪窗口，留空=自己
+    [SerializeField] Image mapImage;             // 地图底图
 
     [Header("缩放")]
     [SerializeField] float zoomSpeed = 10f;   // 缩放速度，越大越快，8~14
@@ -56,12 +58,15 @@ public class MapView : MonoBehaviour,
     int _clickBlockedFrame = -1;
     float _appliedScale;
     Vector2 _appliedPos;
+    int _loadToken;
 
     // ---------------- 属性 ----------------
     public bool  IsReady => _mapSize.x > 0f && _mapSize.y > 0f;
     public float Scale   => _scale;
     /// <summary>本帧是否为"刚拖完"，节点点击应据此忽略。</summary>
     public bool ClickBlocked => Time.frameCount == _clickBlockedFrame;
+    public Vector2 MapSize => _mapSize;
+    public Sprite MapSprite => mapImage.sprite;
 
     // ---------------- 生命周期 ----------------
 
@@ -98,20 +103,6 @@ public class MapView : MonoBehaviour,
             _scale = Mathf.Lerp(_scale, _targetScale, k);
             if (Mathf.Abs(_scale - _targetScale) < 0.0005f) _scale = _targetScale;
         }
-
-        // // 位移逼近（拖动时跳过，直接跟手）
-        // if (!_dragging)
-        // {
-        //     if ((_pos - _targetPos).sqrMagnitude > 0.01f)
-        //     {
-        //         float k = 1f - Mathf.Exp(-focusSpeed * dt);
-        //         _pos = Vector2.Lerp(_pos, _targetPos, k);
-        //     }
-        //     else
-        //     {
-        //         _pos = _targetPos;
-        //     }
-        // }
 
         if (!_dragging)
         {
@@ -151,6 +142,20 @@ public class MapView : MonoBehaviour,
     }
 
     // ---------------- 对外 ----------------
+    public void LoadMap(string key, Action onLoaded = null)
+    {
+        int token = ++_loadToken;
+        GameAssets.Sprites.Request(key, s =>
+        {
+            if (token != _loadToken) return; // 被更新的 LoadMap 顶掉
+            if (s == null) { Debug.LogError($"[MapView] 底图加载失败: {key}"); return; }
+
+            mapImage.sprite = s;
+            SetMapSize(s.rect.size);
+            onLoaded?.Invoke();
+        });
+    }
+
     // mapLocalPos是某一点在地图上的坐标（相对于地图中心），与视窗无关
     public void SetFocus(Vector2 mapLocalPos, Vector2 screenOffset = default)
     {
@@ -164,15 +169,6 @@ public class MapView : MonoBehaviour,
         _targetPos   = ClampPos(-mapLocalPos * focusScale + screenOffset, focusScale);
     }
 
-    public void SetMapSize(Vector2 size)
-    {
-        if (size.x <= 0f || size.y <= 0f) { Debug.LogError("[MapView] mapSize 无效"); return; }
-        _mapSize = size;
-        mapRoot.sizeDelta = size;
-        RefreshRange();
-        SnapTo(_minScale, Vector2.zero);     // 初始状态不播动画
-    }
-
     [ContextMenu("Reset View")] // Inspector 菜单
     public void ResetView()
     {
@@ -182,6 +178,14 @@ public class MapView : MonoBehaviour,
     }
 
     // ---------------- 缩放与边界 ----------------
+    void SetMapSize(Vector2 size)
+    {
+        if (size.x <= 0f || size.y <= 0f) { Debug.LogError("[MapView] mapSize 无效"); return; }
+        _mapSize = size;
+        mapRoot.sizeDelta = size;
+        RefreshRange();
+        SnapTo(_minScale, Vector2.zero);     // 初始状态不播动画
+    }
 
     /// <summary>最小缩放：保证底图刚好铺满视口（cover）。</summary>
     float GetCoverScale()

@@ -65,22 +65,23 @@ public class PageSwitcher : MonoBehaviour
         foreach(var page in _pages) {
             page.Reset();
         }
-
-        SwitchToPage(defaultPageIndex, false);
     }
+
+    void Start() => SwitchToPage(defaultPageIndex, false);
 
     public void SwitchToPage(int index, bool animate = true)
     {
+        if (_pages == null || index < 0 || index >= _pages.Length) return;
+        if (index == _index) return;
+
         if (!useBlackMask)
             DoSwitch(index, animate);
         else
             DoBlackMaskSwitch(index, animate);
     }
 
-    public void DoBlackMaskSwitch(int index, bool animate = true)
+    void DoBlackMaskSwitch(int index, bool animate = true)
     {
-        if (index >= _pages.Length || index < 0) return;
-        if (index == _index) return;
         if (blackMask == null) { DoSwitch(index, animate); return; }
 
         // 无动画 / 首次进入 → 直接硬切，交给 DoSwitch
@@ -107,10 +108,8 @@ public class PageSwitcher : MonoBehaviour
         _seq.OnComplete(() => { blackMask.raycastTarget = false; _seq = null; });
     }
 
-    public void DoSwitch(int index, bool animate = true)
+    void DoSwitch(int index, bool animate = true)
     {
-        if (index >= _pages.Length || index < 0) return;
-        if (index == _index) return;
         var next = _pages[index];
 
         if (animate) AnimateSwitch(next);
