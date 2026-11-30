@@ -16,6 +16,9 @@ MonoBehaviour:
   bgKey: Map_Grasa
   nodes:
   - levelId: Grasa_01
+    displayName: "\u4E2D\u592E\u57CE\u5E02"
+    TaskName: "\u4E2D\u592E\u57CE\u5E02 \xB7 \u4FDD\u536B\u6218"
     level: 1
-    State: 1
     normalizedPos: {x: 0.4952637, y: 0.6432617}
+    rewardCardCode: Card001
+    unlockRequires: []

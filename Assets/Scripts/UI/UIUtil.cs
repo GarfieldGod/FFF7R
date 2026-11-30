@@ -9,7 +9,7 @@ public static class UIUtils
     {
         if (target == null) return;
 
-        if (duration > 0) { target.DOKill(); target.DOFade(a, duration); }
+        if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
         else
         {
             var c = target.color;
@@ -22,7 +22,7 @@ public static class UIUtils
     {
         if (target == null) return;
 
-        if (duration > 0) { target.DOKill(); target.DOFade(a, duration); }
+        if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
         else target.alpha = a;
     }
 
@@ -30,7 +30,7 @@ public static class UIUtils
     {
         if (target == null) return;
 
-        if (duration > 0) { target.DOKill(); target.DOFade(a, duration); }
+        if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
         else target.alpha = a;
     }
 
@@ -38,7 +38,7 @@ public static class UIUtils
     {
         if (target == null) return;
 
-        if (duration > 0) { target.DOKill(); target.DOColor(targetColor, duration); }
+        if (duration > 0) { target.DOKill(); target.DOColor(targetColor, duration).SetLink(target.gameObject); }
         else target.color = targetColor;
     }
 
@@ -46,7 +46,35 @@ public static class UIUtils
     {
         if (target == null) return;
 
-        if (duration > 0) { target.DOKill(); target.DOColor(targetColor, duration); }
+        if (duration > 0) { target.DOKill(); target.DOColor(targetColor, duration).SetLink(target.gameObject); }
         else target.color = targetColor;
+    }
+
+    public static void SetAnchorPos(this RectTransform target, Vector3 targetPos, float duration = 0)
+    {
+        if (target == null) return;
+
+        if (duration > 0) { target.DOKill(); target.DOAnchorPos(targetPos, duration).SetLink(target.gameObject); }
+        else target.anchoredPosition = targetPos;
+    }
+
+    const string LEVEL_NODE_ICON_PREFIX = "U_Icon_Minigame_Rank";
+    const string LEVEL_NODE_ICON_AVAILABLE_SUFFIX = "_00";
+    const string LEVEL_NODE_ICON_FINISHED_SUFFIX = "_01";
+
+    public static string LevelToIcon(int level, MapNodeState state = MapNodeState.Available)
+    {
+        if (level <= 0 || level > Defs.MaxLevel) return null;
+        return LEVEL_NODE_ICON_PREFIX +
+            level.ToString() +
+            (state == MapNodeState.Available ? LEVEL_NODE_ICON_AVAILABLE_SUFFIX : LEVEL_NODE_ICON_FINISHED_SUFFIX);
+    }
+
+    public static void SetActive(this CanvasGroup target, bool active)
+    {
+        if (target == null) return;
+
+        target.blocksRaycasts = active;
+        target.interactable = active;
     }
 }

@@ -8,53 +8,54 @@ using UnityEngine.UI;
 
 public enum MapNodeState { Locked, Available, Finished }
 
-[RequireComponent(typeof(Image))]
+[RequireComponent(typeof(CanvasGroup))]
 public class MapNodeView : MonoBehaviour, IPointerClickHandler
 {
-    static readonly string LEVEL_NODE_ICON_AVAILABLE_PATH = "_00";
-    static readonly string LEVEL_NODE_ICON_FINISHED_PATH = "_01";
-
+    [SerializeField] Image _iconImage;
     [SerializeField] float _baseAlpha = 1f;
     [SerializeField] float _fadeInTime = 0.5f;
 
-    [SerializeField] List<string> levelNodeIcons = new List<string>();
-    Image _iconImage;
+    CanvasGroup _canvasGroup;
     int _token = 0;
 
     bool _ready;
-    LevelNodeDef _def;
-    MapNodeState _state;
-    MapView _mapView;
-    Action<LevelNodeDef> _onClick;
+    NodeInfo _context;
+
+    public MapNodeState State => _context.State;
+    public LevelNodeDef Def => _context.Def;
+    public event Action<NodeInfo> OnClicked; 
 
     void Awake()
     {
-        _iconImage = GetComponent<Image>();
-
-        UIUtils.SetAlpha(_iconImage, 0);
+        _canvasGroup = GetComponent<CanvasGroup>();
+        _canvasGroup.SetAlpha(0);
+        _canvasGroup.SetActive(false);
     }
 
-    public void Bind(LevelNodeDef def, MapNodeState state, MapView mapView, Action<LevelNodeDef> onClick)
+    public void Bind(NodeInfo context)
     {
-        if (state == MapNodeState.Locked) return;
-        _def = def;
-        _state = state;
-        _mapView = mapView;
-        _onClick = onClick;
+        _context = context;
+        Flush();
+    }
 
-        if (levelNodeIcons.Count == 0)
-        {
-            Debug.LogError("levelNodeIcons is empty");
+    public void SetState(MapNodeState state)
+    {
+        if (_context.Def == null || _context.State == state) return;
+        _context = new NodeInfo(_context.Def, state, _context.PosOnMap);
+        Bind(_context);
+    }
+
+    void Flush()
+    {
+        if (_context.Def == null) return;
+
+        int level = _context.Def.level;
+        MapNodeState state = _context.State;
+        string iconName = UIUtils.LevelToIcon(level, state);
+        if (iconName == null) {
+            Debug.LogError($"[MapNodeView] 图标加载失败: {level}, {state}", this);
             return;
-        }
-
-        // 加载图标
-        bool invalid = def.level < 0 || def.level >= levelNodeIcons.Count;
-        if (invalid) Debug.LogError("Invalid level " + def.level);
-
-        int level = invalid ? 0 : def.level;
-        string iconName = levelNodeIcons[level] + 
-            (state == MapNodeState.Available ? LEVEL_NODE_ICON_AVAILABLE_PATH : LEVEL_NODE_ICON_FINISHED_PATH);
+        };
 
         int token = ++_token;
         GameAssets.Sprites.Request(iconName, (s) =>
@@ -70,21 +71,23 @@ public class MapNodeView : MonoBehaviour, IPointerClickHandler
 
             _iconImage.sprite = s;
             _ready = true;
-            FadeIn();
+            FlushVisible();
         });
     }
 
-    void FadeIn()
+    void FlushVisible()
     {
-        _iconImage.DOKill();
-        _iconImage.DOFade(_baseAlpha, _fadeInTime).SetEase(Ease.OutQuad).SetLink(gameObject);
+        bool valid = _ready && _context.State != MapNodeState.Locked;
+        _canvasGroup.SetAlpha(valid ? _baseAlpha : 0, valid ? _fadeInTime : 0);
+        _canvasGroup.SetActive(valid);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!_ready || _def == null) return;
-        if (_state == MapNodeState.Locked) return;
+        if (!_ready || _context.Def == null) return;
+        if (_context.State == MapNodeState.Locked) return;
 
-        _onClick?.Invoke(_def);
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        OnClicked?.Invoke(_context);
     }
 }

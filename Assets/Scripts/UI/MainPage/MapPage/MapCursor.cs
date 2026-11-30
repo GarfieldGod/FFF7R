@@ -40,6 +40,7 @@ public class MapCursor : MonoBehaviour
     [SerializeField] float effectOutsideFadeOutTime = 0.5f;
 
     RectTransform _rect;
+    Sequence _seq;
 
     void Awake()
     {
@@ -72,7 +73,6 @@ public class MapCursor : MonoBehaviour
           .SetLink(gameObject);
     }
 
-    Sequence _seq;
     void StartEffect()
     {
         _seq?.Kill();
@@ -110,10 +110,7 @@ public class MapCursor : MonoBehaviour
         cursorImageRotInside.rectTransform.DOPlay();
         cursorImageRotOutside.rectTransform.DOPlay();
 
-        cursorEffectInside.DOPlay();
-        cursorEffectOutside.DOPlay();
-        cursorEffectInside.rectTransform.DOPlay();
-        cursorEffectOutside.rectTransform.DOPlay();
+        _seq?.Play();
     }
 
     public void DisableCursor()
@@ -124,9 +121,6 @@ public class MapCursor : MonoBehaviour
         cursorImageRotInside.rectTransform.DOPause();
         cursorImageRotOutside.rectTransform.DOPause();
 
-        cursorEffectInside.DOPause();
-        cursorEffectOutside.DOPause();
-        cursorEffectInside.rectTransform.DOPause();
-        cursorEffectOutside.rectTransform.DOPause();
+        _seq?.Pause();
     }
 }

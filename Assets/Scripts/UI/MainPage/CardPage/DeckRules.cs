@@ -13,7 +13,7 @@ public static class DeckRules
 
     public static int MaxCount(this string cardCode)
     {
-        if (!App.VerifyCadeCode(cardCode)) return 0;
+        if (!App.VerifyCardCode(cardCode)) return 0;
         return App.Cards.Get(cardCode).MaxCount();
     }
 

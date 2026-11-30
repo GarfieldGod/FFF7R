@@ -17,6 +17,14 @@ public class MapPage : MonoBehaviour
         mapNodeLayer.NodeClicked += OnNodeClick;
     }
 
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(1))
+        {
+            Unfocus();
+        }
+    }
+
     void OnDestroy()
     {
         mapNodeLayer.NodeClicked -= OnNodeClick;
@@ -40,13 +48,18 @@ public class MapPage : MonoBehaviour
     }
 
     // pos是某一点在地图未缩放时的坐标（相对于地图中心），与视窗无关
-    void OnNodeClick(LevelNodeDef def, Vector2 pos)
-    {
-        Debug.Log($"[MapPage] 点击节点: {def.levelId}");
-        mapView.SetFocus(pos, focusOffset);
-        mapCursor.EnableCursor(pos);
+    void OnNodeClick(NodeInfo info) => Focus(info);
 
-        NodeInfo info = new NodeInfo(def, mapView.MapSize, pos, "Card001");
-        stageInfoPanel.ShowNodeInfo(info);
+    void Focus(NodeInfo info)
+    {
+        stageInfoPanel.Show(info);
+        mapView.SetFocus(info.PosOnMap, focusOffset);
+        mapCursor.EnableCursor(info.PosOnMap);
+    }
+
+    void Unfocus()
+    {
+        mapCursor.DisableCursor();
+        stageInfoPanel.Hide();
     }
 }

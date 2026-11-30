@@ -47,7 +47,7 @@ public class PlayerCardData
     public IReadOnlyList<string> OwnedCards => owned.AsReadOnly();
     public bool ObtainCard(string cardCode)
     {
-        if (!App.VerifyCadeCode(cardCode)) return false;
+        if (!App.VerifyCardCode(cardCode)) return false;
         if (owned.Contains(cardCode) && owned.Count(s => s == cardCode) >= DeckRules.MaxCount(cardCode)) return false;
 
         owned.Add(cardCode);
@@ -68,7 +68,7 @@ public class DeckSlot
 
     public void Add(string cardCode)
     {
-        if (App.VerifyCadeCode(cardCode)) cards.Add(cardCode);
+        if (App.VerifyCardCode(cardCode)) cards.Add(cardCode);
     }
 
     public void Remove(string cardCode) => cards.Remove(cardCode);

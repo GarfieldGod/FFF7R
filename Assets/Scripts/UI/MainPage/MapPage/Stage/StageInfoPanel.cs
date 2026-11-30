@@ -1,36 +1,85 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class StageInfoPanel : MonoBehaviour
 {
-    [Header("地图位置显示")]
+    [Header("面板设置")]
+    [SerializeField] Vector2 panelFadeOffset = default;
+    [SerializeField] float panelFadeTime = 0.5f;
+
+    [Header("任务信息")]
+    [SerializeField] TMP_Text stageNameText;
+    [SerializeField] Image stageLevelIcon;
+
+    [Header("任务奖励")]
+    [SerializeField] CardDetailPanel cardDetailPanel;
+
+    [Header("地图位置")]
     [SerializeField] MapView mapView;
     [SerializeField] Image mapImage;
     [SerializeField] RectTransform mapViewPort;  // 显示区域（挂 RectMask2D）
     [SerializeField] float mapViewRatio = 1;
 
-    [Header("任务奖励")]
-    [SerializeField] CardDetailPanel cardDetailPanel;
+    private CanvasGroup canvasGroup;
+    private RectTransform rectTransform;
+    private Vector2 basePos;
+    private int _token = 0;
 
     void Awake()
     {
         var rt = mapImage.rectTransform;
         rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+
+        canvasGroup = GetComponent<CanvasGroup>();
+        rectTransform = GetComponent<RectTransform>();
+
+        basePos = rectTransform.anchoredPosition;
     }
 
-    public void ShowNodeInfo(NodeInfo nodeInfo)
-    {
-        FlushStageMapView(nodeInfo.posOnMap);
+    void Start() => Display(false, true);
 
-        if (App.VerifyCadeCode(nodeInfo.reward))
+    public void Show(NodeInfo nodeInfo)
+    {
+        FlushStageMapView(nodeInfo.PosOnMap);
+        FlushRewardView(nodeInfo.RewardCardCode);
+        stageNameText.text = nodeInfo.Name;
+
+        string iconName = UIUtils.LevelToIcon(nodeInfo.Def.level, nodeInfo.State);
+        if (iconName != null)
         {
-            cardDetailPanel.gameObject.SetActive(true);
-            cardDetailPanel.ShowCardDetail(nodeInfo.reward);
+            int token = _token++;
+            GameAssets.Sprites.Request(iconName, (s) =>
+            {
+                if (token != _token) return;
+                if (this == null || stageLevelIcon == null) return;
+
+                if (s == null)
+                {
+                    Debug.LogError($"[StageInfoPanel] 图标加载失败: {iconName}", this);
+                    return;
+                }
+                stageLevelIcon.sprite = s;
+            });
         }
-        else cardDetailPanel.gameObject.SetActive(false);
+        Display(true);
+    }
+
+    public void Hide() => Display(false);
+
+    public void Display(bool show, bool immediate = false)
+    {
+        var targetAlpha = show ? 1 : 0;
+        var targetPos = show ? basePos : basePos + panelFadeOffset;
+        var targetTime = immediate ? 0 : panelFadeTime;
+        canvasGroup.SetAlpha(targetAlpha, targetTime);
+        canvasGroup.blocksRaycasts = show;
+        canvasGroup.interactable = show;
+        rectTransform.SetAnchorPos(targetPos, targetTime);
     }
 
     /// <param name="pos">相对地图中心的坐标 —— 与 MapNodeLayer / MapView.SetFocus 同一套</param>
@@ -47,5 +96,15 @@ public class StageInfoPanel : MonoBehaviour
         var rt = mapImage.rectTransform;
         rt.sizeDelta = mapSize * scale;
         rt.anchoredPosition = -pos * scale;
+    }
+
+    public void FlushRewardView(string cardCode)
+    {
+        if (App.VerifyCardCode(cardCode))
+        {
+            cardDetailPanel.gameObject.SetActive(true);
+            cardDetailPanel.ShowCardDetail(cardCode);
+        }
+        else cardDetailPanel.gameObject.SetActive(false);
     }
 }

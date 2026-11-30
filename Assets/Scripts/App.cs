@@ -10,13 +10,15 @@ public static class App
 
     public static ICardCatalog Cards => _cards ??= CreateCardCatalog();
     public static PlayerData Save => _save ??= CreateSave();
-    public static bool VerifyCadeCode(string cardCode) => Cards.AllCodes.Contains(cardCode);
+    public static bool VerifyCardCode(string cardCode) => Cards.AllCodes.Contains(cardCode);
 
     static PlayerData CreateSave()
     {
         var p = new PlayerData
         {
+            #if UNITY_EDITOR
             DebugUnlockAll = true
+            #endif
         };
         p.Load();
         return p;

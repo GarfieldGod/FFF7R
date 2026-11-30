@@ -3562,7 +3562,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f737f915a3d70ea4293f27ff3d3b35c7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d1d1a0ae9e8cb5c4cb3143784eb1ddf7, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -14576,7 +14576,7 @@ MonoBehaviour:
   mapNodeLayer: {fileID: 697188211}
   mapCursor: {fileID: 576543962}
   stageInfoPanel: {fileID: 1967593242}
-  focusOffset: {x: 0, y: 0}
+  focusOffset: {x: -200, y: 0}
 --- !u!225 &1756187819
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -15911,7 +15911,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1577c153d47dbe643824a70d13894d71, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ba5bef0e8bb07be4d8366ff053f149eb, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17005,6 +17005,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1967593241}
   - component: {fileID: 1967593242}
+  - component: {fileID: 1967593243}
   m_Layer: 5
   m_Name: StagePanel
   m_TagString: Untagged
@@ -17049,11 +17050,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97f7466aa94acc547aeb32d72736b889, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  panelFadeOffset: {x: 100, y: 0}
+  panelFadeTime: 0.2
+  stageNameText: {fileID: 368543734}
+  stageLevelIcon: {fileID: 705231325}
+  cardDetailPanel: {fileID: 877569696}
   mapView: {fileID: 1569738234}
   mapImage: {fileID: 420047403}
   mapViewPort: {fileID: 989374934}
   mapViewRatio: 0.3
-  cardDetailPanel: {fileID: 877569696}
+--- !u!225 &1967593243
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967593240}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1974106992
 GameObject:
   m_ObjectHideFlags: 0

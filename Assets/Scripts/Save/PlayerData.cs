@@ -60,10 +60,20 @@ public sealed class PlayerData
     public void ObtainCard(string code)
     {
         if (string.IsNullOrEmpty(code)) return;
-        if (!App.VerifyCadeCode(code)) return;
+        if (!App.VerifyCardCode(code)) return;
 
         if (_data.cardData.ObtainCard(code))
             _dirty = true;
+    }
+
+    public bool IsCleared(string levelId) => _data.clearedLevels.Contains(levelId);
+
+    public void MarkCleared(string levelId)
+    {
+        if (string.IsNullOrEmpty(levelId)) return;
+        if (_data.clearedLevels.Contains(levelId)) return;
+        _data.clearedLevels.Add(levelId);
+        _dirty = true;
     }
 
     public bool Flush()
