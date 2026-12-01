@@ -70,7 +70,8 @@ public class MapCursor : MonoBehaviour
                 RotateMode.FastBeyond360)
           .SetEase(Ease.Linear)
           .SetLoops(-1, LoopType.Restart) // 无限循环
-          .SetLink(gameObject);
+          .SetLink(gameObject)
+          .Pause();
     }
 
     void StartEffect()
@@ -97,7 +98,8 @@ public class MapCursor : MonoBehaviour
 
         _seq.AppendInterval(effectBreathTime);
         _seq.SetLink(gameObject)
-            .SetLoops(-1, LoopType.Restart);
+            .SetLoops(-1, LoopType.Restart)
+            .Pause();
     }
 
     public void EnableCursor(Vector2 pos)

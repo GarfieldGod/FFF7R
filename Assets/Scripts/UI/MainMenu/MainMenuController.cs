@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
@@ -45,6 +46,7 @@ public class MainMenuController : MonoBehaviour
     private float menuItemXStart;
 
     public int Index => _index;
+    public event Action<int> OnFadeOutFinished;
 
     void Awake()
     {
@@ -62,31 +64,17 @@ public class MainMenuController : MonoBehaviour
         menuItemXStart = menuItemsRect[0].anchoredPosition.x;
     }
 
-    void Start()
-    {
-        AnimeIn();
-    }
+    void Start() => Reset();
 
-    void AnimeIn()
+    public void AnimeIn()
     {
-        for (int k = 0; k < menuItems.Count; k++) menuItems[k].SetSelected(false, false);
+        if (_ready) return;
+
+        Reset();
+
         // 清空状态
         _seq?.Kill();
         _seq = DOTween.Sequence();
-
-        logoRect.anchoredPosition = new Vector2(logoRect.anchoredPosition.x, logoYStart - logoYOffset);
-        logo.alpha = 0f;
-
-        for (int i = 0; i < menuItemsGroup.Count; i++)
-        {
-            menuItemsRect[i].anchoredPosition = new Vector2(menuItemsRect[i].anchoredPosition.x - menuItemXOffset, menuItemsRect[i].anchoredPosition.y);
-            menuItemsGroup[i].alpha = 0f;
-        }
-
-        versionText.DOKill();
-        versionText.alpha = 0f;
-
-        highlight.color = new Color(highlight.color.r, highlight.color.g, highlight.color.b, 0);
 
         // 开始动画
         _seq.Append(logoRect.DOAnchorPosY(logoYStart, logoFadeInTime))
@@ -109,22 +97,15 @@ public class MainMenuController : MonoBehaviour
         _seq.SetLink(gameObject);
     }
 
-    void StartHighLightBreath()
-    {
-        highlight.DOKill();
-        highlight.color = new Color(highlight.color.r, highlight.color.g, highlight.color.b, highlightAlpha);
-        highlight.DOFade(highlightAlphaMin, highlightBreathTime)   // 1.0 → 0.82
-            .SetLoops(-1, LoopType.Yoyo)
-            .SetEase(Ease.InOutSine)
-            .SetLink(gameObject);
-    }
-
     void AnimeOut(int i)
     {
+        if (!_ready) return;
+
+        _ready = false;
+        highlight.DOKill();
+
         _seq?.Kill();
         _seq = DOTween.Sequence();
-
-        highlight.DOKill();
 
         _seq.Append(logoRect.DOAnchorPosY(logoYStart - logoYOffset, fadeOutTime))
             .Join(logo.DOFade(0f, fadeOutTime));
@@ -145,11 +126,23 @@ public class MainMenuController : MonoBehaviour
 
         _seq.Insert(fadeOutTime, menuItemsRect[i].DOAnchorPosX(menuItemXStart + menuItemXOffset, menuItemFadeInTime));
         _seq.Insert(fadeOutTime, menuItemsGroup[i].DOFade(0f, menuItemFadeInTime));
+
+        _seq.OnComplete(() => { Reset(); OnFadeOutFinished?.Invoke(i); });
+        _seq.SetLink(gameObject);
+    }
+
+    void StartHighLightBreath()
+    {
+        highlight.DOKill();
+        highlight.color = new Color(highlight.color.r, highlight.color.g, highlight.color.b, highlightAlpha);
+        highlight.DOFade(highlightAlphaMin, highlightBreathTime)   // 1.0 → 0.82
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetEase(Ease.InOutSine)
+            .SetLink(gameObject);
     }
 
     public void Hover(int i)
     {
-        Debug.Log("Hover: " + i + " ready: " + _ready);
         if (!_ready) return;
 
         i = Mathf.Clamp(i, 0, menuItems.Count - 1);
@@ -168,11 +161,7 @@ public class MainMenuController : MonoBehaviour
                     .SetLink(gameObject);
     }
 
-    public void Click(int i)
-    {
-        _ready = false;
-        AnimeOut(i);
-    }
+    public void Click(int i) => AnimeOut(i);
 
     void Update()
     {
@@ -180,5 +169,29 @@ public class MainMenuController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.DownArrow)) Hover(_index + 1);
         if (Input.GetKeyDown(KeyCode.UpArrow))   Hover(_index - 1);
         if (Input.GetKeyDown(KeyCode.Return))    Click(_index);
+    }
+
+    void Reset()
+    {
+        _ready = false;
+
+        highlight.DOKill();
+
+        for (int k = 0; k < menuItems.Count; k++) menuItems[k].SetSelected(false, false);
+
+        logoRect.anchoredPosition = new Vector2(logoRect.anchoredPosition.x, logoYStart - logoYOffset);
+        logo.alpha = 0f;
+
+        for (int i = 0; i < menuItemsGroup.Count; i++)
+        {
+            menuItemsRect[i].anchoredPosition =
+                new Vector2(menuItemsRect[i].anchoredPosition.x - menuItemXOffset, menuItemsRect[i].anchoredPosition.y);
+            menuItemsGroup[i].alpha = 0f;
+        }
+
+        versionText.DOKill();
+        versionText.alpha = 0f;
+
+        highlight.SetAlpha(0);
     }
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MapPage : MonoBehaviour
+public class MapPage : MonoBehaviour, IPage
 {
     [SerializeField] WorldDef world;
     [SerializeField] MapView mapView;
@@ -62,4 +62,7 @@ public class MapPage : MonoBehaviour
         mapCursor.DisableCursor();
         stageInfoPanel.Hide();
     }
+
+    public void OnPageShow() => mapNodeLayer.UpdateState();
+    public void OnPageHide() {}
 }

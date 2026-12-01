@@ -16,7 +16,7 @@ public class StageInfoPanel : MonoBehaviour
     [SerializeField] Image stageLevelIcon;
 
     [Header("任务奖励")]
-    [SerializeField] CardDetailPanel cardDetailPanel;
+    [SerializeField] CardDetailPanel rewardCardDetail;
 
     [Header("地图位置")]
     [SerializeField] MapView mapView;
@@ -102,9 +102,9 @@ public class StageInfoPanel : MonoBehaviour
     {
         if (App.VerifyCardCode(cardCode))
         {
-            cardDetailPanel.gameObject.SetActive(true);
-            cardDetailPanel.ShowCardDetail(cardCode);
+            rewardCardDetail.gameObject.SetActive(true);
+            rewardCardDetail.ShowCardDetail(cardCode);
         }
-        else cardDetailPanel.gameObject.SetActive(false);
+        else rewardCardDetail.gameObject.SetActive(false);
     }
 }

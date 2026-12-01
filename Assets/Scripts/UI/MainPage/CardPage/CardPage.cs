@@ -29,8 +29,6 @@ public class CardPage : MonoBehaviour
         SaveButton.OnClick += Save;
     }
 
-    void Start() => pageSwitcher.SwitchToPage(0);
-
     void OnDestroy()
     {
         pageSwitcher.OnSwitchComplete -= OnSubPageSwitch;

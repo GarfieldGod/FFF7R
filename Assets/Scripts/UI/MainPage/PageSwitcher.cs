@@ -5,16 +5,24 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-struct Page
+public interface IPage
+{
+    void OnPageShow();
+    void OnPageHide();
+}
+
+struct PageContext
 {
     public CanvasGroup canvasGroup;
     public RectTransform rectTransform;
     public Vector2 basePos;
-    public Page(CanvasGroup canvasGroup, RectTransform rectTransform)
+    public IPage page;
+    public PageContext(CanvasGroup canvasGroup, RectTransform rectTransform)
     {
         this.canvasGroup = canvasGroup;
         this.rectTransform = rectTransform;
         basePos = rectTransform.anchoredPosition;
+        page = canvasGroup.GetComponent<IPage>();
     }
 
     public void SetActive(bool active)
@@ -47,7 +55,7 @@ public class PageSwitcher : MonoBehaviour
     [SerializeField] private bool pageSwitchMix = false;
     [SerializeField] float yOffset = 50;
 
-    private Page[] _pages;
+    private PageContext[] _pages;
     private int _index = -1;
 
     Sequence _seq;
@@ -56,10 +64,10 @@ public class PageSwitcher : MonoBehaviour
 
     void Awake()
     {
-        _pages = new Page[pageCanvasGroups.Length];
+        _pages = new PageContext[pageCanvasGroups.Length];
         for (int i = 0; i < pageCanvasGroups.Length; i++)
         {
-            _pages[i] = new Page(pageCanvasGroups[i], pageCanvasGroups[i].GetComponent<RectTransform>());
+            _pages[i] = new PageContext(pageCanvasGroups[i], pageCanvasGroups[i].GetComponent<RectTransform>());
         }
 
         foreach(var page in _pages) {
@@ -119,7 +127,7 @@ public class PageSwitcher : MonoBehaviour
         _index = index;
     }
 
-    void SnapSwitch(Page next)
+    void SnapSwitch(PageContext next)
     {
         if (_index < _pages.Length && _index >= 0)
         {
@@ -134,10 +142,10 @@ public class PageSwitcher : MonoBehaviour
         next.rectTransform.anchoredPosition = next.basePos;
     }
 
-    void AnimateSwitch(Page next)
+    void AnimateSwitch(PageContext next)
     {
         _seq?.Kill();
-        _seq = DOTween.Sequence();
+        _seq = DOTween.Sequence().SetLink(gameObject);
         next.Reset(-yOffset);
 
         if (_index < _pages.Length && _index >= 0)
@@ -146,6 +154,7 @@ public class PageSwitcher : MonoBehaviour
             _seq.Append(last.canvasGroup.DOFade(0, pageFadeTime));
             _seq.Join(last.rectTransform.DOAnchorPosY(last.basePos.y + yOffset, pageFadeTime));
             last.SetActive(false);
+            last.page?.OnPageHide();
         }
 
         if (!pageSwitchMix)
@@ -156,5 +165,6 @@ public class PageSwitcher : MonoBehaviour
         _seq.Join(next.rectTransform.DOAnchorPosY(next.basePos.y, pageFadeTime));
 
         next.SetActive(true);
+        next.page?.OnPageShow();
     }
 }
