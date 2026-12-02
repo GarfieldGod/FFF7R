@@ -7,11 +7,15 @@ using UnityEngine;
 public sealed class CardReDispense
 {
     public List<Card> Selected = new List<Card>();
+    public List<Card> UnSelected;
     [SerializeField] Transform AbList;
     [SerializeField] float LayoutWidthSpace;
     [SerializeField] float LayoutDepth;
 
+    private bool _start = false;
+
     public void Tick(IReadOnlyList<Card> cards, GameObject hit, Quaternion facing, Card hCard, float baseScale, float hoverScale) {
+        if (!_start) { _start = true; UnSelected = new List<Card>(cards); return; }
         if (Input.GetMouseButtonDown(0))
         {
             if (hit != null && hit.CompareTag("CardInHand") && hit.TryGetComponent(out Card card) && cards.Contains(card)) {
@@ -21,12 +25,22 @@ public sealed class CardReDispense
                     Selected.Add(card);
                 }
             }
+
+            UnSelected.Clear();
+            var log = "";
+            foreach (var c in cards) {
+                bool selected = Selected.Contains(c);
+                if (!selected) UnSelected.Add(c);
+                c.Fx.SetBanFx(selected);
+                log += c.CardCode + " 特效：" + selected + " ";
+            }
+            Debug.Log(log);
         }
 
-        Layout(facing, hCard, baseScale, hoverScale);
+        LayoutSelected(facing, hCard, baseScale, hoverScale);
     }
 
-    public void Layout(Quaternion facing, Card hCard, float baseScale, float hoverScale)
+    public void LayoutSelected(Quaternion facing, Card hCard, float baseScale, float hoverScale)
     {
         int n = Selected.Count;
         if (n == 0) return;

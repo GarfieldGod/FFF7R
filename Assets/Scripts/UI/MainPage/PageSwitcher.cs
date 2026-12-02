@@ -73,6 +73,12 @@ public class PageSwitcher : MonoBehaviour
         foreach(var page in _pages) {
             page.Reset();
         }
+
+        if (blackMask != null)
+        {
+            UIUtils.SetAlpha(blackMask, 0f);
+            blackMask.raycastTarget = false;
+        }
     }
 
     void Start() => SwitchToPage(defaultPageIndex, false);

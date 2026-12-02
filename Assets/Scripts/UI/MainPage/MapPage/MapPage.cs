@@ -1,5 +1,5 @@
+using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class MapPage : MonoBehaviour, IPage
 {
@@ -10,11 +10,14 @@ public class MapPage : MonoBehaviour, IPage
     [SerializeField] StageInfoPanel stageInfoPanel;
     [SerializeField] Vector2 focusOffset = default;
 
+    public event Action<MatchDef> OnMatchRequested;
+
     void Start()
     {
         LoadMap();
 
         mapNodeLayer.NodeClicked += OnNodeClick;
+        stageInfoPanel.RequestMatch += MatchRequested;
     }
 
     void Update()
@@ -28,6 +31,7 @@ public class MapPage : MonoBehaviour, IPage
     void OnDestroy()
     {
         mapNodeLayer.NodeClicked -= OnNodeClick;
+        stageInfoPanel.RequestMatch -= MatchRequested;
     }
 
     void LoadMap()
@@ -65,4 +69,6 @@ public class MapPage : MonoBehaviour, IPage
 
     public void OnPageShow() => mapNodeLayer.UpdateState();
     public void OnPageHide() {}
+
+    public void MatchRequested(MatchDef match) => OnMatchRequested?.Invoke(match);
 }

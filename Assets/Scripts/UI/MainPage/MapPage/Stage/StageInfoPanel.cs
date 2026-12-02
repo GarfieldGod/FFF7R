@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,10 +23,16 @@ public class StageInfoPanel : MonoBehaviour
     [SerializeField] RectTransform mapViewPort;  // 显示区域（挂 RectMask2D）
     [SerializeField] float mapViewRatio = 1;
 
+    [Header("开始按钮")]
+    [SerializeField] NavButton startButton;
+
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
     private Vector2 basePos;
     private int _token = 0;
+    private MatchDef _match;
+
+    public event Action<MatchDef> RequestMatch;
 
     void Awake()
     {
@@ -39,6 +44,13 @@ public class StageInfoPanel : MonoBehaviour
         rectTransform = GetComponent<RectTransform>();
 
         basePos = rectTransform.anchoredPosition;
+
+        startButton.OnClick += StartMatch;
+    }
+
+    void OnDestroy()
+    {
+        startButton.OnClick -= StartMatch;
     }
 
     void Start() => Display(false, true);
@@ -48,6 +60,7 @@ public class StageInfoPanel : MonoBehaviour
         FlushStageMapView(nodeInfo.PosOnMap);
         FlushRewardView(nodeInfo.RewardCardCode);
         stageNameText.text = nodeInfo.Name;
+        _match = nodeInfo.Def.match;
 
         string iconName = UIUtils.LevelToIcon(nodeInfo.Def.level, nodeInfo.State);
         if (iconName != null)
@@ -69,7 +82,7 @@ public class StageInfoPanel : MonoBehaviour
         Display(true);
     }
 
-    public void Hide() => Display(false);
+    public void Hide() { Display(false); _match = null; }
 
     public void Display(bool show, bool immediate = false)
     {
@@ -107,4 +120,6 @@ public class StageInfoPanel : MonoBehaviour
         }
         else rewardCardDetail.gameObject.SetActive(false);
     }
+
+    public void StartMatch(NavButton btn) => RequestMatch?.Invoke(_match);
 }

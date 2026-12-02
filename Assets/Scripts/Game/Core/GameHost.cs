@@ -18,43 +18,13 @@ public sealed class GameHost : MonoBehaviour
     [SerializeField] private GamingPanel gamingPanel;
     [SerializeField] private ReDispensePanel reDispensePanel;
 
+    [Header("卡牌确认")]
+    [SerializeField] private CardPage cardConfirmPanel;
+    [SerializeField] NavButton navButton;
+
     private GameBootstrap _boot;
     private GameRuntime _runtime;
     private TurnCoordinator _turn;
-
-    public GameSetup TestStartLocalGame()
-    {
-        string[] DefaultPlayerPool =
-        {
-            "Card001", 
-            "Card002", "Card003", "Card004", "Card005",
-            "Card006", "Card007", "Card008", "Card009", "Card010",
-        };
-        string[] DefaultRivalPool =
-        {
-            "Card011", "Card012", "Card013", "Card014", "Card015",
-            "Card016", "Card017", "Card018", "Card019", "Card020",
-        };
-        GameSetup setup = new GameSetup(
-            playerPool: DefaultPlayerPool,
-            rivalPool: DefaultRivalPool,
-            boardWidth: boardWidth,
-            boardHeight: boardHeight,
-            standardBoard: true,
-            firstSeat: PlayerSeat.Player,
-            turnLimit: turnLimit,
-            seed: seed
-        );
-
-        PreLoadCardAssets(setup.PlayerPool, setup.RivalPool);
-        return setup;
-    }
-
-    private static void PreLoadCardAssets(IReadOnlyList<string> PlayerPool, IReadOnlyList<string> RivalPool)
-    {
-        foreach (var code in PlayerPool) GameAssets.Sprites.Request(code, _ => { });
-        foreach (var code in RivalPool)  GameAssets.Sprites.Request(code, _ => { });
-    }
 
     void Awake()
     {
@@ -82,7 +52,46 @@ public sealed class GameHost : MonoBehaviour
         reDispensePanel.ReDispenseRequested += SubmitReDispense;
         board.Anim = _runtime.Anim;
 
-        _boot.Create(TestStartLocalGame());
+        navButton.OnClick += StartMatch;
+    }
+
+    private static void PreLoadCardAssets(IReadOnlyList<string> PlayerPool, IReadOnlyList<string> RivalPool)
+    {
+        foreach (var code in PlayerPool) GameAssets.Sprites.Request(code, _ => { });
+        foreach (var code in RivalPool)  GameAssets.Sprites.Request(code, _ => { });
+    }
+
+    GameSetup BuildSetup(int deckIndex, MatchDef m)
+    {
+        var player = App.Save.CardDeck(deckIndex);
+        var rival = m == null ? player : (m.rivalHand != null && m.rivalHand.Count > 0) ? m.rivalHand : m.rivalPool;
+        PreLoadCardAssets(player, rival);
+        return new GameSetup(
+            playerPool: player, rivalPool: rival,
+            boardWidth: boardWidth, boardHeight: boardHeight,
+            standardBoard: true, firstSeat: PlayerSeat.Player,
+            turnLimit: m == null ? turnLimit : m.turnLimit, seed: m == null ? seed : m.seed);
+    }
+
+    void StartMatch(NavButton button)
+    {
+        if (App.Save.CardDeck(cardConfirmPanel.CurrentIndex).Count != DeckRules.DECK_SIZE)
+        {
+            Debug.LogWarning($"[GameHost] 卡组不可用！卡牌数量必须为 {DeckRules.DECK_SIZE} 张");
+            return;
+        }
+
+        var match = MatchRequest.Take();
+        if (match == null) Debug.LogWarning("[GameHost] 无 MatchRequest，使用调试配置");
+
+        var setup = BuildSetup(cardConfirmPanel.CurrentIndex, match);
+        StartGame(setup);
+        cardConfirmPanel.gameObject.SetActive(false);
+    }
+
+    public void StartGame(GameSetup setup)
+    {
+        _boot.Create(setup);
         reDispensePanel.OnStageChanged(MatchStatus.ReDispense);
     }
 
@@ -94,7 +103,7 @@ public sealed class GameHost : MonoBehaviour
         if (!_boot.ReDispense(
             hands[0].GetReDispense(), 
             new List<int>() // AI 先不换
-            )) 
+            ))
             return;
 
         hands[0].ClearReDispense();

@@ -28,7 +28,6 @@ public class CardSelector : MonoBehaviour, IGameView
     private IGameQuery _gameQuery;
     private Quaternion ForwardToCam;
 
-    private List<Card> _unselected = new List<Card>();
     private int  _lastHand = -1;
     private Int2 _lastPos  = Int2.Unknown;
     private bool _hadPreview;
@@ -183,19 +182,17 @@ public class CardSelector : MonoBehaviour, IGameView
         reDispense.Tick(cards, hitObj, ForwardToCam, 
             hover.Current, layout.baseScale, layout.hoverScale);          // 点击切换选中
 
-        _unselected.Clear();                                     // ← 复用成员 List，别每帧 Where().ToList()
-        foreach (var c in cards) {
-            bool selected = reDispense.Selected.Contains(c);
-            if (!selected) _unselected.Add(c);
-            c.Fx.SetBanFx(selected);
-        }
-
-        layout.Refresh(_unselected, null, hover.Current, ForwardToCam);   // ← 第三个参数不再传 null
+        layout.Refresh(reDispense.UnSelected, null, hover.Current, ForwardToCam);   // ← 第三个参数不再传 null
         UpdateFocus();
     }
 
     public List<int> GetReDispense() => reDispense.Selected.Select(c => c.HandIndex).ToList();
-    public void ClearReDispense() => reDispense.Selected.Clear();
+
+    public void ClearReDispense() {
+        foreach (var c in cards) { c.Fx.SetBanFx(false);}
+        reDispense.Selected.Clear();
+        reDispense.UnSelected.Clear();
+    }
 
     // --------------------------------------------------------------------------------------------------------TickHover
     public void TickHover()
