@@ -216,8 +216,11 @@ namespace FFF7RCore {
             var ResultList = chessPad_.ScoreMap;
             for (int i = 0; i < ResultList.Count; i++)
             {
-                playerScore += ResultList[i][0];
-                rivalScore += ResultList[i][1];
+                var ps = ResultList[i][0];
+                var rs = ResultList[i][1];
+                if (ps > rs) playerScore += ps;
+                else if (ps < rs) rivalScore += rs;
+                else continue;
             }
 
             if (playerScore > rivalScore) gameWinner = PlayerType.PLAYER;
