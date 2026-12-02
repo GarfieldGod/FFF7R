@@ -47,6 +47,7 @@ public sealed class GameHost : MonoBehaviour
         _turn.TurnBegan += gamingPanel.OnTurnBegin;
         _turn.MatchEnded += gamingPanel.OnMatchEnd;
         _turn.MatchEnded += resultPanel.OnMatchEnd;
+        _turn.MatchStarted += resultPanel.OnMatchStart;
 
         gamingPanel.PassRequested += localAct.RequestPass;
         reDispensePanel.ReDispenseRequested += SubmitReDispense;

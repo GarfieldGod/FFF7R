@@ -148,7 +148,6 @@ public class CardBoard : MonoBehaviour, IGameView
 
     public void RefreshSelectedCard(PlayerSeat seat, int handIndex){
         if (_gameQuery == null) return;
-        Debug.Log($"RefreshSelectedCard");
 
         foreach (var line in _boardCells)
         {

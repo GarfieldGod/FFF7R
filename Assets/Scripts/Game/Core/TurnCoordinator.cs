@@ -12,6 +12,7 @@ public class TurnCoordinator
 
     public event Action<PlayerSeat> TurnBegan;
     public event Action<PlayerSeat> TurnEnd;
+    public event Action<IGameQuery> MatchStarted;
     public event Action<IGameQuery> MatchEnded;
 
     public TurnCoordinator(GameRuntime runtime, ISeatActionSource[] sources)
@@ -43,6 +44,7 @@ public class TurnCoordinator
 
         if (st.Turns != _lastTurn)
         {
+            if (st.Turns == 0) { MatchStarted?.Invoke(_runtime.Query); }
             _lastTurn = st.Turns;
             TurnBegan?.Invoke(st.Current);
             seat.OnTurnStart(actionSrc);

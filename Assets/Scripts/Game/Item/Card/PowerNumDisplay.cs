@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -16,14 +17,21 @@ public class PowerNumDisplay : MonoBehaviour
     [Header("数字之间的间距")]
     public float spacing = 0;
 
-    public float animDuration = 1f;
+    public float animDuration = 2f;
     public Ease animEase = Ease.OutQuad;
+    public event Action OnAnimeEnd;
 
     readonly List<Image> _digits = new List<Image>();
     int   _layoutCount = -1;
     int   _target;
     float _shown;
     Tween _tween;
+
+    public Tween SetNumberAnimated(int value)
+    {
+        SetNumber(value, true);
+        return (_tween != null && _tween.IsActive()) ? _tween : null;
+    }
 
     public void SetNumber(int value, bool animate = false)
     {
@@ -42,7 +50,7 @@ public class PowerNumDisplay : MonoBehaviour
             x => { _shown = x; Render(Mathf.RoundToInt(x)); },
             (float)value, // 终点
             animDuration
-        ).SetEase(animEase).SetLink(gameObject);
+        ).SetEase(animEase).SetLink(gameObject).OnComplete(() => OnAnimeEnd?.Invoke());
     }
 
     void Render(int value)
