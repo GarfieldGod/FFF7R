@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,52 +16,78 @@ public class PowerNumDisplay : MonoBehaviour
     [Header("数字之间的间距")]
     public float spacing = 0;
 
-    private List<Image> _spawnedDigits = new List<Image>();
+    public float animDuration = 1f;
+    public Ease animEase = Ease.OutQuad;
 
+    readonly List<Image> _digits = new List<Image>();
+    int   _layoutCount = -1;
+    int   _target;
+    float _shown;
+    Tween _tween;
+
+    public void SetNumber(int value, bool animate = false)
+    {
+        _tween?.Kill();                      // 旧动画直接扔掉
+        _target = value;
+
+        if (!animate || !isActiveAndEnabled || Mathf.Approximately(_shown, value))
+        {
+            _shown = value;
+            Render(value);
+            return;
+        }
+
+        _tween = DOTween.To(
+            () => _shown, // 起点 = 当前显示值
+            x => { _shown = x; Render(Mathf.RoundToInt(x)); },
+            (float)value, // 终点
+            animDuration
+        ).SetEase(animEase).SetLink(gameObject);
+    }
+
+    void Render(int value)
+    {
+        string s = Mathf.Abs(value).ToString();
+        EnsureLayout(s.Length);
+
+        for (int i = 0; i < s.Length; i++)
+        {
+            int idx = s[i] - '0';
+            if (idx < 0 || idx >= digitSprites.Length) continue;
+            _digits[i].sprite  = digitSprites[idx];
+            _digits[i].enabled = true;
+        }
+        for (int i = s.Length; i < _digits.Count; i++) _digits[i].enabled = false;
+    }
+
+    void EnsureLayout(int count)
+    {
+        if (count == _layoutCount) return;
+        _layoutCount = count;
+
+        float digitSize = digitSizeList[Mathf.Min(count, digitSizeList.Count) - 1];
+        float startX    = -(count - 1) * (digitSize + spacing) / 2f + digitOffset;
+
+        // 确保足够
+        while (_digits.Count < count)
+        {
+            var go = new GameObject($"Digit_{_digits.Count}", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            _digits.Add(go.AddComponent<Image>());
+        }
+
+        // 调整布局
+        for (int i = 0; i < count; i++)
+        {
+            var rt = _digits[i].rectTransform;
+            rt.sizeDelta        = new Vector2(digitSize, digitSize * digitHeightRate);
+            rt.anchoredPosition = new Vector2(startX + i * (digitSize + spacing), 0f);
+            _digits[i].enabled  = true;
+        }
+    }
 
     private void Update()
     {
-        if (testValue != -1) SetNumber(testValue);
-    }
-
-    public void SetNumber(int value)
-    {
-        string numStr = value.ToString();
-        ClearOldDigits();
-
-        float digitSize = 55;
-        if (numStr.Length > digitSizeList.Count)
-        {
-            digitSize = digitSizeList[digitSizeList.Count - 1];
-        } else
-        {
-            digitSize = digitSizeList[numStr.Length - 1];
-        }
-
-        float startX = -(numStr.Length - 1) * (digitSize + spacing) / 2f + digitOffset;
-        for (int i = 0; i < numStr.Length; i++)
-        {
-            char c = numStr[i];
-            int idx = c - '0';
-            if (idx < 0 || idx >= digitSprites.Length) continue;
-
-            // 生成Image
-            GameObject go = new GameObject($"Digit_{c}");
-            go.transform.SetParent(transform, false);
-            Image img = go.AddComponent<Image>();
-            img.sprite = digitSprites[idx];
-            img.rectTransform.sizeDelta = new Vector2(digitSize, digitSize * digitHeightRate);
-            img.rectTransform.anchoredPosition = new Vector2( startX + i*(digitSize + spacing), 0 );
-            _spawnedDigits.Add(img);
-        }
-    }
-
-    private void ClearOldDigits()
-    {
-        foreach(var img in _spawnedDigits)
-        {
-            Destroy(img.gameObject);
-        }
-        _spawnedDigits.Clear();
+        if (testValue != -1 && testValue != _target) SetNumber(testValue);
     }
 }
