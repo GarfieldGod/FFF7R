@@ -70,6 +70,7 @@ public sealed class CardSelect
         var card = Current;
         Current.Collider.enabled = true;
         Current = null;
+        card.Fx.SetBanFx(false);
     
         _context.RefreshPlayableFx?.Invoke();
     }
