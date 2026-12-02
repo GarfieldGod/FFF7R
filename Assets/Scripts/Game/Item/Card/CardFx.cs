@@ -36,6 +36,7 @@ public class CardFx
 
     public void SetBanFx(bool active)
     {
+        if (BanFX.on == active) return;
         BanFX.SetOn(active);
     }
 

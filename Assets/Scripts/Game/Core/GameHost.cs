@@ -101,12 +101,11 @@ public sealed class GameHost : MonoBehaviour
         if (_boot.Session.State.Status != MatchStatus.ReDispense) return;
 
         if (!_boot.ReDispense(
-            hands[0].GetReDispense(), 
+            hands[0].TakeReDispense(), 
             new List<int>() // AI 先不换
             ))
             return;
 
-        hands[0].ClearReDispense();
         _runtime.Refresh();        // ReDispense 不 raise 事件，必须手动刷新
         if (!_boot.Start()) return;
 

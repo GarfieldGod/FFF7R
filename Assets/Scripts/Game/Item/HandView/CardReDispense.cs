@@ -27,14 +27,11 @@ public sealed class CardReDispense
             }
 
             UnSelected.Clear();
-            var log = "";
             foreach (var c in cards) {
                 bool selected = Selected.Contains(c);
                 if (!selected) UnSelected.Add(c);
                 c.Fx.SetBanFx(selected);
-                log += c.CardCode + " 特效：" + selected + " ";
             }
-            Debug.Log(log);
         }
 
         LayoutSelected(facing, hCard, baseScale, hoverScale);

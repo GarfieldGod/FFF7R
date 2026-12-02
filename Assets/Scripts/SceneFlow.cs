@@ -46,7 +46,9 @@ public class SceneFlow : MonoBehaviour
 
         // ★ 关键：让新场景成为 active，否则运行时 Instantiate 的对象会落进 LobbyScene
         var scene = SceneManager.GetSceneByName(gameSceneName);
-        if (scene.IsValid()) SceneManager.SetActiveScene(scene);
+        if (scene.IsValid()) {
+            SceneManager.SetActiveScene(scene);
+        }
 
         foreach (var c in lobbyCanvases) c.gameObject.SetActive(false);   // 关掉大厅 UI
         yield return fadeMask.DOFade(0f, fadeTime).WaitForCompletion();

@@ -186,12 +186,16 @@ public class CardSelector : MonoBehaviour, IGameView
         UpdateFocus();
     }
 
-    public List<int> GetReDispense() => reDispense.Selected.Select(c => c.HandIndex).ToList();
-
-    public void ClearReDispense() {
-        foreach (var c in cards) { c.Fx.SetBanFx(false);}
+    public List<int> TakeReDispense()
+    {
+        var ret = reDispense.Selected.Select(c => c.HandIndex).ToList();
+        foreach (var c in cards) {
+            if (reDispense.Selected.Contains(c)) Destroy(c.gameObject);
+            // c.Fx.SetBanFx(false);
+        }
         reDispense.Selected.Clear();
         reDispense.UnSelected.Clear();
+        return ret;
     }
 
     // --------------------------------------------------------------------------------------------------------TickHover

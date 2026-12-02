@@ -439,7 +439,6 @@ namespace FFF7R.VFX
         static void ConfigureRenderer(MeshRenderer r)
         {
             if (r == null) return;
-            r.sortingOrder = 1;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.lightProbeUsage = LightProbeUsage.Off;

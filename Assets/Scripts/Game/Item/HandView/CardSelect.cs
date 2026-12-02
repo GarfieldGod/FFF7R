@@ -92,6 +92,10 @@ public sealed class CardSelect
             bool canInput = gameQuery.CanPlace(seat, Current.HandIndex, pos, out var _);
             Current.Fx.SetBanFx(!canInput);
         }
+        else
+        {
+            Current.Fx.SetBanFx(false);
+        }
 
         Current.Motion.TargetPos = worldPos;
         Current.Motion.TargetRot = worldRot;
