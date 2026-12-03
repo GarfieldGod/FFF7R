@@ -15,7 +15,10 @@ public sealed class LocalPlayerActionSource: ISeatActionSource
 
     public void RequestPass() => _passRequested = true;
 
-    public void OnTurnStart(PlayerSeat seat) => cardSelector.TurnStart();
+    public void OnTurnStart(PlayerSeat seat) {
+        _passRequested = false;
+        cardSelector.TurnStart();
+    }
 
     public void OnTurnEnd(PlayerSeat seat) => cardSelector.TurnEnd();
 

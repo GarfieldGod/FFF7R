@@ -1,55 +1,50 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using FFF7R;
-using UnityEngine.UI;
 using System;
-using TMPro;
 
+
+[RequireComponent(typeof(CanvasGroup))]
 public class GamingPanel : MonoBehaviour
 {
     [SerializeField] private TurnBanner turnBanner;
-    [SerializeField] private Button nextTurnButton;
+    [SerializeField] private VisibilityButton passButton;
     [SerializeField] private DetailText CardText;
     [SerializeField] private PlayerSeat localSeat = PlayerSeat.Player;
     [SerializeField] private CardSelector cardSelector;
 
     public event Action PassRequested;
 
-    private NextTurnButton next;
-
     void Awake()
     {
+        var cg = GetComponent<CanvasGroup>();
+        cg.SetAlpha(1);
+        cg.SetActive(true);
+
         cardSelector.FocusChanged += OnFocusChanged;
+        passButton.OnClick += PassTurn;
 
-        nextTurnButton.onClick.AddListener(PassTurn);
-        next = nextTurnButton.GetComponent<NextTurnButton>();
-        next.Hide();
-
+        passButton.Hide();
         CardText.Show();
     }
 
     void OnDestroy()
     {
         if (cardSelector != null) cardSelector.FocusChanged -= OnFocusChanged;
-        nextTurnButton.onClick.RemoveListener(PassTurn);
+        if (cardSelector != null) passButton.OnClick -= PassTurn;
     }
 
-    void PassTurn()
-    {
-        PassRequested?.Invoke();
-    }
+    void PassTurn() => PassRequested?.Invoke();
 
     public void OnTurnBegin(PlayerSeat seat)
     {
         turnBanner.Show(seat);
 
         bool myTurn = seat == localSeat;
-        next.Active(myTurn);
+        passButton.Active(myTurn);
     }
 
     public void OnMatchEnd(IGameQuery q){
-        next.Hide();
+        passButton.Hide();
         CardText.Hide();
     }
 

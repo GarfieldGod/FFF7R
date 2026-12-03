@@ -5,6 +5,7 @@ using FFF7R;
 using DG.Tweening;
 using System.Collections;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class ResultPanel : MonoBehaviour
 {
     [Header("胜者面板")]
@@ -27,12 +28,23 @@ public class ResultPanel : MonoBehaviour
 
     private void Awake()
     {
-        scoreLayer.SetAlpha(0);
-        resultLayer.SetAlpha(0);
-        nameLayer.SetAlpha(0);
-        winBg.SetAlpha(0);
-        loseBg.SetAlpha(0);
+        var cg = GetComponent<CanvasGroup>();
+        cg.SetAlpha(1);
+        cg.SetActive(true);
 
+        scoreLayer.SetAlpha(0);
+        scoreLayer.SetActive(false);
+
+        nameLayer.SetAlpha(0);
+        nameLayer.SetActive(false);
+
+        winBg.SetAlpha(0);
+        winBg.SetActive(false);
+
+        loseBg.SetAlpha(0);
+        loseBg.SetActive(false);
+
+        resultLayer.SetAlpha(0);
         resultLayer.SetActive(false);
     }
 
