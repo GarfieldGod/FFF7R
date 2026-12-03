@@ -587,6 +587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef7dced59581c7a439c9d3ebac94c724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startVisible: 1
   fadeTime: 0.2
   hiddenOffset: {x: 0, y: 0}
   rDButton: {fileID: 757764724}
@@ -744,7 +745,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &205919499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,7 +759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78431374}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3089,6 +3090,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779797910}
   m_CullTransparentMesh: 1
+--- !u!1 &796879242 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4872230857862518641, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
+  m_PrefabInstance: {fileID: 2053121243}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &797810487
 GameObject:
   m_ObjectHideFlags: 0
@@ -4115,6 +4121,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcbf502f69fa4b44795bda23f5948e29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startVisible: 1
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
   turnBanner: {fileID: 19617167}
   passButton: {fileID: 1355534543}
   CardText: {fileID: 1079995990}
@@ -4290,6 +4299,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d24ed3735662cdb4986a4cf3f719ca51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startVisible: 1
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
   me: 1
   resultLayer: {fileID: 875361873}
   winBg: {fileID: 1893607825}
@@ -5423,6 +5435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startVisible: 0
   fadeTime: 0.2
   hiddenOffset: {x: 0, y: 0}
 --- !u!225 &1355534545
@@ -7493,15 +7506,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5565387495385436824, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
       propertyPath: m_Alpha
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5565387495385436824, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
       propertyPath: m_Interactable
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5565387495385436824, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
       propertyPath: m_BlocksRaycasts
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5575677235794779981, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7757,6 +7770,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 157323271}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4872230857862518641, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2053121250}
     - targetCorrespondingSourceObject: {fileID: 6215791438759748098, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1329096679}
@@ -7774,12 +7790,27 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8223680605085591579, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
   m_PrefabInstance: {fileID: 2053121243}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 796879242}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f266af5c4f39d5949be5c52e58ec198d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2053121250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796879242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 1
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1001 &2074136169
 PrefabInstance:
   m_ObjectHideFlags: 0

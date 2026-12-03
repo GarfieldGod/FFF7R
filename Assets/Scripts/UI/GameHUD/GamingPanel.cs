@@ -4,7 +4,7 @@ using System;
 
 
 [RequireComponent(typeof(CanvasGroup))]
-public class GamingPanel : MonoBehaviour
+public class GamingPanel : UIPanel
 {
     [SerializeField] private TurnBanner turnBanner;
     [SerializeField] private VisibilityButton passButton;
@@ -14,16 +14,13 @@ public class GamingPanel : MonoBehaviour
 
     public event Action PassRequested;
 
-    void Awake()
+    protected override void Awake()
     {
-        var cg = GetComponent<CanvasGroup>();
-        cg.SetAlpha(1);
-        cg.SetActive(true);
+        base.Awake();
 
         cardSelector.FocusChanged += OnFocusChanged;
         passButton.OnClick += PassTurn;
 
-        passButton.Hide();
         CardText.Show();
     }
 

@@ -5,8 +5,7 @@ using FFF7R;
 using DG.Tweening;
 using System.Collections;
 
-[RequireComponent(typeof(CanvasGroup))]
-public class ResultPanel : MonoBehaviour
+public class ResultPanel : UIPanel
 {
     [Header("胜者面板")]
     [SerializeField] private PlayerSeat me = PlayerSeat.Player;
@@ -26,11 +25,9 @@ public class ResultPanel : MonoBehaviour
     private static readonly Color WIN_COLOR= new Color(241/255f, 193/255f, 92/255f);
     private static readonly Color LOSE_COLOR= new Color(177/255f, 180/255f, 177/255f);
 
-    private void Awake()
+    protected override void Awake()
     {
-        var cg = GetComponent<CanvasGroup>();
-        cg.SetAlpha(1);
-        cg.SetActive(true);
+        base.Awake();
 
         scoreLayer.SetAlpha(0);
         scoreLayer.SetActive(false);

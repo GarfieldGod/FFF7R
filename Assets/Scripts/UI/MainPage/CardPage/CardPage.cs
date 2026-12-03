@@ -16,7 +16,7 @@ public class CardPage : MonoBehaviour
     [SerializeField] TriggerButton SaveButton;
 
     [Header("外部引用")]
-    [SerializeField] CanvasGroup hud;
+    [SerializeField] UIPanel hud;
 
     private PageSwitcher pageSwitcher;
 
@@ -71,8 +71,7 @@ public class CardPage : MonoBehaviour
     void SetHud(bool visible)
     {
         if (hud == null) return;
-        hud.alpha = visible ? 1 : 0;
-        hud.interactable = visible;
-        hud.blocksRaycasts = visible;
+        if (visible) hud.Show(true);
+        else hud.Hide(true);
     }
 }

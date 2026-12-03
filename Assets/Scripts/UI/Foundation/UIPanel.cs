@@ -6,6 +6,7 @@ using UnityEngine;
 public class UIPanel : MonoBehaviour
 {
     [Header("淡入淡出")]
+    [SerializeField] protected bool startVisible; // 起始是否可见
     [SerializeField] protected float fadeTime = 0.2f;
     [SerializeField] protected Vector2 hiddenOffset;
 
@@ -24,7 +25,7 @@ public class UIPanel : MonoBehaviour
         if (_group == null) _group = GetComponent<CanvasGroup>();
         _basePos = Body.anchoredPosition;
 
-        Apply(false, true);      // 起始就是隐藏态，不依赖 Prefab 存的值
+        Apply(startVisible, true);
         _ready = true;
     }
 
@@ -43,7 +44,8 @@ public class UIPanel : MonoBehaviour
         if (t <= 0f)
         {
             _group.alpha = show ? 1f : 0f;
-            Body.anchoredPosition = show ? _basePos : _basePos + hiddenOffset;
+            if (hiddenOffset != Vector2.zero)
+                Body.anchoredPosition = show ? _basePos : _basePos + hiddenOffset;
         }
         else
         {
@@ -62,4 +64,6 @@ public class UIPanel : MonoBehaviour
 
     protected virtual void OnShown() { }
     protected virtual void OnHidden() { }
+
+    public void Rebase() { _basePos = Body.anchoredPosition; }
 }

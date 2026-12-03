@@ -8,6 +8,8 @@ public class UIInteractable : MonoBehaviour,
 {
     [SerializeField] bool interactable = true;
 
+    bool _inside;
+
     public bool Interactable
     {
         get => interactable;
@@ -15,7 +17,8 @@ public class UIInteractable : MonoBehaviour,
         {
             if (interactable == value) return;
             interactable = value;
-            if (!value) { SetHover(false); SetPress(false); }
+            if (value) { if (_inside) SetHover(true); }
+            else       { SetHover(false); SetPress(false); }
         }
     }
 
@@ -26,8 +29,8 @@ public class UIInteractable : MonoBehaviour,
     public event Action<bool> HoverChanged;
     public event Action<bool> PressChanged;
 
-    public void OnPointerEnter(PointerEventData e) { if (interactable) SetHover(true); }
-    public void OnPointerExit(PointerEventData e)  { SetHover(false); }
+    public void OnPointerEnter(PointerEventData e) { _inside = true; if (interactable) SetHover(true); }
+    public void OnPointerExit(PointerEventData e)  { _inside = false; SetHover(false); }
     public void OnPointerDown(PointerEventData e)  { if (interactable) SetPress(true); }
     public void OnPointerUp(PointerEventData e)    { SetPress(false); }
     public void OnPointerClick(PointerEventData e) { if (interactable) OnClicked(); }

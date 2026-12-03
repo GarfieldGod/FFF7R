@@ -3,15 +3,13 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-[RequireComponent(typeof(CanvasGroup))]
-public class Popup : MonoBehaviour
+public class Popup : UIPanel
 {
     static Popup _instance;
 
     [SerializeField] TriggerButton[] buttons;
     [SerializeField] TMP_Text popupText;
 
-    private CanvasGroup _canvasGroup;
     private List<Action> _actions;
     public int ButtonCount => buttons.Length;
 
@@ -34,8 +32,10 @@ public class Popup : MonoBehaviour
         _instance.DoShow(tip, new List<(string, Action)> { (yes, onYes), (no, onNo) });
     }
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (_instance != null && _instance != this)
             Debug.LogError("[Popup] 场景里有多个 Popup，后一个会覆盖前一个");
         _instance = this;
@@ -46,9 +46,7 @@ public class Popup : MonoBehaviour
             buttons[i].OnClick += _ => OnButtonClick(idx);
         }
 
-        _canvasGroup = GetComponent<CanvasGroup>();
-        _canvasGroup.SetAlpha(0);
-        _canvasGroup.SetActive(false);
+        Hide(true);
     }
 
     void OnDestroy()
@@ -61,8 +59,7 @@ public class Popup : MonoBehaviour
         Action cb = (_actions != null && index < _actions.Count) ? _actions[index] : null;
 
         _actions = null;
-        _canvasGroup.SetAlpha(0);
-        _canvasGroup.SetActive(false);
+        Hide(true);
 
         cb?.Invoke();
     }
@@ -87,7 +84,6 @@ public class Popup : MonoBehaviour
             }
         }
 
-        _canvasGroup.SetAlpha(1);
-        _canvasGroup.SetActive(true);
+        Show(true);
     }
 }

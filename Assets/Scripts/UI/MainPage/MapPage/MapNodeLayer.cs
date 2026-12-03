@@ -36,6 +36,7 @@ public class MapNodeLayer : MonoBehaviour
             var nodeInfo = new NodeInfo(def, state, pos);
             nodeView.Bind(nodeInfo);
             nodeView.OnClicked += OnNodeClicked;
+            nodeView.Rebase();
 
             _spawned.Add(nodeView);
         }

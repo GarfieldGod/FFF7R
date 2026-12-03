@@ -27,6 +27,15 @@ public class CardFace : MonoBehaviour
     private static readonly string CardFrameHandSpecial = "U_CardGame_CardFrame_Hand_Special_Radius";
     private string _cardCode;
 
+    private SpriteBinder character;
+    private SpriteBinder frame;
+
+    void Awake()
+    {
+        character = new SpriteBinder(CardImage);
+        frame = new SpriteBinder(BorderImage);
+    }
+
     public void SetCardInHand(CardDefView cardDef, PlayerSeat seat)
     {
         if (_cardCode == cardDef.CardCode) return;
@@ -85,25 +94,13 @@ public class CardFace : MonoBehaviour
 
     private void SetSprite(CardDefView def, bool onBoard = false)
     {
-        BorderImage.enabled = false;
         bool ad = def.Type == CardType.Advance;
         string cardFrame = onBoard ? 
             ad ? CardFrameBoardSpecial : CardFrameBoardNormal : 
             ad ? CardFrameHandSpecial : CardFrameHandNormal;
-        GameAssets.Sprites.Request(cardFrame, (s) => {
-            if (BorderImage != null && s != null) {
-                BorderImage.sprite = s;
-                BorderImage.enabled = true;
-            }
-        });
+        frame.Set(cardFrame);
 
-        CardImage.enabled = false;
-        GameAssets.Sprites.Request(def.CardCode, (s) => {
-            if (CardImage != null && s != null) {
-                CardImage.sprite = s;
-                CardImage.enabled = true;
-            }
-        });
+        character.Set(def.CardCode);
     }
 
     void SetCost(int cost)
