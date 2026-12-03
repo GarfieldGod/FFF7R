@@ -2226,7 +2226,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 266413982}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -2246,8 +2246,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &271695493
 GameObject:
   m_ObjectHideFlags: 0
@@ -4138,7 +4136,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 500736880}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -4158,8 +4156,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &535913561
 GameObject:
   m_ObjectHideFlags: 0
@@ -4635,6 +4631,7 @@ GameObject:
   - component: {fileID: 629251763}
   - component: {fileID: 629251765}
   - component: {fileID: 629251764}
+  - component: {fileID: 7000000001}
   m_Layer: 5
   m_Name: Button2
   m_TagString: Untagged
@@ -4673,9 +4670,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 629251762}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81dd68378204f8a45914bf5fee5df3b0, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.15
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 0}
@@ -4687,21 +4686,12 @@ MonoBehaviour:
   hoverEffectDuration: 0.1
   hoverEffectMaxAlpha: 1
   hoverEffectMinAlpha: 0
-  text: {fileID: 0}
+  text: {fileID: 1166810991}
   textColorDuration: 0.5
   textColorSelected: {r: 0, g: 0, b: 0, a: 1}
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 1
-  momentaryHoldTime: 0.15
-  Text: {fileID: 1166810991}
-  LCursor: {fileID: 320821637}
-  RCursor: {fileID: 676422451}
-  BgGroup: {fileID: 194048309}
-  animeDuration: 1
-  cursorMoveOffset: 5
-  BgMinAlpha: 0.5
 --- !u!222 &629251765
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6172,7 +6162,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 761774958}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -6192,8 +6182,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &770165463
 GameObject:
   m_ObjectHideFlags: 0
@@ -6535,7 +6523,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 780240057}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -6555,8 +6543,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &780696993
 GameObject:
   m_ObjectHideFlags: 0
@@ -10839,6 +10825,7 @@ GameObject:
   - component: {fileID: 1475762318}
   - component: {fileID: 1475762320}
   - component: {fileID: 1475762321}
+  - component: {fileID: 7000000002}
   m_Layer: 5
   m_Name: Button1
   m_TagString: Untagged
@@ -10885,9 +10872,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1475762317}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81dd68378204f8a45914bf5fee5df3b0, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.15
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 0}
@@ -10899,21 +10888,12 @@ MonoBehaviour:
   hoverEffectDuration: 0.1
   hoverEffectMaxAlpha: 1
   hoverEffectMinAlpha: 0
-  text: {fileID: 0}
+  text: {fileID: 1618220159}
   textColorDuration: 0.5
   textColorSelected: {r: 0, g: 0, b: 0, a: 1}
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 1
-  momentaryHoldTime: 0.15
-  Text: {fileID: 1618220159}
-  LCursor: {fileID: 1009785406}
-  RCursor: {fileID: 1098065772}
-  BgGroup: {fileID: 1907030310}
-  animeDuration: 1
-  cursorMoveOffset: 5
-  BgMinAlpha: 0.5
 --- !u!1 &1497496414
 GameObject:
   m_ObjectHideFlags: 0
@@ -12152,6 +12132,7 @@ GameObject:
   - component: {fileID: 1583584104}
   - component: {fileID: 1583584106}
   - component: {fileID: 1583584105}
+  - component: {fileID: 7000000003}
   m_Layer: 5
   m_Name: Button3
   m_TagString: Untagged
@@ -12190,9 +12171,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1583584103}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81dd68378204f8a45914bf5fee5df3b0, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.15
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 0}
@@ -12204,21 +12187,12 @@ MonoBehaviour:
   hoverEffectDuration: 0.1
   hoverEffectMaxAlpha: 1
   hoverEffectMinAlpha: 0
-  text: {fileID: 0}
+  text: {fileID: 3084774}
   textColorDuration: 0.5
   textColorSelected: {r: 0, g: 0, b: 0, a: 1}
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 1
-  momentaryHoldTime: 0.15
-  Text: {fileID: 3084774}
-  LCursor: {fileID: 329911801}
-  RCursor: {fileID: 1307517535}
-  BgGroup: {fileID: 306748288}
-  animeDuration: 1
-  cursorMoveOffset: 5
-  BgMinAlpha: 0.5
 --- !u!222 &1583584106
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15041,9 +15015,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1876084001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   normalImage: {fileID: 1876084003}
   hideNormalWhenSelected: 1
   selectedEffect: {fileID: 376842863}
@@ -15057,12 +15032,12 @@ MonoBehaviour:
   hoverEffectMinAlpha: 0
   text: {fileID: 1785758327}
   textColorDuration: 0
-  textColorSelected: {r: 0.44654083, g: 0.44654083, b: 0.44654083, a: 1}
+  textColorSelected: {r: 0.44705883, g: 0.44705883, b: 0.44705883, a: 1}
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: "\u5F00\u59CB"
   textSelected: "\u6B63\u5728\u5F00\u59CB"
-  mode: 1
-  momentaryHoldTime: 3
+  flashTime: 3
+  flashChangesText: 1
 --- !u!1 &1880622934
 GameObject:
   m_ObjectHideFlags: 0
@@ -16592,8 +16567,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f8af52a7592cdf4ba8fa01e23c29690, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mapPic: {fileID: 575019292}
-  normalizedPos: {x: 0.49526367, y: 0.64326173}
 --- !u!114 &1994285682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18006,3 +17979,57 @@ SceneRoots:
   - {fileID: 102707600}
   - {fileID: 1938206299}
   - {fileID: 640648271}
+--- !u!114 &7000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629251762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a7f1d29b6e4a58a1c0d9e4f2b73a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftCursor: {fileID: 320821637}
+  rightCursor: {fileID: 676422451}
+  background: {fileID: 194048309}
+  duration: 1
+  offset: 5
+  backgroundMinAlpha: 0.5
+--- !u!114 &7000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475762317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a7f1d29b6e4a58a1c0d9e4f2b73a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftCursor: {fileID: 1009785406}
+  rightCursor: {fileID: 1098065772}
+  background: {fileID: 1907030310}
+  duration: 1
+  offset: 5
+  backgroundMinAlpha: 0.5
+--- !u!114 &7000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583584103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a7f1d29b6e4a58a1c0d9e4f2b73a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftCursor: {fileID: 329911801}
+  rightCursor: {fileID: 1307517535}
+  background: {fileID: 306748288}
+  duration: 1
+  offset: 5
+  backgroundMinAlpha: 0.5

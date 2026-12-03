@@ -8,7 +8,7 @@ public class Popup : MonoBehaviour
 {
     static Popup _instance;
 
-    [SerializeField] SingleButton[] buttons;
+    [SerializeField] TriggerButton[] buttons;
     [SerializeField] TMP_Text popupText;
 
     private CanvasGroup _canvasGroup;

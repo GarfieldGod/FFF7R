@@ -34,6 +34,7 @@ public class TriggerButton : UIButton
         if (!_lit || Time.unscaledTime < _until) return;
         _lit = false;
         Refresh(true, flashChangesText);
+        if (Hovered) OnHover(true);     // 鼠标还停在上面 → hover 必须接回来
     }
 
     void OnDisable()

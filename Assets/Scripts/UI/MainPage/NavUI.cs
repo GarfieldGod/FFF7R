@@ -6,7 +6,7 @@ using UnityEngine;
 public class NavUI : MonoBehaviour
 {
     [SerializeField] private int defaultIndex = 0;
-    [SerializeField] private NavButton[] navButtons;
+    [SerializeField] private SwitchButton[] navButtons;
     [SerializeField] private PageSwitcher pageSwitcher;
 
     public Action<int> OnNavButtonSelected;
@@ -32,7 +32,7 @@ public class NavUI : MonoBehaviour
             button.OnClick -= SelectButton;
     }
 
-    public void SelectButton(NavButton btn)
+    public void SelectButton(SwitchButton btn)
     {
         foreach (var button in navButtons) button.Deselect();
         int index = Array.IndexOf(navButtons, btn);

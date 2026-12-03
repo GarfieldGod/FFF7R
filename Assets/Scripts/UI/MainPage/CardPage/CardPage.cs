@@ -9,11 +9,11 @@ public class CardPage : MonoBehaviour
     [Header("查看页")]
     [SerializeField] CardDeckPanel deckPanel;
     [SerializeField] CardDetailPanel detailPanel;
-    [SerializeField] NavButton editButton;
+    [SerializeField] TriggerButton editButton;
 
     [Header("编辑页")]
     [SerializeField] CardDeckEditor editPanel;
-    [SerializeField] NavButton SaveButton;
+    [SerializeField] TriggerButton SaveButton;
 
     [Header("外部引用")]
     [SerializeField] CanvasGroup hud;
@@ -40,14 +40,14 @@ public class CardPage : MonoBehaviour
         SaveButton.OnClick -= Save;
     }
 
-    void Edit(NavButton button)
+    void Edit(TriggerButton button)
     {
         pageSwitcher.SwitchToPage(1);
 
         editPanel.EditDeck(deckPanel.CurrentDeckIndex);
     }
 
-    void Save(NavButton button)
+    void Save(TriggerButton button)
     {
         bool success = editPanel.SaveDeck();
         if (success)

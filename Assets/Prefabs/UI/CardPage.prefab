@@ -420,7 +420,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 288456499825295897}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -440,8 +440,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &397874573880433325
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,9 +497,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 397874573880433325}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.5
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 825726306059848098}
@@ -519,8 +519,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &593505943096240616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1014,7 +1012,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 824707163841917240}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -1034,8 +1032,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &899655464247208045
 GameObject:
   m_ObjectHideFlags: 0
@@ -1951,7 +1947,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2384694738079809469}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -1971,8 +1967,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &2506933621923009377
 GameObject:
   m_ObjectHideFlags: 0
@@ -2321,7 +2315,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2862104481299833919}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -2341,8 +2335,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &2907682513930630658
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,9 +3513,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3799247829478934415}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.5
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 3103373674346896415}
@@ -3541,8 +3535,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &4000551793384850764
 GameObject:
   m_ObjectHideFlags: 0
@@ -3825,7 +3817,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4087547692411251350}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -3845,8 +3837,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1 &4306866667680058001
 GameObject:
   m_ObjectHideFlags: 0
@@ -6519,7 +6509,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8992386461626483841}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 88e7c4b8be7af1b428a5369f12fae09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   normalImage: {fileID: 0}
@@ -6539,8 +6529,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!1001 &375727635109083091
 PrefabInstance:
   m_ObjectHideFlags: 0

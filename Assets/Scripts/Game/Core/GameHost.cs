@@ -20,7 +20,7 @@ public sealed class GameHost : MonoBehaviour
 
     [Header("卡牌确认")]
     [SerializeField] private CardPage cardConfirmPanel;
-    [SerializeField] NavButton navButton;
+    [SerializeField] TriggerButton navButton;
 
     private GameBootstrap _boot;
     private GameRuntime _runtime;
@@ -74,7 +74,7 @@ public sealed class GameHost : MonoBehaviour
             turnLimit: m == null ? turnLimit : m.turnLimit, seed: m == null ? seed : m.seed);
     }
 
-    void StartMatch(NavButton button)
+    void StartMatch(TriggerButton button)
     {
         if (App.Save.CardDeck(cardConfirmPanel.CurrentIndex).Count != DeckRules.DECK_SIZE)
         {

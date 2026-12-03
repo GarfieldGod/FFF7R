@@ -19,7 +19,7 @@ public class StageInfoPanel : UIPanel
     [SerializeField] float mapViewRatio = 1;
 
     [Header("开始按钮")]
-    [SerializeField] NavButton startButton;
+    [SerializeField] TriggerButton startButton;
 
     SpriteBinder _icon;
     MatchDef _match;
@@ -79,5 +79,5 @@ public class StageInfoPanel : UIPanel
         else rewardCardDetail.gameObject.SetActive(false);
     }
 
-    void StartMatch(NavButton btn) => RequestMatch?.Invoke(_match);
+    void StartMatch(TriggerButton btn) => RequestMatch?.Invoke(_match);
 }

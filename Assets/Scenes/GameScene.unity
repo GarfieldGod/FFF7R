@@ -615,9 +615,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 157323270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a00396d60f7ae498ede22b5d3e92d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f14aa1d291b94241a3d75caa784ae2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  flashTime: 0.5
+  flashChangesText: 0
   normalImage: {fileID: 0}
   hideNormalWhenSelected: 0
   selectedEffect: {fileID: 877465957}
@@ -635,8 +637,6 @@ MonoBehaviour:
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
   textDeselected: 
   textSelected: 
-  mode: 0
-  momentaryHoldTime: 0.15
 --- !u!222 &157323273
 CanvasRenderer:
   m_ObjectHideFlags: 0
