@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,6 +54,15 @@ public class CardPage : MonoBehaviour
         {
             pageSwitcher.SwitchToPage(0);
             deckPanel.Flush();
+        }
+        else
+        {
+            var buttons = new List<(string, Action)>
+            {
+                ("不保存内容结束变更", () => { pageSwitcher.SwitchToPage(0); deckPanel.Flush(); }),
+                ("继续编辑牌组", null)
+            };
+            Popup.Show("此牌组无法参加卡片对战。\n请将15张卡片编成牌组以参加卡片对战。\n是否要结束编辑牌组？", buttons);
         }
     }
 

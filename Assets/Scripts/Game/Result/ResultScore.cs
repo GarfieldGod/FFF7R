@@ -22,8 +22,11 @@ public class ResultScore : MonoBehaviour
 
     int _scoreValue = 5;
 
+    void Start() => _score.SetNumber(0, false);
+
     void Update()
     {
+        // test
         if (Input.GetKeyDown(KeyCode.Space))
         {
             _scoreValue += _scoreValue;
