@@ -56,7 +56,7 @@ public class MapPage : MonoBehaviour, IPage
 
     void Focus(NodeInfo info)
     {
-        stageInfoPanel.Show(info);
+        stageInfoPanel.ShowNode(info);
         mapView.SetFocus(info.PosOnMap, focusOffset);
         mapCursor.EnableCursor(info.PosOnMap);
     }
