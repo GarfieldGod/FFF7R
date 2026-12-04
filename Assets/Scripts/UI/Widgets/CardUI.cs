@@ -35,18 +35,22 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     private Vector2 _cursorBase;
     private Tweener _cursorTween;
 
-    public void Awake()
+    bool _inited;
+
+    void EnsureInit()
     {
-        faceCG = face.GetComponent<CanvasGroup>();
-        _cursorBase = Cursor.rectTransform.anchoredPosition;
+        if (_inited) return;
+        _inited = true;
 
-        frame.gameObject.SetActive(showFrame);
-        frameHighLight.gameObject.SetActive(showFrame);
-        Cursor.gameObject.SetActive(showCursor);
+        if (face != null && faceCG == null) faceCG = face.GetComponent<CanvasGroup>();
+        if (Cursor != null) _cursorBase = Cursor.rectTransform.anchoredPosition;
 
-        UIUtils.SetAlpha(frameHighLight, 0);
-        UIUtils.SetAlpha(Cursor, 0);
+        if (frame != null) frame.gameObject.SetActive(showFrame);
+        if (frameHighLight != null) { frameHighLight.gameObject.SetActive(showFrame); UIUtils.SetAlpha(frameHighLight, 0); }
+        if (Cursor != null) { Cursor.gameObject.SetActive(showCursor); UIUtils.SetAlpha(Cursor, 0); }
     }
+
+    void Awake() => EnsureInit();
 
     void OnDisable()
     {
@@ -66,13 +70,17 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
     public void Bind(CardDefView def, PlayerSeat seat = PlayerSeat.None, bool animate = false)
     {
+        EnsureInit();
         faceCG.DOKill();
 
         float target = def == null ? 0 : 1;
-        if (!animate || Mathf.Approximately(faceCG.alpha, target))
-            faceCG.alpha = target;                                    // 直接赋值
-        else
-            faceCG.DOFade(target, faceFadeTime).SetLink(gameObject);
+        if (faceCG != null)
+        {
+            if (!animate || Mathf.Approximately(faceCG.alpha, target))
+                faceCG.alpha = target;
+            else
+                faceCG.DOFade(target, faceFadeTime).SetLink(gameObject);   
+        }
 
         if (def != null) {
             face.SetCardInHand(def, seat);
@@ -81,10 +89,15 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
         Def = def;
     }
 
-    public void OnPointerClick(PointerEventData e) => Clicked?.Invoke(Def != null ? Def.CardCode : null);
+    public void OnPointerClick(PointerEventData e) {
+        EnsureInit();
+        Clicked?.Invoke(Def != null ? Def.CardCode : null);
+    }
 
     public void OnPointerEnter(PointerEventData e)
     {
+        EnsureInit();
+
         if (showFrame)
         {
             frameHighLight.DOKill();
@@ -113,6 +126,8 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
     public void OnPointerExit(PointerEventData e)
     {
+        EnsureInit();
+
         if (showFrame)
         {
             frameHighLight.DOKill();

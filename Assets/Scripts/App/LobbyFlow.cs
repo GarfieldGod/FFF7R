@@ -8,17 +8,14 @@ public class LobbyFlow : MonoBehaviour
     [SerializeField] MainMenuController menu;
     [SerializeField] CanvasGroup mainMenuCanvas;
     [SerializeField] CanvasGroup mainPageCanvas;
-    [SerializeField] Image fadeMask;
     [SerializeField] float revealTime = 0.3f;
-
-    Sequence _seq;
 
     void Awake()  => menu.OnFadeOutFinished += OnMenuFadedOut;
     void OnDestroy() => menu.OnFadeOutFinished -= OnMenuFadedOut;
 
     void Start()
     {
-        Reset();
+        ShowMainMenu();
 
         EnterGame(() => menu.AnimeIn());
     }
@@ -27,53 +24,30 @@ public class LobbyFlow : MonoBehaviour
     {
         if (index == 0)
         {
-            
+            LobbyTransform(() => {
+                SetCanvasVisible(mainMenuCanvas, false);
+                SetCanvasVisible(mainPageCanvas, true);
+            });
         }
-        LobbyTransform(() => {
-            SetCanvasVisible(mainMenuCanvas, false);
-            SetCanvasVisible(mainPageCanvas, true);
-        });
+        else
+        {
+            menu.AnimeIn();
+        }
     }
 
     void EnterGame(Action after = null)
     {
-        fadeMask.SetAlpha(1);
-        fadeMask.raycastTarget = true;
-
-        _seq?.Kill();
-        _seq = DOTween.Sequence();
-
-        _seq.Append(fadeMask.DOFade(0f, revealTime));
-
-        _seq.OnComplete(() => { fadeMask.raycastTarget = false; after?.Invoke();});
-        _seq.SetLink(gameObject);
+        ScreenFader.Cut(true);
+        ScreenFader.FadeOut(revealTime, after);
     }
 
-    public void ReturnToMenu() => LobbyTransform(() => Reset(), () => menu.AnimeIn());
+    public void ReturnToMenu() => LobbyTransform(() => ShowMainMenu(), () => menu.AnimeIn());
 
-    void LobbyTransform(Action onTransforming = null, Action after = null)
-    {
-        fadeMask.SetAlpha(0);
-        fadeMask.raycastTarget = true;
-
-        _seq?.Kill();
-        _seq = DOTween.Sequence();
-
-        _seq.Append(fadeMask.DOFade(1f, revealTime));
-        _seq.AppendCallback(() => onTransforming?.Invoke());
-        _seq.Append(fadeMask.DOFade(0f, revealTime));
-
-        _seq.OnComplete(() => { fadeMask.raycastTarget = false; after?.Invoke();});
-        _seq.SetLink(gameObject);
-    }
+    void LobbyTransform(Action onTransforming = null, Action after = null) => ScreenFader.Cover(onTransforming, after, revealTime);
 
     public void QuitGame()
     {
-        _seq?.Kill();
-        fadeMask.raycastTarget = true;
-        _seq = DOTween.Sequence();
-        _seq.Append(fadeMask.DOFade(1f, revealTime));
-        _seq.OnComplete(() =>
+        Action quit = () =>
         {
             App.Save.Flush();
     #if UNITY_EDITOR
@@ -81,8 +55,9 @@ public class LobbyFlow : MonoBehaviour
     #else
             Application.Quit();
     #endif
-        });
-        _seq.SetLink(gameObject);
+        };
+
+        ScreenFader.FadeIn(revealTime, quit);
     }
 
     void SetCanvasVisible(CanvasGroup canvas, bool active)
@@ -91,9 +66,21 @@ public class LobbyFlow : MonoBehaviour
         canvas.SetInteractable(active);
     }
 
-    void Reset()
+    public void ShowMainMenu()
     {
         SetCanvasVisible(mainMenuCanvas, true);
+        SetCanvasVisible(mainPageCanvas, false);
+    }
+
+    public void ShowMainPage()
+    {
+        SetCanvasVisible(mainMenuCanvas, false);
+        SetCanvasVisible(mainPageCanvas, true);
+    }
+
+    public void HideLobby()
+    {
+        SetCanvasVisible(mainMenuCanvas, false);
         SetCanvasVisible(mainPageCanvas, false);
     }
 }

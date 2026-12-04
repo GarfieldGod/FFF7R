@@ -24,8 +24,8 @@ public class CardDetailPanel : UIPanel
             return;
         }
 
-        FlushCardInfo(def);
         Show();
+        FlushCardInfo(def);
     }
 
     public void FlushCardInfo(CardDefView def)

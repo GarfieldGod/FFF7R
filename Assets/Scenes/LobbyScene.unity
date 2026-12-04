@@ -4988,7 +4988,6 @@ MonoBehaviour:
   menu: {fileID: 1627834518}
   mainMenuCanvas: {fileID: 102707601}
   mainPageCanvas: {fileID: 488529170}
-  fadeMask: {fileID: 862287655}
   revealTime: 0.5
 --- !u!114 &640648274
 MonoBehaviour:
@@ -5002,7 +5001,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f2cd5df324f2144bb5a5c98f193d5cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fadeMask: {fileID: 862287655}
   lobbyCanvases:
   - {fileID: 102707596}
   - {fileID: 488529165}
@@ -7179,6 +7177,7 @@ GameObject:
   - component: {fileID: 862287654}
   - component: {fileID: 862287656}
   - component: {fileID: 862287655}
+  - component: {fileID: 862287657}
   m_Layer: 5
   m_Name: BlackMask
   m_TagString: Untagged
@@ -7243,6 +7242,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 862287653}
   m_CullTransparentMesh: 1
+--- !u!114 &862287657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862287653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56603fd3f5bd14a89dabcd47a24fa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mask: {fileID: 0}
+  defaultFadeTime: 0.15
+  startBlack: 0
 --- !u!224 &877569694 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 215935309999683808, guid: 360e3a5d00c55cc4a91a02c1c6c30ba1, type: 3}
@@ -12539,14 +12553,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   defaultPageIndex: 2
   useBlackMask: 0
-  blackMask: {fileID: 0}
   maskFadeTime: 0.15
   pages:
   - {fileID: 780696996}
   - {fileID: 1756187818}
   - {fileID: 1537410923}
   - {fileID: 41396395}
-  pageFadeTime: 0.2
+  pageFadeTime: 0
   pageSwitchMix: 0
   yOffset: -50
 --- !u!1 &1618220157
@@ -15943,8 +15956,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 862287654}
   - {fileID: 1781062711}
+  - {fileID: 862287654}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

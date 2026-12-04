@@ -28,6 +28,11 @@ public class MapPage : UIPanel
         }
     }
 
+    void OnEnable()
+    {
+        if (mapNodeLayer != null) mapNodeLayer.UpdateState();
+    }
+
     void OnDestroy()
     {
         mapNodeLayer.NodeClicked -= OnNodeClick;

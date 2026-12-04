@@ -40,12 +40,7 @@ public class CardPage : MonoBehaviour
         SaveButton.OnClick -= Save;
     }
 
-    void Edit(TriggerButton button)
-    {
-        pageSwitcher.SwitchToPage(1);
-
-        editPanel.EditDeck(deckPanel.CurrentDeckIndex);
-    }
+    void Edit(TriggerButton button) => pageSwitcher.SwitchToPage(1);
 
     void Save(TriggerButton button)
     {
@@ -66,5 +61,8 @@ public class CardPage : MonoBehaviour
         }
     }
 
-    void OnSubPageSwitch(int prev, int next) => hud.SetVisibility(next == 0, true);
+    void OnSubPageSwitch(int prev, int next) {
+        if (next == 1) editPanel.EditDeck(deckPanel.CurrentDeckIndex);
+        hud.SetVisibility(next == 0, true);
+    }
 }

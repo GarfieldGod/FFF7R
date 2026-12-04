@@ -13,6 +13,7 @@ public class CardSlotsView : MonoBehaviour
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] Image scrollHandle;
 
+    List<(string Code, int Cur, int Max)> _data;
     List<CardUISlot> slots = new List<CardUISlot>();
     Coroutine _buildCo;
 
@@ -22,9 +23,14 @@ public class CardSlotsView : MonoBehaviour
     {
         if (slotSource == null) { HideFrom(0); return; }
 
-        var data = BuildSlotsData(slotSource, countSource);
+        _data = BuildSlotsData(slotSource, countSource);
 
-        Render(data);
+        Render(_data);
+    }
+
+    void OnEnable()
+    {
+        if (_data != null) Render(_data);   // 激活后补上，Render 是幂等的
     }
 
     public void ScrollToTop()
@@ -80,6 +86,7 @@ public class CardSlotsView : MonoBehaviour
 
     void Render(List<(string Code, int Cur, int Max)> items)
     {
+        if (!isActiveAndEnabled) return;
         if (_buildCo != null) { StopCoroutine(_buildCo); _buildCo = null; }
         int common = Mathf.Min(items.Count, slots.Count);
 
