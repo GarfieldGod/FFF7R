@@ -119,3 +119,10 @@ steam_appid.txt
 
 // 忽略8192*8192大地图
 Assets/ArtAssets/UI/MainPage/MapPage/Map/MapPicture
+
+# ---------- C# Dev Kit 本地缓存与 Unity junction ----------
+# .unity 是指向 C:\Program Files\Unity 的目录
+# 不忽略的话 git 会把整个 Unity 安装目录当真实目录跟踪。
+/.unity
+# Dev Kit 11.12 的工程数据缓存（cacheInProjectFolder=true 时写在 csproj 旁边）
+*.csproj.lscache

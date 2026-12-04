@@ -1,0 +1,37 @@
+<Project>
+
+  <!--
+    C# Dev Kit 11.12 的 ProjectData 缓存缺陷规避。
+
+    症状：.csproj.lscache 里把 Unity 的引用写成
+          ../../../../../../C:/Program Files/Unity/.../UnityEngine.CoreModule.dll
+    项目在 F:，Unity 在 C:，这串相对路径上跳后拼盘符，解析成
+    F:\C:\Program Files\...（不存在），Roslyn 于是丢掉全部引用，
+    报 CS0518「预定义类型 System.Object 未定义」/ CS0246。
+
+    做法：把 Unity 的 HintPath 重定向到工程内的 .unity junction
+    （.unity -> C:\Program Files\Unity），使引用与项目同盘，
+    相对化后成为 .unity\Editor\...，可以正常解析。
+
+    Unity 用自带的 Roslyn 编译，不读本文件；只影响 MSBuild / VS Code。
+    相关 issue: microsoft/vscode-dotnettools#3937 #3938
+  -->
+
+  <Target Name="RedirectUnityEditorReferencePaths"
+          BeforeTargets="ResolveAssemblyReferences;ResolveAssemblyReferencesDesignTime;CoreCompile">
+
+    <ItemGroup>
+      <_UnityRefOld Include="@(Reference)"
+                    Condition="$([System.String]::Copy('%(Reference.HintPath)').StartsWith('C:\Program Files\Unity\'))" />
+
+      <_UnityRefNew Include="@(_UnityRefOld)">
+        <HintPath>$([System.String]::Copy('%(HintPath)').Replace('C:\Program Files\Unity\', '$(MSBuildThisFileDirectory).unity\'))</HintPath>
+      </_UnityRefNew>
+
+      <Reference Remove="@(_UnityRefOld)" />
+      <Reference Include="@(_UnityRefNew)" />
+    </ItemGroup>
+
+  </Target>
+
+</Project>

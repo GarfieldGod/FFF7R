@@ -84,5 +84,8 @@
         "Tweener",
         "UGUI"
     ],
-    "dotnet.preferCSharpExtension": false
+    "dotnet.preferCSharpExtension": false,
+    "dotnet.projects.enableFileBasedPrograms": false,
+    // 语言服务缓存(.lscache)写在 csproj 旁边，避免跨盘相对路径解析失败
+    "dotnet.projectsystem.cacheInProjectFolder": true
 }
