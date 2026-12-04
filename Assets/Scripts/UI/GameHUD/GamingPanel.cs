@@ -20,8 +20,6 @@ public class GamingPanel : UIPanel
 
         cardSelector.FocusChanged += OnFocusChanged;
         passButton.OnClick += PassTurn;
-
-        CardText.Show();
     }
 
     void OnDestroy()
@@ -35,24 +33,10 @@ public class GamingPanel : UIPanel
     public void OnTurnBegin(PlayerSeat seat)
     {
         turnBanner.Show(seat);
-
-        bool myTurn = seat == localSeat;
-        passButton.Active(myTurn);
+        passButton.Active(seat == localSeat);
     }
 
-    public void OnMatchEnd(IGameQuery q){
-        passButton.Hide();
-        CardText.Hide();
-    }
+    public void OnMatchEnd(IGameQuery q) => Hide();
 
-    public void OnFocusChanged(Card card)
-    {
-        if (card == null)
-        {
-            CardText.SetText(string.Empty);
-            return;
-        }
-
-        CardText.SetText(card.Description);
-    }
+    public void OnFocusChanged(Card card) => CardText.SetText(card == null ? string.Empty : card.Description);
 }

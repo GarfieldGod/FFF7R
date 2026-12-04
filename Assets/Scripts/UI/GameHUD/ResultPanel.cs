@@ -25,30 +25,7 @@ public class ResultPanel : UIPanel
     private static readonly Color WIN_COLOR= new Color(241/255f, 193/255f, 92/255f);
     private static readonly Color LOSE_COLOR= new Color(177/255f, 180/255f, 177/255f);
 
-    protected override void Awake()
-    {
-        base.Awake();
-
-        scoreLayer.SetAlpha(0);
-        scoreLayer.SetActive(false);
-
-        nameLayer.SetAlpha(0);
-        nameLayer.SetActive(false);
-
-        winBg.SetAlpha(0);
-        winBg.SetActive(false);
-
-        loseBg.SetAlpha(0);
-        loseBg.SetActive(false);
-
-        resultLayer.SetAlpha(0);
-        resultLayer.SetActive(false);
-    }
-
-    public void OnMatchStart(IGameQuery q)
-    {
-        nameLayer.SetAlpha(1);
-    }
+    public void OnMatchStart(IGameQuery q) => nameLayer.SetAlpha(1);
 
     public void OnMatchEnd(IGameQuery q) {
         scoreLayer.SetAlpha(1);
@@ -90,7 +67,7 @@ public class ResultPanel : UIPanel
     
         if (me == winner) winBg.SetAlpha(1);
         else loseBg.SetAlpha(1);
-    
+
         resultLayer.SetAlpha(1, 1);
         resultLayer.SetActive(true);
         Debug.Log("Winner: " + winner);

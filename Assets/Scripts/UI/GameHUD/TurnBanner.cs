@@ -12,13 +12,14 @@ public class TurnBanner : MonoBehaviour
     [SerializeField] Image bgImage;
     [SerializeField] Image textImage;
 
-    public event Action OnComplete;
-
     Sequence _seq;
-    int _requestToken;
+    SpriteBinder _bg;
+    SpriteBinder _text;
 
     void Awake()
     {
+        _bg = new SpriteBinder(bgImage);
+        _text = new SpriteBinder(textImage);
         ResetImage();
     }
 
@@ -44,49 +45,19 @@ public class TurnBanner : MonoBehaviour
         if (seat == PlayerSeat.None) return;
         if (this == null) return;
 
+        _seq?.Kill(); // 立即收掉上一轮，别等加载
         string bgPic   = seat == PlayerSeat.Player ? "TurnBanner_Player" : "TurnBanner_Rival";
         string textPic = seat == PlayerSeat.Player ? "Text_PlayerTurn"    : "Text_RivalTurn";
 
-        int token = ++_requestToken;      // 本次请求的编号
-        _seq?.Kill();                     // 立即收掉上一轮，别等加载
-
-        Sprite bg = null, txt = null;
         int pending = 2;
-
         void OnOneDone()
         {
             if (--pending > 0) return;
-            if (this == null) return;              // 对象已销毁
-            if (token != _requestToken) return;    // 已被更新的请求取代
-            if (bg == null || txt == null)         // 加载失败，不播
-            {
-                Debug.LogWarning($"TurnBanner sprite missing: {bgPic} / {textPic}");
-                return;
-            }
-
-            bgImage.sprite   = bg;
-            textImage.sprite = txt;
             Show();
         }
 
-        GameAssets.Sprites.Request(bgPic,   s => { bg  = s; OnOneDone(); });
-        GameAssets.Sprites.Request(textPic, s => { txt = s; OnOneDone(); });
-    }
-
-    public void UnsafeShow(PlayerSeat seat)
-    {
-        if (seat == PlayerSeat.None) return;
-
-        string bgPic = seat == PlayerSeat.Player ? "TurnBanner_Player" : "TurnBanner_Rival";
-        string textPic = seat == PlayerSeat.Player ? "Text_PlayerTurn" : "Text_RivalTurn";
-
-        GameAssets.Sprites.Request(bgPic, (s) => {
-            bgImage.sprite = s;
-            GameAssets.Sprites.Request(textPic, (s) => {
-                textImage.sprite = s;
-                Show();
-            });
-        });
+        _bg.Set(bgPic, _ => OnOneDone());
+        _text.Set(textPic, _ => OnOneDone());
     }
 
     private void Show()
@@ -112,7 +83,6 @@ public class TurnBanner : MonoBehaviour
         _seq.Join(textImage.DOFade(0f, transTime));
         _seq.Join(textImage.transform.DOScale(1.4f, transTime).SetEase(Ease.InQuad));
 
-        _seq.OnComplete(() => OnComplete?.Invoke());
         _seq.SetLink(gameObject);
     }
 }

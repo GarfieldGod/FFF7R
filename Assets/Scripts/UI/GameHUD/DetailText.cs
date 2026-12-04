@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class DetailText : MonoBehaviour
 {
     [SerializeField] private TMP_Text text;
-    [SerializeField] private CanvasGroup group;
 
     [Header("动画")]
     [SerializeField] private float fadeInTime  = 0.12f;
@@ -36,16 +35,6 @@ public class DetailText : MonoBehaviour
         _fade?.Kill();
         if (text.text != content) text.text = content;
         _fade = text.DOFade(1f, fadeInTime).SetUpdate(true);   // 从当前 alpha 淡入，不重置
-    }
-
-    public void Hide()
-    {
-        group.alpha = 0f;
-    }
-
-    public void Show()
-    {
-        group.alpha = 1f;
     }
 
     void OnDisable()

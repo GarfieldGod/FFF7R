@@ -2247,6 +2247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 616975661}
   - component: {fileID: 616975662}
+  - component: {fileID: 616975663}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -2287,6 +2288,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &616975663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616975660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &631824012
 GameObject:
   m_ObjectHideFlags: 0
@@ -2444,7 +2460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2631,6 +2647,7 @@ GameObject:
   m_Component:
   - component: {fileID: 708379408}
   - component: {fileID: 708379409}
+  - component: {fileID: 708379410}
   m_Layer: 5
   m_Name: LoseBg
   m_TagString: Untagged
@@ -2673,6 +2690,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &708379410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708379407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &716795217
 GameObject:
   m_ObjectHideFlags: 0
@@ -3611,6 +3643,7 @@ GameObject:
   m_Component:
   - component: {fileID: 875361872}
   - component: {fileID: 875361873}
+  - component: {fileID: 875361874}
   m_Layer: 5
   m_Name: Result
   m_TagString: Untagged
@@ -3654,6 +3687,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &875361874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875361871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &877465955
 GameObject:
   m_ObjectHideFlags: 0
@@ -3895,6 +3943,7 @@ GameObject:
   m_Component:
   - component: {fileID: 918314150}
   - component: {fileID: 918314151}
+  - component: {fileID: 918314152}
   m_Layer: 5
   m_Name: Score
   m_TagString: Untagged
@@ -3935,6 +3984,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &918314152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918314149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &925941710
 GameObject:
   m_ObjectHideFlags: 0
@@ -4319,7 +4383,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 969824191}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -4537,9 +4601,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1079995987}
   - component: {fileID: 1079995989}
-  - component: {fileID: 1079995988}
   - component: {fileID: 1079995990}
-  - component: {fileID: 1079995991}
   m_Layer: 5
   m_Name: CardDetail
   m_TagString: Untagged
@@ -4567,36 +4629,6 @@ RectTransform:
   m_AnchoredPosition: {x: -600, y: -450}
   m_SizeDelta: {x: 1024, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1079995988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1079995986}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.5882353}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d5b1f154b23834c428ad6c3c3c6defb5, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1079995989
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4618,22 +4650,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   text: {fileID: 700218160}
-  group: {fileID: 1079995991}
   fadeInTime: 0.12
   holdTime: 0.5
   fadeOutTime: 0.2
---- !u!225 &1079995991
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1079995986}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &1089263923
 GameObject:
   m_ObjectHideFlags: 0
@@ -6572,6 +6591,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1893607824}
   - component: {fileID: 1893607825}
+  - component: {fileID: 1893607826}
   m_Layer: 5
   m_Name: WinBg
   m_TagString: Untagged
@@ -6614,6 +6634,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &1893607826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893607823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &1908004405
 GameObject:
   m_ObjectHideFlags: 0

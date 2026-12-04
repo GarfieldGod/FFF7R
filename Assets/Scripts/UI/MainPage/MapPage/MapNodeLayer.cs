@@ -31,12 +31,12 @@ public class MapNodeLayer : MonoBehaviour
                 (def.normalizedPos.y - 0.5f) * mapSize.y);
 
             rt.anchoredPosition = pos;
+            nodeView.Rebase();
 
             MapNodeState state = ResolveState(def, App.Save);
             var nodeInfo = new NodeInfo(def, state, pos);
             nodeView.Bind(nodeInfo);
             nodeView.OnClicked += OnNodeClicked;
-            nodeView.Rebase();
 
             _spawned.Add(nodeView);
         }

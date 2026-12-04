@@ -66,12 +66,5 @@ public class CardPage : MonoBehaviour
         }
     }
 
-    void OnSubPageSwitch(int prev, int next) => SetHud(next == 0);
-
-    void SetHud(bool visible)
-    {
-        if (hud == null) return;
-        if (visible) hud.Show(true);
-        else hud.Hide(true);
-    }
+    void OnSubPageSwitch(int prev, int next) => hud.SetVisibility(next == 0, true);
 }

@@ -77,4 +77,12 @@ public static class UIUtils
         target.blocksRaycasts = active;
         target.interactable = active;
     }
+
+    public static void SetVisibility(this UIPanel target, bool active, bool immediate = false)
+    {
+        if (target == null) return;
+
+        if (active) target.Show(immediate);
+        else target.Hide(immediate);
+    }
 }
