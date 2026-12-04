@@ -69,7 +69,7 @@ public class ResultPanel : UIPanel
         else loseBg.SetAlpha(1);
 
         resultLayer.SetAlpha(1, 1);
-        resultLayer.SetActive(true);
+        resultLayer.SetInteractable(true);
         Debug.Log("Winner: " + winner);
     }
 }

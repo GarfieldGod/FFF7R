@@ -88,7 +88,7 @@ public class LobbyFlow : MonoBehaviour
     void SetCanvasVisible(CanvasGroup canvas, bool active)
     {
         canvas.gameObject.SetActive(active);
-        canvas.SetActive(active);
+        canvas.SetInteractable(active);
     }
 
     void Reset()

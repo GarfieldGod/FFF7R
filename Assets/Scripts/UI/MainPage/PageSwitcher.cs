@@ -1,43 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
-
-public interface IPage
-{
-    void OnPageShow();
-    void OnPageHide();
-}
-
-struct PageContext
-{
-    public CanvasGroup canvasGroup;
-    public RectTransform rectTransform;
-    public Vector2 basePos;
-    public IPage page;
-    public PageContext(CanvasGroup canvasGroup, RectTransform rectTransform)
-    {
-        this.canvasGroup = canvasGroup;
-        this.rectTransform = rectTransform;
-        basePos = rectTransform.anchoredPosition;
-        page = canvasGroup.GetComponent<IPage>();
-    }
-
-    public void SetActive(bool active)
-    {
-        canvasGroup.interactable = active;
-        canvasGroup.blocksRaycasts = active;
-    }
-
-    public void Reset(float yOffset = 0)
-    {
-        canvasGroup.alpha = 0;
-        SetActive(false);
-        rectTransform.anchoredPosition = new (basePos.x, basePos.y + yOffset);
-    }
-}
 
 public class PageSwitcher : MonoBehaviour
 {
@@ -50,29 +14,23 @@ public class PageSwitcher : MonoBehaviour
     [SerializeField] private float maskFadeTime = 0.15f;
 
     [Header("浅入浅出切换")]
-    [SerializeField] private CanvasGroup[] pageCanvasGroups;
-    [SerializeField] private float pageFadeTime = 0.2f;
+    [SerializeField] private UIPanel[] pages;
+    [SerializeField] [Tooltip("该设置会覆盖所有被管理的页面")]private float pageFadeTime = 0.2f;
     [SerializeField] private bool pageSwitchMix = false;
     [SerializeField] float yOffset = 50;
 
-    private PageContext[] _pages;
     private int _index = -1;
-
-    Sequence _seq;
+    private Sequence _seq;
 
     public event Action<int, int> OnSwitchComplete;
 
     void Awake()
     {
-        _pages = new PageContext[pageCanvasGroups.Length];
-        for (int i = 0; i < pageCanvasGroups.Length; i++)
-        {
-            _pages[i] = new PageContext(pageCanvasGroups[i], pageCanvasGroups[i].GetComponent<RectTransform>());
-        }
-
-        foreach(var page in _pages) {
-            page.Reset();
-        }
+        if (pages != null)
+            for (int i = 0; i < pages.Length; i++)
+            {
+                pages[i].fadeTime = pageFadeTime;
+            }
 
         if (blackMask != null)
         {
@@ -85,7 +43,7 @@ public class PageSwitcher : MonoBehaviour
 
     public void SwitchToPage(int index, bool animate = true)
     {
-        if (_pages == null || index < 0 || index >= _pages.Length) return;
+        if (pages == null || index < 0 || index >= pages.Length) return;
         if (index == _index) return;
 
         if (!useBlackMask)
@@ -122,55 +80,33 @@ public class PageSwitcher : MonoBehaviour
         _seq.OnComplete(() => { blackMask.raycastTarget = false; _seq = null; });
     }
 
-    void DoSwitch(int index, bool animate = true)
+    void DoSwitch(int index, bool animate)
     {
-        var next = _pages[index];
+        var prev = _index >= 0 ? pages[_index] : null;
+        var next = pages[index];
 
-        if (animate) AnimateSwitch(next);
-        else SnapSwitch(next);
-
-        OnSwitchComplete?.Invoke(_index, index);
-        _index = index;
-    }
-
-    void SnapSwitch(PageContext next)
-    {
-        if (_index < _pages.Length && _index >= 0)
+        if (!animate || prev == null)
         {
-            var last = _pages[_index];
-            last.canvasGroup.alpha = 0;
-            last.SetActive(false);
-            last.rectTransform.anchoredPosition = last.basePos;
+            prev?.Hide(true);
+            next.Show(true);
         }
-
-        next.canvasGroup.alpha = 1;
-        next.SetActive(true);
-        next.rectTransform.anchoredPosition = next.basePos;
-    }
-
-    void AnimateSwitch(PageContext next)
-    {
-        _seq?.Kill();
-        _seq = DOTween.Sequence().SetLink(gameObject);
-        next.Reset(-yOffset);
-
-        if (_index < _pages.Length && _index >= 0)
-        {
-            var last = _pages[_index];
-            _seq.Append(last.canvasGroup.DOFade(0, pageFadeTime));
-            _seq.Join(last.rectTransform.DOAnchorPosY(last.basePos.y + yOffset, pageFadeTime));
-            last.SetActive(false);
-            last.page?.OnPageHide();
-        }
-
-        if (!pageSwitchMix)
-            _seq.Append(next.canvasGroup.DOFade(1, pageFadeTime));
         else
-            _seq.Join(next.canvasGroup.DOFade(1, pageFadeTime));
-        
-        _seq.Join(next.rectTransform.DOAnchorPosY(next.basePos.y, pageFadeTime));
+        {
+            prev.hiddenOffset = new Vector2(0f,  yOffset);
+            next.hiddenOffset = new Vector2(0f, -yOffset);
 
-        next.SetActive(true);
-        next.page?.OnPageShow();
+            var t = prev.Hide();
+            if (pageSwitchMix) { next.Show(); }
+            else if (t != null)
+            {
+                int target = index;
+                t.OnComplete(() => { if (_index == target) next.Show(); });
+            }
+            else next.Show();
+        }
+
+        int old = _index;
+        _index = index;
+        OnSwitchComplete?.Invoke(old, index);
     }
 }

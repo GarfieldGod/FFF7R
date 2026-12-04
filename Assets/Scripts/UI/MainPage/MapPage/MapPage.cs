@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class MapPage : MonoBehaviour, IPage
+public class MapPage : UIPanel
 {
     [SerializeField] WorldDef world;
     [SerializeField] MapView mapView;
@@ -67,8 +67,10 @@ public class MapPage : MonoBehaviour, IPage
         stageInfoPanel.Hide();
     }
 
-    public void OnPageShow() => mapNodeLayer.UpdateState();
-    public void OnPageHide() {}
-
     public void MatchRequested(MatchDef match) => OnMatchRequested?.Invoke(match);
+
+    protected override void OnShown()
+    {
+        if (mapNodeLayer != null) mapNodeLayer.UpdateState();
+    }
 }

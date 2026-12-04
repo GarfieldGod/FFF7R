@@ -475,6 +475,7 @@ GameObject:
   m_Component:
   - component: {fileID: 41396393}
   - component: {fileID: 41396394}
+  - component: {fileID: 41396395}
   m_Layer: 5
   m_Name: SubPage_Options
   m_TagString: Untagged
@@ -513,6 +514,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &41396395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41396392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &44061705
 GameObject:
   m_ObjectHideFlags: 0
@@ -1898,7 +1914,7 @@ MonoBehaviour:
   - {fileID: 761774963}
   - {fileID: 780240062}
   defaultIndex: 0
-  selectOnStart: 1
+  selectOnStart: 0
 --- !u!1 &248816507
 GameObject:
   m_ObjectHideFlags: 0
@@ -4174,6 +4190,11 @@ MonoBehaviour:
   textDeselected: 
   textSelected: 
   toggleOff: 0
+--- !u!1 &511176696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4872230857862518641, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
+  m_PrefabInstance: {fileID: 9038168103829658594}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &535913561
 GameObject:
   m_ObjectHideFlags: 0
@@ -6592,6 +6613,7 @@ GameObject:
   m_Component:
   - component: {fileID: 780696994}
   - component: {fileID: 780696995}
+  - component: {fileID: 780696996}
   m_Layer: 5
   m_Name: SubPage_Story
   m_TagString: Untagged
@@ -6630,6 +6652,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &780696996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780696993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &798626034
 GameObject:
   m_ObjectHideFlags: 0
@@ -11734,11 +11771,21 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2829617554274667117, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
   m_PrefabInstance: {fileID: 9038168103829658594}
   m_PrefabAsset: {fileID: 0}
---- !u!225 &1537410919 stripped
-CanvasGroup:
-  m_CorrespondingSourceObject: {fileID: 5565387495385436824, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
-  m_PrefabInstance: {fileID: 9038168103829658594}
+--- !u!114 &1537410923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511176696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &1547599514
 GameObject:
   m_ObjectHideFlags: 0
@@ -12490,15 +12537,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce318a1095a2d924b96421334f8aa22d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultPageIndex: 1
+  defaultPageIndex: 2
   useBlackMask: 0
   blackMask: {fileID: 0}
   maskFadeTime: 0.15
-  pageCanvasGroups:
-  - {fileID: 780696995}
-  - {fileID: 1756187819}
-  - {fileID: 1537410919}
-  - {fileID: 41396394}
+  pages:
+  - {fileID: 780696996}
+  - {fileID: 1756187818}
+  - {fileID: 1537410923}
+  - {fileID: 41396395}
   pageFadeTime: 0.2
   pageSwitchMix: 0
   yOffset: -50
@@ -14163,6 +14210,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db91e66b5f548764388f1b4841440a11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0.2
+  hiddenOffset: {x: 0, y: 0}
   world: {fileID: 11400000, guid: fb36a0711b2fb094984ee689fa71dead, type: 2}
   mapView: {fileID: 1569738234}
   mapNodeLayer: {fileID: 697188211}
@@ -16598,6 +16648,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f8af52a7592cdf4ba8fa01e23c29690, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mapPic: {fileID: 0}
+  normalizedPos: {x: 0, y: 0}
 --- !u!114 &1994285682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18052,7 +18104,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4872230857862518641, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1537410923}
   m_SourcePrefab: {fileID: 100100000, guid: f31cc84c493d4aa49b046c9c91937a68, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

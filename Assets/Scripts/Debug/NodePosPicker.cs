@@ -12,11 +12,13 @@ public class NodePosPicker : MonoBehaviour
         if (mapPic == null) return;
 
         Vector2 size = mapPic.rect.size;
-        Vector2 lp   = transform.localPosition;   // 相对 MapPic 的 pivot（在中心）
+        if (size.x <= 0f || size.y <= 0f) return;
 
-        normalizedPos = new Vector2(
-            0.5f + lp.x / size.x,
-            0.5f + lp.y / size.y);
+        Vector2 lp   = transform.localPosition;   // 相对 MapPic 的 pivot（在中心）
+        var next = new Vector2(0.5f + lp.x / size.x, 0.5f + lp.y / size.y);
+        if (Vector2.Distance(next, normalizedPos) < 1e-4f) return;
+
+        normalizedPos = next;
     }
 
     [ContextMenu("打印归一化坐标")]

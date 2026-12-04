@@ -70,7 +70,7 @@ public static class UIUtils
             (state == MapNodeState.Available ? LEVEL_NODE_ICON_AVAILABLE_SUFFIX : LEVEL_NODE_ICON_FINISHED_SUFFIX);
     }
 
-    public static void SetActive(this CanvasGroup target, bool active)
+    public static void SetInteractable(this CanvasGroup target, bool active)
     {
         if (target == null) return;
 

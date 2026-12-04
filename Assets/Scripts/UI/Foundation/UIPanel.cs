@@ -7,8 +7,8 @@ public class UIPanel : MonoBehaviour
 {
     [Header("淡入淡出")]
     [SerializeField] protected bool startVisible; // 起始是否可见
-    [SerializeField] protected float fadeTime = 0.2f;
-    [SerializeField] protected Vector2 hiddenOffset;
+    [SerializeField] public float fadeTime = 0.2f;
+    [SerializeField] public Vector2 hiddenOffset;
 
     public bool IsVisible { get; private set; }
     public event Action<bool> Changed;
@@ -29,16 +29,17 @@ public class UIPanel : MonoBehaviour
         _ready = true;
     }
 
-    public void Show(bool immediate = false) => Apply(true, immediate);
-    public void Hide(bool immediate = false) => Apply(false, immediate);
+    public Tween Show(bool immediate = false) => Apply(true, immediate);
+    public Tween Hide(bool immediate = false) => Apply(false, immediate);
 
-    void Apply(bool show, bool immediate)
+    Tween Apply(bool show, bool immediate)
     {
         IsVisible = show;
         _group.blocksRaycasts = show;
         _group.interactable = show;
 
         _seq?.Kill();
+        _seq = null;
         float t = immediate ? 0f : fadeTime;
 
         if (t <= 0f)
@@ -60,6 +61,8 @@ public class UIPanel : MonoBehaviour
             Changed?.Invoke(show);
             if (show) OnShown(); else OnHidden();
         }
+
+        return _seq;
     }
 
     protected virtual void OnShown() { }

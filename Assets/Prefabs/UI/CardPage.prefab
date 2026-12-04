@@ -4189,9 +4189,9 @@ MonoBehaviour:
   useBlackMask: 1
   blackMask: {fileID: 0}
   maskFadeTime: 0.15
-  pageCanvasGroups:
-  - {fileID: 7488315577950902746}
-  - {fileID: 7733294801257489055}
+  pages:
+  - {fileID: 2808332482497157591}
+  - {fileID: 7686638213412355677}
   pageFadeTime: 0
   pageSwitchMix: 0
   yOffset: -50
@@ -4495,6 +4495,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6946130224820199187}
   - component: {fileID: 7488315577950902746}
+  - component: {fileID: 2808332482497157591}
   m_Layer: 5
   m_Name: Page_CardDeck
   m_TagString: Untagged
@@ -4537,6 +4538,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &2808332482497157591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6215791438759748098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &6383069123494386545
 GameObject:
   m_ObjectHideFlags: 0
@@ -4780,7 +4796,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 6476.974}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2027435500870871175
@@ -5278,8 +5294,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1291218886026521575}
   m_HandleRect: {fileID: 2696925857452149143}
   m_Direction: 2
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.7941176
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5970,6 +5986,7 @@ GameObject:
   - component: {fileID: 2699105026330976889}
   - component: {fileID: 7733294801257489055}
   - component: {fileID: 2920403249620556299}
+  - component: {fileID: 7686638213412355677}
   m_Layer: 5
   m_Name: Page_DeckEdit
   m_TagString: Untagged
@@ -6064,6 +6081,21 @@ MonoBehaviour:
   CardList: {fileID: 7470448417569159726}
   DeckList: {fileID: 4792950244697709884}
   deckInfoPanel: {fileID: 160107856554137838}
+--- !u!114 &7686638213412355677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8415520834140463017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe97d9474cdf9b438671ea81dcd5067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startVisible: 0
+  fadeTime: 0
+  hiddenOffset: {x: 0, y: 0}
 --- !u!1 &8619530858636551194
 GameObject:
   m_ObjectHideFlags: 0
