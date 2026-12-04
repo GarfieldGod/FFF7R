@@ -20,19 +20,7 @@ public class ResultScore : MonoBehaviour
     void Awake() { pulseDuration = _score.animDuration / pulseTimes; _score.OnAnimeEnd += OnScoreOK; }
     void OnDestroy() => _score.OnAnimeEnd -= OnScoreOK;
 
-    int _scoreValue = 5;
-
     void Start() => _score.SetNumber(0, false);
-
-    void Update()
-    {
-        // test
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            _scoreValue += _scoreValue;
-            SetScore(_scoreValue);
-        }
-    }
 
     public Tween SetScore(int score)
     {

@@ -1,43 +1,24 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(SwitchGroup))]
 public class NavUI : MonoBehaviour
 {
-    [SerializeField] private int defaultIndex = 0;
-    [SerializeField] private SwitchButton[] navButtons;
-    [SerializeField] private PageSwitcher pageSwitcher;
-
-    public Action<int> OnNavButtonSelected;
+    [SerializeField] PageSwitcher pageSwitcher;
+    SwitchGroup _group;
 
     void Awake()
     {
-        foreach (var button in navButtons)
-        {
-            button.Deselect(false);
-            button.OnClick += SelectButton;
-        }
-    }
-
-    void Start()
-    {
-        if (navButtons.Length > defaultIndex)
-            SelectButton(navButtons[defaultIndex]);
+        _group = GetComponent<SwitchGroup>();
+        _group.Selected += OnSelected;
+        if (pageSwitcher != null) pageSwitcher.OnSwitchComplete += OnPageChanged;
     }
 
     void OnDestroy()
     {
-        foreach (var button in navButtons)
-            button.OnClick -= SelectButton;
+        if (_group != null) _group.Selected -= OnSelected;
+        if (pageSwitcher != null) pageSwitcher.OnSwitchComplete -= OnPageChanged;
     }
 
-    public void SelectButton(SwitchButton btn)
-    {
-        foreach (var button in navButtons) button.Deselect();
-        int index = Array.IndexOf(navButtons, btn);
-        if (index != -1) btn.Select();
-        OnNavButtonSelected?.Invoke(index);
-        pageSwitcher?.SwitchToPage(index);
-    }
+    void OnSelected(int index) { if (pageSwitcher != null) pageSwitcher.SwitchToPage(index); }
+    void OnPageChanged(int prev, int next) => _group.SelectSilent(next);   // 反向同步
 }

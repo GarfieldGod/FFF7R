@@ -23,14 +23,6 @@ public class TurnBanner : MonoBehaviour
         ResetImage();
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Show();
-        }
-    }
-
     private void ResetImage()
     {
         bgImage.color = new Color(bgImage.color.r, bgImage.color.g, bgImage.color.b, 0f);

@@ -17,7 +17,10 @@ public class VisibilityButton : MonoBehaviour
         _button.OnClick += OnButtonClick;
     }
 
-    void OnDestroy() => _button.OnClick -= OnButtonClick;
+    void OnDestroy() {
+        if (_button != null)
+            _button.OnClick -= OnButtonClick;
+    }
 
     public void Active(bool active)
     {
@@ -25,15 +28,15 @@ public class VisibilityButton : MonoBehaviour
         else Hide();
     }
 
-    public void Show()
+    public void Show(bool immediately = false)
     {
-        _panel.Show();
+        _panel.Show(immediately);
         _button.Interactable = true;
     }
 
-    public void Hide()
+    public void Hide(bool immediately = false)
     {
-        _panel.Hide();
+        _panel.Hide(immediately);
         _button.Interactable = false;
     }
 

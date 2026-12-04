@@ -2,8 +2,6 @@ using UnityEngine;
 using FFF7R;
 using System;
 
-
-[RequireComponent(typeof(CanvasGroup))]
 public class GamingPanel : UIPanel
 {
     [SerializeField] private TurnBanner turnBanner;
@@ -25,7 +23,7 @@ public class GamingPanel : UIPanel
     void OnDestroy()
     {
         if (cardSelector != null) cardSelector.FocusChanged -= OnFocusChanged;
-        if (cardSelector != null) passButton.OnClick -= PassTurn;
+        if (passButton != null) passButton.OnClick -= PassTurn;
     }
 
     void PassTurn() => PassRequested?.Invoke();

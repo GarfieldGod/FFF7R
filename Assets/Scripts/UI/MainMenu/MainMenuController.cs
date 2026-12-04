@@ -8,7 +8,6 @@ using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] MainMenu mainMenu;
     [SerializeField] float fadeOutTime = 0.66f;
 
     [Header("Logo")]

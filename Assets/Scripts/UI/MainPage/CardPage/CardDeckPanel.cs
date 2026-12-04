@@ -5,17 +5,17 @@ using UnityEngine;
 
 public class CardDeckPanel : MonoBehaviour
 {
-    [SerializeField] private NavUI cardDeckNav;
+    [SerializeField] private SwitchGroup deckGroup;
     [SerializeField] private CardUI[] cardUI;
     [SerializeField] private DeckInfoPanel deckInfoPanel;
 
     public event Action<string> OnCardSelected;
 
-    public int CurrentDeckIndex = -1;
+    public int CurrentDeckIndex => deckGroup.CurrentIndex;
     // Start is called before the first frame update
     void Awake()
     {
-        cardDeckNav.OnNavButtonSelected += ShowDeck;
+        deckGroup.Selected += ShowDeck;
 
         for (int i = 0; i < cardUI.Length; i++)
             cardUI[i].Selected += SelectCard;
@@ -23,7 +23,7 @@ public class CardDeckPanel : MonoBehaviour
 
     void OnDestroy()
     {
-        cardDeckNav.OnNavButtonSelected -= ShowDeck;
+        deckGroup.Selected -= ShowDeck;
 
         for (int i = 0; i < cardUI.Length; i++)
             cardUI[i].Selected -= SelectCard;
@@ -31,13 +31,7 @@ public class CardDeckPanel : MonoBehaviour
 
     void SelectCard(string cardCode) => OnCardSelected?.Invoke(cardCode);
 
-    void ShowDeck(int index)
-    {
-        if (CurrentDeckIndex == index) return;
-        CurrentDeckIndex = index;
-
-        Flush();
-    }
+    void ShowDeck(int index) => Flush();
 
     public void Flush()
     {
