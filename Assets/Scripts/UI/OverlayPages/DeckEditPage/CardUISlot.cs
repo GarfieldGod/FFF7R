@@ -12,6 +12,7 @@ public class CardUISlot : MonoBehaviour
     [SerializeField] private float maskAlpha = 0.8f;
 
     public string CardCode { get; private set; }
+    public CardUI Visual => cardUI;
 
     public event Action<string> Clicked;
 

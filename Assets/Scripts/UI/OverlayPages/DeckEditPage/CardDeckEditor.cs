@@ -92,6 +92,7 @@ public class CardDeckEditor : MonoBehaviour
 
         _tmpDeckSlot.Add(code);
         Flush();
+        DeckList.PlayEnter(code);
     }
 
     void RemoveCardFromDeck(string code)

@@ -50,7 +50,7 @@ public static class UIUtils
         else target.color = targetColor;
     }
 
-    public static void SetAnchorPos(this RectTransform target, Vector3 targetPos, float duration = 0)
+    public static void SetAnchorPos(this RectTransform target, Vector2 targetPos, float duration = 0)
     {
         if (target == null) return;
 

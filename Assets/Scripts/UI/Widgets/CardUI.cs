@@ -26,7 +26,13 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     [SerializeField] float cursorMoveLength = 20f;
     [SerializeField] float cursorMoveTime = 0.5f;
 
+    [Header("CardHighlight")]
+    [SerializeField] Image highlight;
+
     public CardDefView Def { get; private set; }
+    public Vector2 BasePos { get; private set; }
+    public Vector3 BaseScale { get; private set; }
+    public RectTransform RectT { get; private set; }
     public string CardCode => Def != null ? Def.CardCode : null;
     public event Action<string> Selected;
     public event Action<string> Clicked;
@@ -48,6 +54,11 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
         if (frame != null) frame.gameObject.SetActive(showFrame);
         if (frameHighLight != null) { frameHighLight.gameObject.SetActive(showFrame); UIUtils.SetAlpha(frameHighLight, 0); }
         if (Cursor != null) { Cursor.gameObject.SetActive(showCursor); UIUtils.SetAlpha(Cursor, 0); }
+        if (highlight != null) { UIUtils.SetAlpha(highlight, 0); }
+
+        RectT = GetComponent<RectTransform>();
+        BasePos = RectT.anchoredPosition;
+        BaseScale = RectT.localScale;
     }
 
     void Awake() => EnsureInit();
@@ -87,6 +98,17 @@ public class CardUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
         }
 
         Def = def;
+    }
+
+    public void PlayHighlight(float hold = 0.3f)
+    {
+        if (highlight == null) return;
+        highlight?.DOKill();
+        highlight.SetAlpha(0);
+        highlight.DOFade(1, hold)
+        .SetEase(Ease.OutQuad)
+        .SetLoops(2, LoopType.Yoyo)
+        .SetLink(gameObject);
     }
 
     public void OnPointerClick(PointerEventData e) {

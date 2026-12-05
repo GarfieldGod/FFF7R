@@ -13,12 +13,31 @@ public class CardSlotsView : MonoBehaviour
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] Image scrollHandle;
 
+    [Header("入队动画")]
+    [SerializeField] float enterOffset    = 100f;
+    [SerializeField] float enterTime      = 0.5f;
+    [SerializeField] float enterFromScale = 0.5f;
+
     List<(string Code, int Cur, int Max)> _data;
     List<CardUISlot> slots = new List<CardUISlot>();
     Coroutine _buildCo;
 
     public event Action<string> OnCardClick;
     public bool IsBuilding => _buildCo != null;
+
+    void OnEnable()
+    {
+        if (_data != null) Render(_data);   // 激活后补上，Render 是幂等的
+    }
+
+    void OnDestroy()
+    {
+        foreach (var slot in slots)
+        {
+            slot.Clicked -= OnClick;
+            Destroy(slot.gameObject);
+        }
+    }
 
     public void ShowCards(IReadOnlyList<string> slotSource, IReadOnlyList<string> countSource)
     {
@@ -27,11 +46,6 @@ public class CardSlotsView : MonoBehaviour
         _data = BuildSlotsData(slotSource, countSource);
 
         Render(_data);
-    }
-
-    void OnEnable()
-    {
-        if (_data != null) Render(_data);   // 激活后补上，Render 是幂等的
     }
 
     public void ScrollToTop()
@@ -43,13 +57,27 @@ public class CardSlotsView : MonoBehaviour
         scrollRect.verticalNormalizedPosition = 1f;                   // ③ 1 = 顶部
     }
 
-    void OnDestroy()
+    public void PlayEnter(string code)
     {
-        foreach (var slot in slots)
+        if (string.IsNullOrEmpty(code) || _data == null) return;
+
+        bool first = false;
+        for (int i = 0; i < _data.Count; i++)
+            if (_data[i].Code == code) { first = _data[i].Cur == 1; break; }
+
+        for (int i = slots.Count - 1; i >= 0; i--)
         {
-            slot.Clicked -= OnClick;
-            Destroy(slot.gameObject);
+            var s = slots[i];
+            if (!s.gameObject.activeSelf || s.CardCode != code) continue;
+            PlayEnterAnim(s.Visual, first);
+            return;
         }
+    }
+
+    public void HideFrom(int startIndex)
+    {
+        for (int i = startIndex; i < slots.Count; i++)
+            if (slots[i].gameObject.activeSelf) slots[i].gameObject.SetActive(false);
     }
 
     void OnClick(string cardCode) => OnCardClick?.Invoke(cardCode);
@@ -161,12 +189,6 @@ public class CardSlotsView : MonoBehaviour
         ShowHandle(instant: false);
     }
 
-    public void HideFrom(int startIndex)
-    {
-        for (int i = startIndex; i < slots.Count; i++)
-            if (slots[i].gameObject.activeSelf) slots[i].gameObject.SetActive(false);
-    }
-
     void EnsureSlots(int count)
     {
         while (slots.Count < count)
@@ -191,5 +213,32 @@ public class CardSlotsView : MonoBehaviour
         scrollHandle.DOKill();
         if (instant) UIUtils.SetAlpha(scrollHandle, 1f);
         else scrollHandle.DOFade(1f, 0.5f).SetLink(gameObject);
+    }
+
+    void PlayEnterAnim(CardUI v, bool drop)
+    {
+        if (v == null || v.RectT == null) return;
+
+        var rt = v.RectT;
+        rt.DOKill();
+        rt.anchoredPosition = v.BasePos;
+        rt.localScale       = v.BaseScale;
+
+        v.PlayHighlight(enterTime);
+
+        if (drop)
+        {
+            rt.anchoredPosition = v.BasePos + new Vector2(0f, enterOffset);
+            rt.DOAnchorPos(v.BasePos, enterTime)
+            .SetEase(Ease.OutCubic)
+            .SetLink(v.gameObject);
+        }
+        else
+        {
+            rt.localScale = v.BaseScale * enterFromScale;
+            rt.DOScale(v.BaseScale, enterTime)
+            .SetEase(Ease.OutQuad)
+            .SetLink(v.gameObject);
+        }
     }
 }

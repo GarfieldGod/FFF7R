@@ -19969,6 +19969,9 @@ MonoBehaviour:
   slotScale: 0.7
   scrollRect: {fileID: 0}
   scrollHandle: {fileID: 0}
+  enterOffset: 100
+  enterTime: 0.5
+  enterFromScale: 0.77
 --- !u!114 &1643218524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23510,6 +23513,9 @@ MonoBehaviour:
   slotScale: 0.9
   scrollRect: {fileID: 1168633072}
   scrollHandle: {fileID: 1663858118}
+  enterOffset: 200
+  enterTime: 0.28
+  enterFromScale: 0.88
 --- !u!114 &1891438391
 MonoBehaviour:
   m_ObjectHideFlags: 0
