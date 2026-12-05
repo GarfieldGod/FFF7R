@@ -1117,7 +1117,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 147.5, y: 253.5}
-  m_Spacing: {x: 0, y: 0}
+  m_Spacing: {x: 0, y: 10}
   m_Constraint: 1
   m_ConstraintCount: 11
 --- !u!114 &73632065
@@ -12926,6 +12926,8 @@ MonoBehaviour:
   deckInfoPanel: {fileID: 1178251122}
   saveButton: {fileID: 1634410385}
   cardDetailPanel: {fileID: 6870448093609862054}
+  detailOnHover: 1
+  detailToggleKey: 104
 --- !u!1 &1161733210
 GameObject:
   m_ObjectHideFlags: 0

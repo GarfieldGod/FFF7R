@@ -11,11 +11,14 @@ public class CardDeckEditor : MonoBehaviour
     [SerializeField] DeckInfoPanel deckInfoPanel;
     [SerializeField] TriggerButton saveButton;
     [SerializeField] CardDetailPanel cardDetailPanel;
+    [SerializeField] bool detailOnHover = true;
+    [SerializeField] KeyCode detailToggleKey = KeyCode.H;
 
     DeckSlot _tmpDeckSlot;
     CardUISlot _hovered;
     readonly Vector3[] _corners = new Vector3[4];
     RectTransform _panelRT, _panelParent;
+    OverlayPage _page;
 
     public IReadOnlyList<string> DeckCodes => _tmpDeckSlot.cards;
 
@@ -46,6 +49,15 @@ public class CardDeckEditor : MonoBehaviour
 
         _panelRT = (RectTransform)cardDetailPanel.transform;
         _panelParent = _panelRT.parent as RectTransform;
+
+        _page = GetComponentInParent<OverlayPage>();
+    }
+
+    void Update()
+    {
+        if (!Input.GetKeyDown(detailToggleKey)) return;
+        if (_page != null && !_page.Visible) return;
+        ToggleDetail(!detailOnHover);
     }
 
     void OnDestroy()
@@ -58,6 +70,18 @@ public class CardDeckEditor : MonoBehaviour
         DeckList.OnCardHover -= ShowCardDetail;
         CardList.Scrolled -= FollowHover;
         DeckList.Scrolled -= FollowHover;
+    }
+
+    void ToggleDetail(bool on)
+    {
+        detailOnHover = on;
+        if (!on) { cardDetailPanel.Hide(); return; }
+
+        if (_hovered != null)
+        {
+            PlacePanel(_hovered);
+            cardDetailPanel.ShowCardDetail(_hovered.CardCode);
+        }
     }
 
     void FollowHover()
@@ -76,6 +100,7 @@ public class CardDeckEditor : MonoBehaviour
         }
 
         _hovered = slot;
+        if (!detailOnHover) return; // 关闭态：只记引用
         PlacePanel(slot);
         cardDetailPanel.ShowCardDetail(code);
     }
