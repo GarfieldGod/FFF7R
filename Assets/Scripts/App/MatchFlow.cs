@@ -3,10 +3,11 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneFlow : MonoBehaviour
+public class MatchFlow : MonoBehaviour
 {
-    [SerializeField] LobbyFlow lobbyFlow;
+    [SerializeField] MainMenuFlow mainMenu;
     [SerializeField] string gameSceneName = "GameScene";
+    [SerializeField] string lobbySceneName = "LobbyScene";
     [SerializeField] float fadeTime = 0.3f;
     [SerializeField] MapPage mapPage;
 
@@ -47,7 +48,7 @@ public class SceneFlow : MonoBehaviour
         var scene = SceneManager.GetSceneByName(gameSceneName);
         if (scene.IsValid()) SceneManager.SetActiveScene(scene);
 
-        lobbyFlow.Hide();
+        mainMenu.Hide();
         var page = OverlayPageStack.Open<CardDeckPage>(p => {
             p.BeginSelect(App.Save.CurrentDeckIndex);
             p.ShowStartButton();
@@ -93,10 +94,10 @@ public class SceneFlow : MonoBehaviour
         var op = SceneManager.UnloadSceneAsync(gameSceneName);
         while (op != null && !op.isDone) yield return null;
 
-        var scene = SceneManager.GetSceneByName("LobbyScene");
+        var scene = SceneManager.GetSceneByName(lobbySceneName);
         SceneManager.SetActiveScene(scene);
 
-        lobbyFlow.Show();
+        mainMenu.Show();
         OverlayPageStack.Resume();
 
         yield return FadeOut();

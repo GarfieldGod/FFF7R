@@ -7240,8 +7240,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f2cd5df324f2144bb5a5c98f193d5cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyFlow: {fileID: 640648273}
+  mainMenu: {fileID: 640648273}
   gameSceneName: GameScene
+  lobbySceneName: LobbyScene
   fadeTime: 0.5
   mapPage: {fileID: 1756187818}
 --- !u!1 &640805722

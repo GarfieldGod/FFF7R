@@ -4,7 +4,7 @@ public static class MatchRequest
 {
     public static event Action<MatchDef, int> Requested;
 
-    // 由SceneFlow订阅, 触发转场和开始
+    // 由 MatchFlow 订阅, 触发转场和开始
     public static event Action DeckConfirmed;
     public static void ConfirmDeck() => DeckConfirmed?.Invoke();
 

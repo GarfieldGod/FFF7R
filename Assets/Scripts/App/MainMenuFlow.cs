@@ -3,7 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LobbyFlow : MonoBehaviour
+public class MainMenuFlow : MonoBehaviour
 {
     [SerializeField] MainMenuController menu;
     [SerializeField] CanvasGroup mainMenuCanvas;
@@ -59,6 +59,7 @@ public class LobbyFlow : MonoBehaviour
     {
         OverlayPageStack.Open<CardDeckPage>(p =>
         {
+            p.BeginSelect(App.Save.CurrentDeckIndex);
             p.Closed = (s) => menu.AnimeIn();
         });
     }
