@@ -16,6 +16,7 @@ public class CardUISlot : MonoBehaviour
     public event Action<string> Clicked;
 
     private readonly static Color TextColor = new Color(176/255f, 139/255f, 83/255f, 1);
+    int _lastCur = int.MinValue, _lastMax = int.MinValue;
 
     void Awake()   => cardUI.Clicked += HandleCardClicked;
     void OnDestroy() => cardUI.Clicked -= HandleCardClicked;
@@ -35,16 +36,23 @@ public class CardUISlot : MonoBehaviour
 
     public void SetNum(int currentNum, int maxNum)
     {
-        if (currentNum == 0) {
-            currentNumText.color = Color.gray;
-            UIUtils.SetAlpha(Mask, maskAlpha);
-        }
-        else {
-            currentNumText.color = TextColor;
-            UIUtils.SetAlpha(Mask, 0);
+
+        bool curChanged = currentNum != _lastCur;
+        bool maxChanged = maxNum != _lastMax;
+        if (!curChanged && !maxChanged) return;
+
+        if (curChanged)
+        {
+            _lastCur = currentNum;
+            currentNumText.text = currentNum.ToString();
+            if (currentNum == 0) { currentNumText.color = Color.gray; UIUtils.SetAlpha(Mask, maskAlpha); }
+            else { currentNumText.color = TextColor;  UIUtils.SetAlpha(Mask, 0); }
         }
 
-        currentNumText.text = currentNum.ToString();
-        maxNumText.text = maxNum.ToString();
+        if (maxChanged)
+        {
+            _lastMax = maxNum;
+            maxNumText.text = maxNum.ToString();
+        }
     }
 }
