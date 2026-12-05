@@ -19969,6 +19969,7 @@ MonoBehaviour:
   slotScale: 0.7
   scrollRect: {fileID: 0}
   scrollHandle: {fileID: 0}
+  deckMode: 1
   enterOffset: 100
   enterTime: 0.5
   enterFromScale: 0.77
@@ -23513,6 +23514,7 @@ MonoBehaviour:
   slotScale: 0.9
   scrollRect: {fileID: 1168633072}
   scrollHandle: {fileID: 1663858118}
+  deckMode: 0
   enterOffset: 200
   enterTime: 0.28
   enterFromScale: 0.88
@@ -28085,6 +28087,7 @@ MonoBehaviour:
   Cursor: {fileID: 2841504214782801108}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &574575162126223959
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31054,6 +31057,7 @@ MonoBehaviour:
   Cursor: {fileID: 3931749119405508064}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &1594824979508501726
 RectTransform:
   m_ObjectHideFlags: 0
@@ -32866,6 +32870,7 @@ MonoBehaviour:
   Cursor: {fileID: 4526589189964726264}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &2186933784316541351
 RectTransform:
   m_ObjectHideFlags: 0
@@ -33370,6 +33375,7 @@ MonoBehaviour:
   Cursor: {fileID: 7202940261438555}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &2353134281557527909
 RectTransform:
   m_ObjectHideFlags: 0
@@ -34468,6 +34474,7 @@ MonoBehaviour:
   Cursor: {fileID: 414628350951131674}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &2689159530307853027
 GameObject:
   m_ObjectHideFlags: 0
@@ -36317,6 +36324,7 @@ MonoBehaviour:
   Cursor: {fileID: 957092709460304578}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &3304812744068310728
 GameObject:
   m_ObjectHideFlags: 0
@@ -37491,6 +37499,7 @@ MonoBehaviour:
   Cursor: {fileID: 1391714359668962322}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &3736392317317066301
 GameObject:
   m_ObjectHideFlags: 0
@@ -38526,6 +38535,7 @@ MonoBehaviour:
   Cursor: {fileID: 1853608006657779627}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &4127073455856324802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -40042,6 +40052,7 @@ MonoBehaviour:
   Cursor: {fileID: 7042518292302092796}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &4713756882437254889
 GameObject:
   m_ObjectHideFlags: 0
@@ -41717,6 +41728,7 @@ MonoBehaviour:
   Cursor: {fileID: 7516361352969696792}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!222 &5253144825507385168
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -41772,6 +41784,7 @@ MonoBehaviour:
   Cursor: {fileID: 7614517446243369713}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &5276451154533771732
 RectTransform:
   m_ObjectHideFlags: 0
@@ -42142,6 +42155,7 @@ MonoBehaviour:
   Cursor: {fileID: 7643733145739651054}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &5375599339378752961
 GameObject:
   m_ObjectHideFlags: 0
@@ -45295,6 +45309,7 @@ MonoBehaviour:
   Cursor: {fileID: 8758594767436395581}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!114 &6423226401644041454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48805,6 +48820,7 @@ MonoBehaviour:
   Cursor: {fileID: 5342077455093107365}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!224 &7691080422784872638
 RectTransform:
   m_ObjectHideFlags: 0
@@ -49887,6 +49903,7 @@ MonoBehaviour:
   Cursor: {fileID: 5790526724454121111}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!114 &8141648155496181740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49999,6 +50016,7 @@ MonoBehaviour:
   Cursor: {fileID: 5872899495609837787}
   cursorMoveLength: -20
   cursorMoveTime: 0.5
+  highlight: {fileID: 0}
 --- !u!1 &8149282667408031535
 GameObject:
   m_ObjectHideFlags: 0

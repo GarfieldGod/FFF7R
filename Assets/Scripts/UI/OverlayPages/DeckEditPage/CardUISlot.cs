@@ -8,8 +8,11 @@ public class CardUISlot : MonoBehaviour
     [SerializeField] private CardUI cardUI;
     [SerializeField] private TMP_Text currentNumText;
     [SerializeField] private TMP_Text maxNumText;
+    [SerializeField] private TMP_Text lineText;
     [SerializeField] private Image Mask;
     [SerializeField] private float maskAlpha = 0.8f;
+
+    bool _deckMode = true;
 
     public string CardCode { get; private set; }
     public CardUI Visual => cardUI;
@@ -19,7 +22,12 @@ public class CardUISlot : MonoBehaviour
     private readonly static Color TextColor = new Color(176/255f, 139/255f, 83/255f, 1);
     int _lastCur = int.MinValue, _lastMax = int.MinValue;
 
-    void Awake()   => cardUI.Clicked += HandleCardClicked;
+    void Awake()
+    {
+        cardUI.Clicked += HandleCardClicked;
+        ApplyMode();
+    }
+
     void OnDestroy() => cardUI.Clicked -= HandleCardClicked;
 
     void HandleCardClicked(string code)
@@ -32,7 +40,9 @@ public class CardUISlot : MonoBehaviour
     {
         CardCode = cardCode;
         cardUI.Bind(cardCode);
-        // maxNumText.text = DeckRules.MaxCardCount(cardCode).ToString();
+
+        _lastCur = int.MinValue;
+        _lastMax = int.MinValue;
     }
 
     public void SetNum(int currentNum, int maxNum)
@@ -45,7 +55,7 @@ public class CardUISlot : MonoBehaviour
         if (curChanged)
         {
             _lastCur = currentNum;
-            currentNumText.text = currentNum.ToString();
+            currentNumText.text = _deckMode ? currentNum.ToString() : $"x{currentNum}";
             if (currentNum == 0) { currentNumText.color = Color.gray; UIUtils.SetAlpha(Mask, maskAlpha); }
             else { currentNumText.color = TextColor;  UIUtils.SetAlpha(Mask, 0); }
         }
@@ -53,7 +63,24 @@ public class CardUISlot : MonoBehaviour
         if (maxChanged)
         {
             _lastMax = maxNum;
-            maxNumText.text = maxNum.ToString();
+            if (!_deckMode) maxNumText.text = maxNum.ToString();
         }
+    }
+
+    public void ShowMax(bool showMax)
+    {
+        if (_deckMode == showMax) return;
+
+        _deckMode = showMax;
+        ApplyMode();
+
+        _lastCur = int.MinValue;
+        _lastMax = int.MinValue;
+    }
+
+    void ApplyMode()
+    {
+        if (maxNumText != null) maxNumText.gameObject.SetActive(_deckMode);
+        if (lineText != null) lineText.gameObject.SetActive(_deckMode);
     }
 }

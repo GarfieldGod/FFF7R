@@ -12,6 +12,7 @@ public class CardSlotsView : MonoBehaviour
     [SerializeField] float slotScale;
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] Image scrollHandle;
+    [SerializeField] bool deckMode;
 
     [Header("入队动画")]
     [SerializeField] float enterOffset    = 100f;
@@ -195,6 +196,7 @@ public class CardSlotsView : MonoBehaviour
         {
             var slot = Instantiate(cardSlotPrefab, root, false);
             slot.transform.localScale = Vector3.one * slotScale;
+            if (deckMode) slot.ShowMax(false);
             slot.Clicked += OnClick;
             slots.Add(slot);
         }
