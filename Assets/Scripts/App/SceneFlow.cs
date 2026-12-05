@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneFlow : MonoBehaviour
 {
-    [SerializeField] LobbyFlow lobbyFlow;  // Canvas_MainMenu + Canvas_MainPage
+    [SerializeField] LobbyFlow lobbyFlow;
     [SerializeField] string gameSceneName = "GameScene";
     [SerializeField] float fadeTime = 0.3f;
     [SerializeField] MapPage mapPage;
@@ -13,10 +13,12 @@ public class SceneFlow : MonoBehaviour
     bool _busy;
     Coroutine _coEnter;
     Coroutine _coExit;
+    MatchDef _pending;
 
     void Awake()
     {
         mapPage.OnMatchRequested += EnterMatch;
+        MatchRequest.DeckConfirmed += StartMatch;
     }
 
     void OnDestroy()
@@ -29,16 +31,14 @@ public class SceneFlow : MonoBehaviour
     public void EnterMatch(MatchDef match)
     {
         if (_busy) return;
-        _coEnter = StartCoroutine(EnterRoutine(match));
+        _pending = match;
+        _coEnter = StartCoroutine(EnterRoutine());
     }
 
-    IEnumerator EnterRoutine(MatchDef match)
+    IEnumerator EnterRoutine()
     {
         _busy = true;
-        MatchRequest.Set(match);
-
-        var fadeIn = ScreenFader.FadeIn(fadeTime);
-        if (fadeIn != null) yield return fadeIn.WaitForCompletion();
+        yield return FadeIn();
 
         var op = SceneManager.LoadSceneAsync(gameSceneName, LoadSceneMode.Additive);
         while (!op.isDone) yield return null;
@@ -47,9 +47,34 @@ public class SceneFlow : MonoBehaviour
         var scene = SceneManager.GetSceneByName(gameSceneName);
         if (scene.IsValid()) SceneManager.SetActiveScene(scene);
 
-        lobbyFlow.HideLobby();
-        var fadeOut = ScreenFader.FadeOut(fadeTime);
-        if (fadeOut != null) yield return fadeOut.WaitForCompletion();
+        lobbyFlow.Hide();
+        OverlayPageStack.Open<CardDeckPage>(p => {
+            p.BeginSelect(App.Save.CurrentDeckIndex);
+            p.ShowStartButton();
+            p.Closed = (i) => p.HideStartButton();
+        }, true);
+
+        yield return FadeOut();
+        _busy = false;
+    }
+
+    public void StartMatch()
+    {
+        if (_busy) return;
+        _coEnter = StartCoroutine(StartMatchRoutine());
+    }
+
+    IEnumerator StartMatchRoutine()
+    {
+        _busy = true;
+        yield return FadeIn();
+
+        OverlayPageStack.Suspend();
+        OverlayPageStack.Close(null, true);
+        MatchRequest.StartMatch(_pending, App.Save.CurrentDeckIndex);
+        _pending = null; // 用掉就清
+
+        yield return FadeOut();
         _busy = false;
     }
 
@@ -62,8 +87,7 @@ public class SceneFlow : MonoBehaviour
     IEnumerator ExitRoutine()
     {
         _busy = true;
-        var fadeIn = ScreenFader.FadeIn(fadeTime);
-        if (fadeIn != null) yield return fadeIn.WaitForCompletion();
+        yield return FadeIn();
 
         var op = SceneManager.UnloadSceneAsync(gameSceneName);
         while (op != null && !op.isDone) yield return null;
@@ -71,10 +95,23 @@ public class SceneFlow : MonoBehaviour
         var scene = SceneManager.GetSceneByName("LobbyScene");
         SceneManager.SetActiveScene(scene);
 
-        lobbyFlow.ShowMainPage();
+        lobbyFlow.Show();
 
-        var fadeOut = ScreenFader.FadeOut(fadeTime);
-        if (fadeOut != null) yield return fadeOut.WaitForCompletion();
+        yield return FadeOut();
         _busy = false;
+    }
+
+    IEnumerator FadeIn()
+    {
+        var t = ScreenFader.FadeIn(fadeTime);
+        if (t == null) yield break;
+        while (t.IsActive()) yield return null;
+    }
+
+    IEnumerator FadeOut()
+    {
+        var t = ScreenFader.FadeOut(fadeTime);
+        if (t == null) yield break;
+        while (t.IsActive()) yield return null;
     }
 }

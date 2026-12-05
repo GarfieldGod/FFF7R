@@ -1,6 +1,20 @@
+using System;
+
 public static class MatchRequest
 {
-    static MatchDef _pending;
-    public static void Set(MatchDef m) => _pending = m;
-    public static MatchDef Take() { var m = _pending; _pending = null; return m; }
+    public static event Action<MatchDef, int> Requested;
+
+    // 由SceneFlow订阅, 触发转场和开始
+    public static event Action DeckConfirmed;
+    public static void ConfirmDeck() => DeckConfirmed?.Invoke();
+
+    public static void StartMatch(MatchDef matchDef, int deckIndex) => Requested?.Invoke(matchDef, deckIndex);
+
+    public static void Bind(Action<MatchDef, int> handler)
+    {
+        Requested -= handler;          // 防重复绑定
+        Requested += handler;
+    }
+
+    public static void Unbind(Action<MatchDef, int> handler) => Requested -= handler;
 }

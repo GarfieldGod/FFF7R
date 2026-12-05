@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,12 +13,15 @@ public class ScreenFader : MonoBehaviour
 
     [SerializeField] Image mask;
     [SerializeField] [Tooltip("默认转换时间")] float defaultFadeTime = 0.15f;
+    [SerializeField] [Tooltip("默认就绪超时")] float defaultReadyTimeout = 5f;
     [SerializeField] [Tooltip("起始黑幕")] bool startBlack;
 
     Tween _seq;
+    Coroutine _coverCo;
+    int _coverToken;
 
     public static bool Exists => _instance != null;
-    public static bool IsBusy => _instance != null && _instance._seq != null;
+    public static bool IsBusy => _instance != null && (_instance._seq != null || _instance._coverCo != null);
     public static bool IsCovered => _instance != null && _instance.mask.color.a >= 1f - BlockThreshold;
 
     void Awake()
@@ -45,6 +49,15 @@ public class ScreenFader : MonoBehaviour
         mask.raycastTarget = mask.color.a > BlockThreshold;
     }
 
+    public static void CoverUntil(Action action, Func<bool> ready, Action onComplete = null,
+                                float duration = -1f, float timeout = -1f)
+    {
+        var f = _instance;
+        if (f == null) { action?.Invoke(); onComplete?.Invoke(); return; }
+        f.StartCover(action, ready, onComplete, f.ResolveDuration(duration),
+                    timeout < 0f ? f.defaultReadyTimeout : timeout, 0f);
+    }
+
     /// <summary>变黑（全程挡点击）</summary>
     public static Tween FadeIn(float duration = -1f, Action onDone = null)
     {        
@@ -63,6 +76,8 @@ public class ScreenFader : MonoBehaviour
     public static void Cut(bool black)
     {
         if (_instance == null) return;
+        _instance._coverToken++; // 让正在等的那条协程失效
+        if (_instance._coverCo != null) { _instance.StopCoroutine(_instance._coverCo); _instance._coverCo = null; }
         _instance._seq?.Kill();
         _instance.SetAlpha(black ? 1f : 0f);
     }
@@ -111,6 +126,7 @@ public class ScreenFader : MonoBehaviour
         return tw;
     }
 
+    // 固定时长转场
     Sequence DoCover(Action action, Action onComplete, float duration, float hold)
     {
         float t = ResolveDuration(duration);
@@ -138,5 +154,51 @@ public class ScreenFader : MonoBehaviour
 
         _seq = seq;
         return seq;
+    }
+
+    // 等待加载转场
+    void StartCover(Action action, Func<bool> ready, Action onComplete, float t, float timeout, float hold)
+    {
+        if (_coverCo != null) StopCoroutine(_coverCo);
+        _coverCo = StartCoroutine(
+            CoverRoutine(++_coverToken, action, ready, onComplete, t, timeout, hold)
+        );
+    }
+
+    IEnumerator CoverRoutine(int token, Action action, Func<bool> ready, Action onComplete,
+                            float t, float timeout, float hold)
+    {
+        _seq?.Kill();
+        yield return FadeTo(true, t);
+
+        action?.Invoke(); 
+
+        if (ready != null)
+        {
+            float deadline = Time.unscaledTime + timeout;
+            while (!ready())
+            {
+                if (token != _coverToken) yield break;
+                if (Time.unscaledTime >= deadline)
+                {
+                    Debug.LogWarning($"[ScreenFader] 等待就绪超时 {timeout:0.#}s，强制亮出");
+                    break;
+                }
+                yield return null;
+            }
+        }
+
+        if (hold > 0f) yield return new WaitForSeconds(hold);
+
+        yield return FadeTo(false, t); 
+        _coverCo = null;
+        onComplete?.Invoke();
+    }
+
+    IEnumerator FadeTo(bool black, float t)
+    {
+        var tw = DoFade(black, t, null);
+        if (tw == null) yield break;                       // t <= 0 已同步设好 alpha
+        while (tw.IsActive()) yield return null;           // 不用 WaitForCompletion：被 Kill 会永久挂死
     }
 }

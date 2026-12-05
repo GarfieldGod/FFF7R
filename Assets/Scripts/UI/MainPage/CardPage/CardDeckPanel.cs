@@ -8,6 +8,7 @@ public class CardDeckPanel : MonoBehaviour
     [SerializeField] private SwitchGroup deckGroup;
     [SerializeField] private CardUI[] cardUI;
     [SerializeField] private DeckInfoPanel deckInfoPanel;
+    [SerializeField] private TriggerButton editButton;
 
     public event Action<string> OnCardSelected;
 
@@ -15,7 +16,8 @@ public class CardDeckPanel : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        deckGroup.Selected += ShowDeck;
+        deckGroup.Selected += OnDeckSelected;
+        editButton.OnClick += OpenEditPage;
 
         for (int i = 0; i < cardUI.Length; i++)
             cardUI[i].Selected += SelectCard;
@@ -23,7 +25,8 @@ public class CardDeckPanel : MonoBehaviour
 
     void OnDestroy()
     {
-        deckGroup.Selected -= ShowDeck;
+        deckGroup.Selected -= OnDeckSelected;
+        editButton.OnClick -= OpenEditPage;
 
         for (int i = 0; i < cardUI.Length; i++)
             cardUI[i].Selected -= SelectCard;
@@ -31,7 +34,24 @@ public class CardDeckPanel : MonoBehaviour
 
     void SelectCard(string cardCode) => OnCardSelected?.Invoke(cardCode);
 
-    void ShowDeck(int index) => Flush();
+    void OpenEditPage(TriggerButton btn)
+    {
+        OverlayPageStack.Open<DeckEditPage>(p =>
+        {
+            p.BeginEdit(CurrentDeckIndex);
+            p.Closed = saved => { if (saved) Flush(); };
+        });
+    }
+
+    public void ShowDeck(int index) {
+        deckGroup.SelectSilent(index);
+        Flush();
+    }
+
+    public void OnDeckSelected(int index) {
+        App.Save.CurrentDeckIndex = index;
+        Flush();
+    }
 
     public void Flush()
     {

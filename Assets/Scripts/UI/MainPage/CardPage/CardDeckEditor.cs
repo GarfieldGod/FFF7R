@@ -9,12 +9,15 @@ public class CardDeckEditor : MonoBehaviour
     [SerializeField] CardSlotsView CardList;
     [SerializeField] CardSlotsView DeckList;
     [SerializeField] DeckInfoPanel deckInfoPanel;
+    [SerializeField] TriggerButton saveButton;
 
     DeckSlot _tmpDeckSlot;
 
     public IReadOnlyList<string> DeckCodes => _tmpDeckSlot.cards;
 
     public IReadOnlyList<string> OwnedCodes => App.Save.OwnedCards;
+
+    public bool IsReady => !CardList.IsBuilding && !DeckList.IsBuilding && GameAssets.Sprites.PendingCount == 0;
 
     public IReadOnlyList<string> AvailableCodes
     {
@@ -29,12 +32,14 @@ public class CardDeckEditor : MonoBehaviour
     {
         CardList.OnCardClick += AddCardToDeck;
         DeckList.OnCardClick += RemoveCardFromDeck;
+        saveButton.OnClick += SaveDeck;
     }
 
     void OnDestroy()
     {
         CardList.OnCardClick -= AddCardToDeck;
         DeckList.OnCardClick -= RemoveCardFromDeck;
+        saveButton.OnClick -= SaveDeck;
     }
 
     public void EditDeck(int index)
@@ -55,10 +60,28 @@ public class CardDeckEditor : MonoBehaviour
         DeckList.ShowCards(DeckCodes, DeckCodes);
     }
 
-    public bool SaveDeck()
+    void SaveDeck(TriggerButton button)
     {
-        if (_tmpDeckSlot.cards.Count != DeckRules.DECK_SIZE) return false;
-        return App.Save.SetDeck(_tmpDeckSlot.index, _tmpDeckSlot.cards);
+        if (_tmpDeckSlot == null) return;
+        bool valid = _tmpDeckSlot.cards.Count == DeckRules.DECK_SIZE;
+        if (valid)
+        {
+            App.Save.SetDeck(_tmpDeckSlot.index, _tmpDeckSlot.cards);
+            OverlayPageStack.Close(true);
+        }
+        else
+        {
+            var buttons = new List<(string, Action)>
+            {
+                ("不保存内容结束变更", () =>
+                {
+                    OverlayPageStack.Close(false);
+                }
+                ),
+                ("继续编辑牌组", null)
+            };
+            Popup.Show("此牌组无法参加卡片对战。\n请将15张卡片编成牌组以参加卡片对战。\n是否要结束编辑牌组？", buttons);
+        }
     }
 
     void AddCardToDeck(string code)

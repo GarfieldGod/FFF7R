@@ -7,7 +7,6 @@ public class LobbyFlow : MonoBehaviour
 {
     [SerializeField] MainMenuController menu;
     [SerializeField] CanvasGroup mainMenuCanvas;
-    [SerializeField] CanvasGroup mainPageCanvas;
     [SerializeField] float revealTime = 0.3f;
 
     void Awake()  => menu.OnFadeOutFinished += OnMenuFadedOut;
@@ -15,37 +14,58 @@ public class LobbyFlow : MonoBehaviour
 
     void Start()
     {
-        ShowMainMenu();
-
-        EnterGame(() => menu.AnimeIn());
+        EnterGame();
     }
 
     void OnMenuFadedOut(int index)
     {
-        if (index == 0)
+        switch (index)
         {
-            LobbyTransform(() => {
-                SetCanvasVisible(mainMenuCanvas, false);
-                SetCanvasVisible(mainPageCanvas, true);
-            });
-        }
-        else
-        {
-            menu.AnimeIn();
+            case 0:
+                OpenMainPage();
+                break;
+            case 1:
+                OpenMultiPlay();
+                break;
+            case 2:
+                OpenCardDeck();
+                break;
+            case 3:
+                OpenSettings();
+                break;
+            case 4:
+                ExitGame();
+                break;
+            default:
+                break;
         }
     }
 
-    void EnterGame(Action after = null)
+    void EnterGame()
     {
         ScreenFader.Cut(true);
-        ScreenFader.FadeOut(revealTime, after);
+        ScreenFader.FadeOut(revealTime, () => menu.AnimeIn());
+        Show();
     }
 
-    public void ReturnToMenu() => LobbyTransform(() => ShowMainMenu(), () => menu.AnimeIn());
+    void OpenMainPage()
+    {
+        OverlayPageStack.Open<MainPage>(p => p.Closed = _ => menu.AnimeIn());
+    }
 
-    void LobbyTransform(Action onTransforming = null, Action after = null) => ScreenFader.Cover(onTransforming, after, revealTime);
+    void OpenMultiPlay() {}
 
-    public void QuitGame()
+    void OpenCardDeck()
+    {
+        OverlayPageStack.Open<CardDeckPage>(p =>
+        {
+            p.Closed = (s) => menu.AnimeIn();
+        });
+    }
+
+    void OpenSettings() {}
+
+    public void ExitGame()
     {
         Action quit = () =>
         {
@@ -60,27 +80,15 @@ public class LobbyFlow : MonoBehaviour
         ScreenFader.FadeIn(revealTime, quit);
     }
 
-    void SetCanvasVisible(CanvasGroup canvas, bool active)
+    public void Show()
     {
-        canvas.gameObject.SetActive(active);
-        canvas.SetInteractable(active);
+        mainMenuCanvas.gameObject.SetActive(true);
+        mainMenuCanvas.SetInteractable(true);
     }
 
-    public void ShowMainMenu()
+    public void Hide()
     {
-        SetCanvasVisible(mainMenuCanvas, true);
-        SetCanvasVisible(mainPageCanvas, false);
-    }
-
-    public void ShowMainPage()
-    {
-        SetCanvasVisible(mainMenuCanvas, false);
-        SetCanvasVisible(mainPageCanvas, true);
-    }
-
-    public void HideLobby()
-    {
-        SetCanvasVisible(mainMenuCanvas, false);
-        SetCanvasVisible(mainPageCanvas, false);
+        mainMenuCanvas.gameObject.SetActive(false);
+        mainMenuCanvas.SetInteractable(false);
     }
 }

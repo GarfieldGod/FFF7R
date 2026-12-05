@@ -18,10 +18,6 @@ public sealed class GameHost : MonoBehaviour
     [SerializeField] private GamingPanel gamingPanel;
     [SerializeField] private ReDispensePanel reDispensePanel;
 
-    [Header("卡牌确认")]
-    [SerializeField] private CardPage cardConfirmPanel;
-    [SerializeField] TriggerButton navButton;
-
     private GameBootstrap _boot;
     private GameRuntime _runtime;
     private TurnCoordinator _turn;
@@ -53,7 +49,7 @@ public sealed class GameHost : MonoBehaviour
         reDispensePanel.ReDispenseRequested += SubmitReDispense;
         board.Anim = _runtime.Anim;
 
-        navButton.OnClick += StartMatch;
+        MatchRequest.Bind(StartMatch);
     }
 
     private static void PreLoadCardAssets(IReadOnlyList<string> PlayerPool, IReadOnlyList<string> RivalPool)
@@ -62,8 +58,10 @@ public sealed class GameHost : MonoBehaviour
         foreach (var code in RivalPool)  GameAssets.Sprites.Request(code, _ => { });
     }
 
-    GameSetup BuildSetup(int deckIndex, MatchDef m)
+    GameSetup BuildSetup(MatchDef m, int deckIndex)
     {
+        if (m == null) Debug.LogWarning("[GameHost] 无 MatchRequest，使用调试配置");
+
         var player = App.Save.CardDeck(deckIndex);
         var rival = m == null ? player : (m.rivalHand != null && m.rivalHand.Count > 0) ? m.rivalHand : m.rivalPool;
         PreLoadCardAssets(player, rival);
@@ -74,20 +72,19 @@ public sealed class GameHost : MonoBehaviour
             turnLimit: m == null ? turnLimit : m.turnLimit, seed: m == null ? seed : m.seed);
     }
 
-    void StartMatch(TriggerButton button)
+    void StartMatch(MatchDef match, int deckIndex)
     {
-        if (App.Save.CardDeck(cardConfirmPanel.CurrentIndex).Count != DeckRules.DECK_SIZE)
-        {
+        if (deckIndex < 0 || deckIndex >= DeckRules.DECK_COUNT) {
+            Debug.LogWarning("[GameHost] 无效的卡组索引");
+            return;
+        }
+        if (App.Save.CardDeck(deckIndex).Count != DeckRules.DECK_SIZE) {
             Debug.LogWarning($"[GameHost] 卡组不可用！卡牌数量必须为 {DeckRules.DECK_SIZE} 张");
             return;
         }
 
-        var match = MatchRequest.Take();
-        if (match == null) Debug.LogWarning("[GameHost] 无 MatchRequest，使用调试配置");
-
-        var setup = BuildSetup(cardConfirmPanel.CurrentIndex, match);
+        var setup = BuildSetup(match, deckIndex);
         StartGame(setup);
-        cardConfirmPanel.gameObject.SetActive(false);
     }
 
     public void StartGame(GameSetup setup)
@@ -118,5 +115,5 @@ public sealed class GameHost : MonoBehaviour
         _turn.Tick(); // 逻辑：先跑
     }
     // LateUpdate 留给 view（CardSelector / CardMotion）
-    void OnDestroy() { _boot.Dispose(); _runtime.Dispose(); }
+    void OnDestroy() { MatchRequest.Unbind(StartMatch); _boot.Dispose(); _runtime.Dispose(); }
 }
