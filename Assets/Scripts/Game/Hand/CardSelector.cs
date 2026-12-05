@@ -68,6 +68,7 @@ public class CardSelector : MonoBehaviour, IGameView
 
     public void UpdateHand(HandSnapshot hand)
     {
+        cards.RemoveAll(c => c == null);
         var pool = new List<CardView>(hand.Cards);
         var keep = new List<Card>(cards.Count);
 
@@ -93,6 +94,7 @@ public class CardSelector : MonoBehaviour, IGameView
         cards.AddRange(keep);
 
         foreach (CardView v in pool) AddCard(v);
+        cards.Sort((a, b) => a.HandIndex.CompareTo(b.HandIndex));
     }
 
     public void AddCard(CardView cardView)
@@ -189,10 +191,17 @@ public class CardSelector : MonoBehaviour, IGameView
     public List<int> TakeReDispense()
     {
         var ret = reDispense.Selected.Select(c => c.HandIndex).ToList();
-        foreach (var c in cards) {
-            if (reDispense.Selected.Contains(c)) Destroy(c.gameObject);
-            // c.Fx.SetBanFx(false);
+
+        foreach (var c in reDispense.Selected)
+        {
+            cards.Remove(c);
+            _canInput.Remove(c);
+            if (c == select.Current) select.Current = null;
+            if (c == _lastFocus) { _lastFocus = null; FocusChanged?.Invoke(null); }
+            if (c == hover.Current) hover.Current = null;
+            Destroy(c.gameObject);
         }
+
         reDispense.Selected.Clear();
         reDispense.UnSelected.Clear();
         return ret;

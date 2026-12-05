@@ -38,20 +38,25 @@ public class OverlayPageStack : MonoBehaviour
 
     void OnDestroy() { if (_instance == this) _instance = null; }
 
-    public static void Open<T>(Action<T> init = null, bool immediately = false) where T : OverlayPage
+    public static T Open<T>(Action<T> init = null, bool immediately = false) where T : OverlayPage
     {
-        if (_instance == null || ScreenFader.IsBusy) return;
+        if (_instance == null) return null;
+        if (!immediately && ScreenFader.IsBusy) return null;
+
         if (!_instance._byType.TryGetValue(typeof(T), out var page))
         {
             Debug.LogError($"[OverlayStack] {typeof(T).Name} 未注册");
-            return;
+            return null;
         }
         Open(page, init == null ? null : () => init((T)page), immediately);
+        return (T)page;
     }
 
     public static void Open(OverlayPage page, Action onCovered = null, bool immediately = false)
     {
-        if (_instance == null || ScreenFader.IsBusy) return;
+        if (_instance == null) return;
+        if (!immediately && ScreenFader.IsBusy) return;
+
         if (page == null || _instance._stack.Contains(page)) return;
 
         var prev = Current;

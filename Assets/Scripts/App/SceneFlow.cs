@@ -48,11 +48,12 @@ public class SceneFlow : MonoBehaviour
         if (scene.IsValid()) SceneManager.SetActiveScene(scene);
 
         lobbyFlow.Hide();
-        OverlayPageStack.Open<CardDeckPage>(p => {
+        var page = OverlayPageStack.Open<CardDeckPage>(p => {
             p.BeginSelect(App.Save.CurrentDeckIndex);
             p.ShowStartButton();
             p.Closed = (i) => p.HideStartButton();
         }, true);
+        yield return ScreenFader.WaitUntil(() => page.IsReady, 8f);
 
         yield return FadeOut();
         _busy = false;
@@ -96,6 +97,7 @@ public class SceneFlow : MonoBehaviour
         SceneManager.SetActiveScene(scene);
 
         lobbyFlow.Show();
+        OverlayPageStack.Resume();
 
         yield return FadeOut();
         _busy = false;

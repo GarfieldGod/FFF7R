@@ -13,7 +13,7 @@ public class ScreenFader : MonoBehaviour
 
     [SerializeField] Image mask;
     [SerializeField] [Tooltip("默认转换时间")] float defaultFadeTime = 0.15f;
-    [SerializeField] [Tooltip("默认就绪超时")] float defaultReadyTimeout = 5f;
+    [SerializeField] [Tooltip("默认就绪超时")] float defaultReadyTimeout = 15f;
     [SerializeField] [Tooltip("起始黑幕")] bool startBlack;
 
     Tween _seq;
@@ -200,5 +200,12 @@ public class ScreenFader : MonoBehaviour
         var tw = DoFade(black, t, null);
         if (tw == null) yield break;                       // t <= 0 已同步设好 alpha
         while (tw.IsActive()) yield return null;           // 不用 WaitForCompletion：被 Kill 会永久挂死
+    }
+
+    public static IEnumerator WaitUntil(Func<bool> ready, float timeout = -1f)
+    {
+        if (ready == null) yield break;
+        float deadline = Time.unscaledTime + (timeout < 0f ? 10f : timeout);
+        while (!ready() && Time.unscaledTime < deadline) yield return null;
     }
 }

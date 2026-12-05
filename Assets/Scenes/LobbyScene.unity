@@ -10658,6 +10658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mask: {fileID: 0}
   defaultFadeTime: 0.15
+  defaultReadyTimeout: 15
   startBlack: 0
 --- !u!1 &872689034
 GameObject:
