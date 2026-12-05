@@ -20,11 +20,15 @@ public class MatchFlow : MonoBehaviour
     {
         mapPage.OnMatchRequested += EnterMatch;
         MatchRequest.DeckConfirmed += StartMatch;
+        MatchRequest.Cancelled += CancelMatch;
     }
 
     void OnDestroy()
     {
         mapPage.OnMatchRequested -= EnterMatch;
+        MatchRequest.DeckConfirmed -= StartMatch;
+        MatchRequest.Cancelled -= CancelMatch;
+
         if (_coEnter != null) StopCoroutine(_coEnter);
         if (_coExit != null) StopCoroutine(_coExit);
     }
@@ -80,16 +84,18 @@ public class MatchFlow : MonoBehaviour
         _busy = false;
     }
 
-    public void ExitMatch()
+    public void ExitMatch(bool cancel = false)
     {
         if (_busy) return;
-        _coExit = StartCoroutine(ExitRoutine());
+        _coExit = StartCoroutine(ExitRoutine(cancel));
     }
 
-    IEnumerator ExitRoutine()
+    IEnumerator ExitRoutine(bool closePage)
     {
         _busy = true;
         yield return FadeIn();
+
+        if (closePage) OverlayPageStack.Close(null, true);
 
         var op = SceneManager.UnloadSceneAsync(gameSceneName);
         while (op != null && !op.isDone) yield return null;
@@ -102,6 +108,13 @@ public class MatchFlow : MonoBehaviour
 
         yield return FadeOut();
         _busy = false;
+    }
+
+    public void CancelMatch()
+    {
+        if (_busy) return;
+        _pending = null;
+        ExitMatch(true);
     }
 
     IEnumerator FadeIn()

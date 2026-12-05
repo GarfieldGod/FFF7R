@@ -29,6 +29,8 @@ public abstract class OverlayPage : MonoBehaviour
     protected virtual void OnShown() { }
     protected virtual void OnHidden() { }
 
+    public virtual void OnBack() => OverlayPageStack.Close();
+
     internal virtual void InvokeClosed(object result = null) { }   // 无返回值的页不用管
 }
 

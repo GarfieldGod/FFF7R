@@ -12,6 +12,7 @@ public class Popup : UIPanel
 
     private List<Action> _actions;
     public int ButtonCount => buttons.Length;
+    public static bool Visible => _instance != null && _instance.IsVisible;
 
     public static void Show(string tip, List<(string text, Action func)> buttonContext)
     {

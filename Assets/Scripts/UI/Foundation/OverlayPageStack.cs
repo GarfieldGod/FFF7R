@@ -14,6 +14,7 @@ public class OverlayPageStack : MonoBehaviour
     static bool _suspended;
 
     public static bool IsOpen => _instance != null && _instance._stack.Count > 0;
+    public static bool IsSuspended => _suspended;
     public static OverlayPage Current => IsOpen ? _instance._stack[^1] : null;
 
     void Awake()
@@ -88,6 +89,8 @@ public class OverlayPageStack : MonoBehaviour
         if (immediately) func.Invoke();
         else ScreenFader.Cover(func, null, _instance.fadeTime);
     }
+
+    public static void Back() { if (IsOpen) Current.OnBack(); }
 
     public static void Suspend() { if (_suspended) return; _suspended = true;  Current?.SetVisible(false); }
     public static void Resume()  { if (!_suspended) return; _suspended = false; Current?.SetVisible(true); }

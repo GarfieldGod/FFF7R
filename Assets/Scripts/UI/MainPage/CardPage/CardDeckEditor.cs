@@ -18,6 +18,7 @@ public class CardDeckEditor : MonoBehaviour
     public IReadOnlyList<string> OwnedCodes => App.Save.OwnedCards;
 
     public bool IsReady => !CardList.IsBuilding && !DeckList.IsBuilding && GameAssets.Sprites.PendingCount == 0;
+    public bool IsDirty => _tmpDeckSlot != null && !_tmpDeckSlot.cards.SequenceEqual(App.Save.CardDeck(_tmpDeckSlot.index));
 
     public IReadOnlyList<string> AvailableCodes
     {

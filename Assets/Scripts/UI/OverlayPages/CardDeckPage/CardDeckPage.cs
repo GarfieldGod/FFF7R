@@ -7,6 +7,8 @@ public class CardDeckPage : OverlayPage<int>
     [SerializeField] CardDeckViewer cardDeckViewer;
     [SerializeField] TriggerButton startButton;
 
+    bool _pickForBattle;
+
     void Awake() => startButton.OnClick += OnStartClicked;
 
     void OnDestroy() => startButton.OnClick -= OnStartClicked;
@@ -26,6 +28,12 @@ public class CardDeckPage : OverlayPage<int>
     }
 
     public void BeginSelect(int index) => cardDeckViewer.ShowDeck(index);
-    public void ShowStartButton() => startButton.gameObject.SetActive(true);
+    public void ShowStartButton() { _pickForBattle = true; startButton.gameObject.SetActive(true); }
     public void HideStartButton() => startButton.gameObject.SetActive(false);
+
+    public override void OnBack()
+    {
+        if (_pickForBattle) { Popup.ShowConfirm("是否要退出对战?", () => MatchRequest.CancelMatch()); return; }
+        OverlayPageStack.Close();
+    }
 }

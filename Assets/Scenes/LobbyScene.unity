@@ -7179,6 +7179,7 @@ GameObject:
   - component: {fileID: 640648272}
   - component: {fileID: 640648273}
   - component: {fileID: 640648274}
+  - component: {fileID: 640648275}
   m_Layer: 0
   m_Name: AutoSave
   m_TagString: Untagged
@@ -7245,6 +7246,19 @@ MonoBehaviour:
   lobbySceneName: LobbyScene
   fadeTime: 0.5
   mapPage: {fileID: 1756187818}
+--- !u!114 &640648275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640648270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab31f58252a8c64bba5bc7375bbaee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuFlow: {fileID: 640648273}
 --- !u!1 &640805722
 GameObject:
   m_ObjectHideFlags: 0

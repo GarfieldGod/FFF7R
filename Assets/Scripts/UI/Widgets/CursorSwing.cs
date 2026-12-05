@@ -2,8 +2,7 @@ using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// hover 时左右游标反向摆动 + 背景呼吸。纯装饰，挂在任意 UIButton 旁边。
-/// 原 SingleButton 的内嵌逻辑搬到这里，按钮本体不再知道游标的存在。
+/// hover 时左右游标反向摆动 + 背景呼吸。纯装饰，挂在任意 UIButton
 /// </summary>
 [RequireComponent(typeof(UIButton))]
 public class CursorSwing : MonoBehaviour
