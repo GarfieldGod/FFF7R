@@ -21,6 +21,7 @@ public class SaveData
 [Serializable]
 public class PlayerCardData
 {
+    public int CurrentDeckIndex = 0;
     public List<string>   owned = new List<string>();
     public List<DeckSlot> decks = new List<DeckSlot>();
 

@@ -11,6 +11,16 @@ public sealed class PlayerData
 
     public bool DebugUnlockAll { get; set; }
 
+    public int CurrentDeckIndex {
+        get {
+            return _data.cardData.CurrentDeckIndex;
+        }
+        set {
+            _data.cardData.CurrentDeckIndex = value;
+            _dirty = true;
+        }
+    }
+
     public IReadOnlyList<string> OwnedCards {
         get
         {

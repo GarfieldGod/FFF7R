@@ -24,7 +24,7 @@ public class SwitchGroup : MonoBehaviour
         }
     }
 
-    void Start() { if (selectOnStart && buttons.Length > defaultIndex) Select(defaultIndex); }
+    void Start() { if (selectOnStart && buttons.Length > defaultIndex) SelectSilent(defaultIndex); }
 
     void OnDestroy()
     {
@@ -39,7 +39,8 @@ public class SwitchGroup : MonoBehaviour
     bool Set(int index)
     {
         if (index < 0 || index >= buttons.Length) return false;
-        if (index == CurrentIndex) return false;
+        bool changed = index != CurrentIndex;
+        if (!changed && buttons[index].Selected) return false;
     
         if (CurrentIndex >= 0) buttons[CurrentIndex].Deselect();
         CurrentIndex = index;

@@ -18,6 +18,7 @@ public class CardSlotsView : MonoBehaviour
     Coroutine _buildCo;
 
     public event Action<string> OnCardClick;
+    public bool IsBuilding => _buildCo != null;
 
     public void ShowCards(IReadOnlyList<string> slotSource, IReadOnlyList<string> countSource)
     {

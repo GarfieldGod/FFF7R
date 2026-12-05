@@ -16,6 +16,11 @@ public sealed class SpriteCatalog
         public bool IsReady;
     }
 
+    public int PendingCount
+    {
+        get { int n = 0; foreach (var e in _entries.Values) if (!e.IsReady) n++; return n; }
+    }
+
     readonly Dictionary<string, Entry> _entries = new();
 
     public void Request(string key, Action<Sprite> onLoaded)

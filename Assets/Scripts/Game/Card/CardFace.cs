@@ -30,15 +30,18 @@ public class CardFace : MonoBehaviour
     private SpriteBinder character;
     private SpriteBinder frame;
 
-    void Awake()
+    void EnsureInited()
     {
-        character = new SpriteBinder(CardImage);
-        frame = new SpriteBinder(BorderImage);
+        if (character == null) character = new SpriteBinder(CardImage);
+        if (frame == null) frame = new SpriteBinder(BorderImage);
     }
+
+    void Awake() => EnsureInited();
 
     public void SetCardInHand(CardDefView cardDef, PlayerSeat seat)
     {
         if (_cardCode == cardDef.CardCode) return;
+        EnsureInited();
 
         NameText.enabled = true;
         SetCardData(cardDef);
@@ -51,6 +54,7 @@ public class CardFace : MonoBehaviour
     public void SetCardOnBoard(string cardCode, PlayerSeat seat)
     {
         if (_cardCode == cardCode) return;
+        EnsureInited();
 
         var def = App.Cards.Get(cardCode);
 
