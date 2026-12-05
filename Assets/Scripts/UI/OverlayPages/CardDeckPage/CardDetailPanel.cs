@@ -11,6 +11,12 @@ public class CardDetailPanel : UIPanel
     [SerializeField] private TMP_Text detailText;
     [SerializeField] private CardUI cardUI;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        _group.blocksRaycasts = false;
+    }
+
     public void ShowCardDetail(string cardCode)
     {
         if (cardCode == null) {
@@ -30,7 +36,7 @@ public class CardDetailPanel : UIPanel
 
     public void FlushCardInfo(CardDefView def)
     {
-        cardUI.Bind(def);
+        if (cardUI != null) cardUI.Bind(def);
         codeText.text = "卡片No." + def.CardCode.Substring(4);
         switch (def.Type) {
             case CardType.Advance:
@@ -43,4 +49,6 @@ public class CardDetailPanel : UIPanel
         nameText.text = def.Name;
         detailText.text = def.Description;
     }
+
+    protected override void OnShown() => _group.blocksRaycasts = false;
 }

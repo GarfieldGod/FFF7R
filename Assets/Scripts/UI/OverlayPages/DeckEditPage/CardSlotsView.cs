@@ -24,11 +24,19 @@ public class CardSlotsView : MonoBehaviour
     Coroutine _buildCo;
 
     public event Action<string> OnCardClick;
+    public event Action<CardUISlot, string> OnCardHover;
+    public event Action Scrolled;
     public bool IsBuilding => _buildCo != null;
 
     void OnEnable()
     {
+        if (scrollRect != null) scrollRect.onValueChanged.AddListener(OnScrollChanged);
         if (_data != null) Render(_data);   // 激活后补上，Render 是幂等的
+    }
+
+    void OnDisable()
+    {
+        if (scrollRect != null) scrollRect.onValueChanged.RemoveListener(OnScrollChanged);
     }
 
     void OnDestroy()
@@ -36,6 +44,7 @@ public class CardSlotsView : MonoBehaviour
         foreach (var slot in slots)
         {
             slot.Clicked -= OnClick;
+            slot.Hovered -= OnSlotHover;
             Destroy(slot.gameObject);
         }
     }
@@ -198,6 +207,7 @@ public class CardSlotsView : MonoBehaviour
             slot.transform.localScale = Vector3.one * slotScale;
             if (deckMode) slot.ShowMax(false);
             slot.Clicked += OnClick;
+            slot.Hovered += OnSlotHover;
             slots.Add(slot);
         }
     }
@@ -243,4 +253,8 @@ public class CardSlotsView : MonoBehaviour
             .SetLink(v.gameObject);
         }
     }
+
+    void OnSlotHover(CardUISlot slot, string code) => OnCardHover?.Invoke(slot, code);
+
+    void OnScrollChanged(Vector2 _) => Scrolled?.Invoke();
 }

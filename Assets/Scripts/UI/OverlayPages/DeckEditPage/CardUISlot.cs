@@ -18,23 +18,37 @@ public class CardUISlot : MonoBehaviour
     public CardUI Visual => cardUI;
 
     public event Action<string> Clicked;
+    public event Action<CardUISlot, string> Hovered;
 
     private readonly static Color TextColor = new Color(176/255f, 139/255f, 83/255f, 1);
     int _lastCur = int.MinValue, _lastMax = int.MinValue;
 
     void Awake()
     {
-        cardUI.Clicked += HandleCardClicked;
+        if (cardUI != null)
+        {
+            cardUI.Clicked  += HandleCardClicked;
+            cardUI.Selected += HandleCardHovered;
+        }
         ApplyMode();
     }
 
-    void OnDestroy() => cardUI.Clicked -= HandleCardClicked;
+    void OnDestroy()
+    {
+        if (cardUI != null)
+        {
+            cardUI.Clicked  -= HandleCardClicked;
+            cardUI.Selected -= HandleCardHovered;
+        }
+    }
 
     void HandleCardClicked(string code)
     {
         if (string.IsNullOrEmpty(code)) return;
         Clicked?.Invoke(code);
     }
+
+    void HandleCardHovered(string code) => Hovered?.Invoke(this, code);
 
     public void Bind(string cardCode)
     {

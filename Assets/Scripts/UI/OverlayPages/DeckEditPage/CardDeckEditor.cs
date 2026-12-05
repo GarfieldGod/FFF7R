@@ -10,8 +10,12 @@ public class CardDeckEditor : MonoBehaviour
     [SerializeField] CardSlotsView DeckList;
     [SerializeField] DeckInfoPanel deckInfoPanel;
     [SerializeField] TriggerButton saveButton;
+    [SerializeField] CardDetailPanel cardDetailPanel;
 
     DeckSlot _tmpDeckSlot;
+    CardUISlot _hovered;
+    readonly Vector3[] _corners = new Vector3[4];
+    RectTransform _panelRT, _panelParent;
 
     public IReadOnlyList<string> DeckCodes => _tmpDeckSlot.cards;
 
@@ -34,6 +38,14 @@ public class CardDeckEditor : MonoBehaviour
         CardList.OnCardClick += AddCardToDeck;
         DeckList.OnCardClick += RemoveCardFromDeck;
         saveButton.OnClick += SaveDeck;
+
+        CardList.OnCardHover += ShowCardDetail;
+        DeckList.OnCardHover += ShowCardDetail;
+        CardList.Scrolled += FollowHover;
+        DeckList.Scrolled += FollowHover;
+
+        _panelRT = (RectTransform)cardDetailPanel.transform;
+        _panelParent = _panelRT.parent as RectTransform;
     }
 
     void OnDestroy()
@@ -41,6 +53,62 @@ public class CardDeckEditor : MonoBehaviour
         CardList.OnCardClick -= AddCardToDeck;
         DeckList.OnCardClick -= RemoveCardFromDeck;
         saveButton.OnClick -= SaveDeck;
+
+        CardList.OnCardHover -= ShowCardDetail;
+        DeckList.OnCardHover -= ShowCardDetail;
+        CardList.Scrolled -= FollowHover;
+        DeckList.Scrolled -= FollowHover;
+    }
+
+    void FollowHover()
+    {
+        if (_hovered == null || !cardDetailPanel.IsVisible) return;
+        PlacePanel(_hovered);
+    }
+
+    void ShowCardDetail(CardUISlot slot, string code)
+    {
+        if (string.IsNullOrEmpty(code) || slot == null)
+        {
+            _hovered = null;
+            cardDetailPanel.Hide();
+            return;
+        }
+
+        _hovered = slot;
+        PlacePanel(slot);
+        cardDetailPanel.ShowCardDetail(code);
+    }
+
+    void PlacePanel(CardUISlot slot)
+    {
+        var cardRT = slot != null ? slot.Visual?.RectT : null;
+        if (cardRT == null || _panelRT == null || _panelParent == null) return;
+
+        // 卡片的4个角
+        cardRT.GetWorldCorners(_corners);
+        // Overlay：世界坐标就是屏幕像素
+        Vector2 leftBottom = _corners[0]; // 左下角
+        Vector2 rightTop = _corners[2]; // 右上角
+        Vector2 mid = new Vector2((leftBottom.x + rightTop.x) * 0.5f, (leftBottom.y + rightTop.y) * 0.5f); // 卡片中心
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _panelParent, mid, null, out var midLocal); // 卡片中心在面板局部坐标中的位置
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _panelParent, new Vector2(rightTop.x, mid.y), null, out var rightLocal); // 卡片右边缘中心在面板局部坐标中的位置
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _panelParent, new Vector2(leftBottom.x, mid.y), null, out var leftLocal); // 卡片左边缘中心在面板局部坐标中的位置
+
+        bool onRight = mid.x < Screen.width * 0.5f; // 卡片在屏幕左侧还是右侧
+        const float gap = 12f; // 卡片与详情面板之间的距离
+        float halfW = _panelRT.rect.width * 0.5f * _panelRT.localScale.x; // 详情面板的宽度的一半
+
+        float x = onRight ? rightLocal.x + gap + halfW : leftLocal.x - gap - halfW; // 详情面板中心的x坐标
+
+        var target = new Vector2(x, midLocal.y); // 详情面板中心的目标位置
+        if ((_panelRT.anchoredPosition - target).sqrMagnitude < 0.01f) return;   // 静止时不写
+
+        _panelRT.anchoredPosition = target; // 移动面板
     }
 
     public void EditDeck(int index)
@@ -56,6 +124,9 @@ public class CardDeckEditor : MonoBehaviour
 
     public void Flush()
     {
+        _hovered = null;
+        cardDetailPanel.Hide();
+
         deckInfoPanel.SetDeckInfo(_tmpDeckSlot);
         CardList.ShowCards(OwnedCodes, AvailableCodes);
         DeckList.ShowCards(DeckCodes, DeckCodes);

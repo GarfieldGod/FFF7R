@@ -15,7 +15,7 @@ public class UIPanel : MonoBehaviour
 
     protected virtual RectTransform Body => (RectTransform)transform;
 
-    CanvasGroup _group;
+    protected CanvasGroup _group;
     Vector2 _basePos;
     Sequence _seq;
     bool _ready = false;
