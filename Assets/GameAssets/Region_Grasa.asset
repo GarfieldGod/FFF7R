@@ -22,6 +22,7 @@ MonoBehaviour:
     unlockRequires: []
     match:
       level: 1
+      id: Grasa_01
       opponentName: "\u56FE\u9686"
       portraitKey: 
       rivalPool: []
@@ -36,6 +37,7 @@ MonoBehaviour:
     - Garsa_01
     match:
       level: 2
+      id: Grasa_02
       opponentName: "\u6258\u4F26"
       portraitKey: 
       rivalPool: []
@@ -50,6 +52,7 @@ MonoBehaviour:
     - Garsa_02
     match:
       level: 3
+      id: Grasa_03
       opponentName: "\u739B\u8482"
       portraitKey: 
       rivalPool: []
@@ -64,6 +67,7 @@ MonoBehaviour:
     - Garsa_03
     match:
       level: 4
+      id: Grasa_04
       opponentName: "\u66B4\u98DF\u6BD2\u9F20"
       portraitKey: 
       rivalPool:
@@ -93,6 +97,7 @@ MonoBehaviour:
     - Garsa_04
     match:
       level: 5
+      id: Grasa_05
       opponentName: "\u9646\u884C\u9E1F\u9A6F\u517D\u5E08\u30FB\u57FA\u5FB7"
       portraitKey: 
       rivalPool: []
@@ -107,6 +112,7 @@ MonoBehaviour:
     - Garsa_05
     match:
       level: 6
+      id: Grasa_06
       opponentName: "\u76D7\u8D3C\u9996\u9886\u30FB\u745E\u514B"
       portraitKey: 
       rivalPool: []
@@ -121,6 +127,7 @@ MonoBehaviour:
     - Garsa_06
     match:
       level: 7
+      id: Grasa_07
       opponentName: "\u72C2\u6012\u707E\u517D"
       portraitKey: 
       rivalPool: []
@@ -135,6 +142,7 @@ MonoBehaviour:
     - Garsa_07
     match:
       level: 8
+      id: Grasa_08
       opponentName: "\u96FE\u4E2D\u770B\u5B88\u30FB\u5E0C\u5C14\u8FBE"
       portraitKey: 
       rivalPool: []
@@ -149,6 +157,7 @@ MonoBehaviour:
     - Garsa_08
     match:
       level: 9
+      id: Grasa_09
       opponentName: "\u6280\u5DE5\u30FB\u5E03\u4F26"
       portraitKey: 
       rivalPool: []
@@ -163,6 +172,7 @@ MonoBehaviour:
     - Garsa_09
     match:
       level: 10
+      id: Grasa_10
       opponentName: "\u8001\u724C\u624B\u30FB\u7EF4\u5409\u5C14"
       portraitKey: 
       rivalPool: []
@@ -177,6 +187,7 @@ MonoBehaviour:
     - Garsa_10
     match:
       level: 11
+      id: Grasa_11
       opponentName: "\u77FF\u6E0A\u5DE8\u5080"
       portraitKey: 
       rivalPool: []

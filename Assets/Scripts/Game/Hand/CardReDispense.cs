@@ -15,7 +15,9 @@ public sealed class CardReDispense
     private bool _start = false;
 
     public void Tick(IReadOnlyList<Card> cards, GameObject hit, Quaternion facing, Card hCard, float baseScale, float hoverScale) {
-        if (!_start) { _start = true; UnSelected = new List<Card>(cards); return; }
+        if (!_start || UnSelected == null || UnSelected.Count + Selected.Count != cards.Count)
+            Rebuild(cards);
+
         if (Input.GetMouseButtonDown(0))
         {
             if (hit != null && hit.CompareTag("CardInHand") && hit.TryGetComponent(out Card card) && cards.Contains(card)) {
@@ -55,5 +57,25 @@ public sealed class CardReDispense
             Selected[i].Motion.TargetRot = facing;
             Selected[i].Motion.TargetScale = Vector3.one * (i == hoverIndex? hoverScale : baseScale);;
         }
+    }
+
+    void Rebuild(IReadOnlyList<Card> cards)
+    {
+        _start = true;
+        Selected.RemoveAll(c => c == null || !cards.Contains(c));
+        UnSelected = new List<Card>();
+        for (int i = 0; i < cards.Count; i++)
+        {
+            bool sel = Selected.Contains(cards[i]);
+            if (!sel) UnSelected.Add(cards[i]);
+            cards[i].Fx.SetBanFx(sel);
+        }
+    }
+
+    public void Reset()
+    {
+        _start = false;
+        Selected.Clear();
+        UnSelected = null;
     }
 }

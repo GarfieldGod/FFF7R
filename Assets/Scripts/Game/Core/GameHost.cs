@@ -1,8 +1,7 @@
 using UnityEngine;
 using FFF7R;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
-using System.Linq;
+using FFF7R.Localization;
 
 public sealed class GameHost : MonoBehaviour
 {
@@ -15,13 +14,13 @@ public sealed class GameHost : MonoBehaviour
     [Header("视图")]
     [SerializeField] private CardBoard board;
     [SerializeField] private CardSelector[] hands;
-    [SerializeField] private ResultPanel resultPanel;
-    [SerializeField] private GamingPanel gamingPanel;
-    [SerializeField] private ReDispensePanel reDispensePanel;
+    [SerializeField] private MatchHUD hud;
 
     private GameBootstrap _boot;
     private GameRuntime _runtime;
     private TurnCoordinator _turn;
+    private MatchDef _match;
+    private int _deckIndex = -1;
 
     void Awake()
     {
@@ -41,13 +40,16 @@ public sealed class GameHost : MonoBehaviour
         _boot.SessionCreated += _runtime.Bind;
         _boot.SessionDisposed += _runtime.Dispose;
 
-        _turn.TurnBegan += gamingPanel.OnTurnBegin;
-        _turn.MatchEnded += gamingPanel.OnMatchEnd;
-        _turn.MatchEnded += resultPanel.OnMatchEnd;
-        _turn.MatchStarted += resultPanel.OnMatchStart;
+        _turn.MatchStarted += hud.OnMatchStart;
+        _turn.MatchEnded += hud.OnMatchEnd;
+        _turn.MatchEnded += OnMatchEnd;
+        _turn.TurnBegan += hud.OnTurnStart;
 
-        gamingPanel.PassRequested += localAct.RequestPass;
-        reDispensePanel.ReDispenseRequested += SubmitReDispense;
+        hud.PassRequested += localAct.RequestPass;
+        hud.ReDispenseRequested += SubmitReDispense;
+        hud.RequestRestart += RestartMatch;
+        hud.RequestQuit += QuitMatch;
+        hud.PauseChanged += OnPauseChanged;
         board.Anim = _runtime.Anim;
 
         MatchRequest.Bind(StartMatch);
@@ -78,7 +80,7 @@ public sealed class GameHost : MonoBehaviour
         // 对手卡组：预置卡过滤 + 限份，不足再用卡库补齐
         var rival = new List<string>();
         if (m != null) GameFlowUtils.AddPreset(rival, m.rivalPool);
-        GameFlowUtils.EnsurePool(rival, new System.Random(actualSeed), allowAdvanced: m.level > 6);
+        GameFlowUtils.EnsurePool(rival, new System.Random(actualSeed), allowAdvanced: m == null ?  true : m.level > 6);
 
         GameFlowUtils.PreLoadCardAssets(player, rival);
         return new GameSetup(
@@ -90,22 +92,26 @@ public sealed class GameHost : MonoBehaviour
 
     void StartMatch(MatchDef match, int deckIndex)
     {
+        _match = match;
+        _deckIndex = deckIndex;
         if (deckIndex < 0 || deckIndex >= DeckRules.DECK_COUNT) {
             Debug.LogWarning("[GameHost] 无效的卡组索引");
-            MatchRequest.InterruptMatch();
+            QuitMatch();
             return;
         }
         if (App.Save.CardDeck(deckIndex).Count != DeckRules.DECK_SIZE) {
             Debug.LogWarning($"[GameHost] 卡组不可用！卡牌数量必须为 {DeckRules.DECK_SIZE} 张");
-            MatchRequest.InterruptMatch();
+            QuitMatch();
             return;
         }
+
+        hud.SetPlayerAndRival(App.Save.Username, match == null ? "Rival" : Loc.LevelRival(match.id));
 
         var setup = BuildSetup(match, deckIndex);
         if (setup == null)
         {
             Debug.LogWarning("[GameHost] 无法创建对局");
-            MatchRequest.InterruptMatch();
+            QuitMatch();
             return;
         }
         StartGame(setup);
@@ -113,8 +119,10 @@ public sealed class GameHost : MonoBehaviour
 
     public void StartGame(GameSetup setup)
     {
+        _turn.Reset();
         _boot.Create(setup);
-        reDispensePanel.OnStageChanged(MatchStatus.ReDispense);
+        hud.ResetState();
+        hud.OnStageChanged(MatchStatus.ReDispense);
     }
 
     public void SubmitReDispense()
@@ -128,16 +136,44 @@ public sealed class GameHost : MonoBehaviour
             ))
             return;
 
-        _runtime.Refresh();        // ReDispense 不 raise 事件，必须手动刷新
         if (!_boot.Start()) return;
+        _runtime.Refresh();        // ReDispense 不 raise 事件，必须手动刷新
 
-        reDispensePanel.OnStageChanged(MatchStatus.Gaming);
+        hud.OnStageChanged(MatchStatus.Gaming);
+    }
+
+    void OnMatchEnd(IGameQuery q)
+    {
+        if (_match == null) return;
+        if (App.Save.IsCleared(_match.id)) return;
+        if (q.State.Winner == PlayerSeat.Player)
+            MatchRequest.MatchCleared(_match);
+    }
+
+    public void RestartMatch()
+    {
+        if (_deckIndex < 0) { Debug.LogWarning("[GameHost] 没有可重开的对局"); return; }
+        StartMatch(_match, _deckIndex);
+    }
+
+    public void QuitMatch()
+    {
+        if (_match == null) { Debug.LogWarning("[GameHost] 无对局上下文，忽略退出"); return; }
+        _match = null;
+        MatchRequest.QuitMatch();
+    }
+
+    void OnPauseChanged(bool paused)
+    {
+        for (int i = 0; i < hands.Length; i++) hands[i].InputBlocked = paused;
+        _turn.Suspended = paused;
     }
 
     void Update() {
         _runtime.Anim.Tick(Time.deltaTime);
         _turn.Tick(); // 逻辑：先跑
     }
+
     // LateUpdate 留给 view（CardSelector / CardMotion）
-    void OnDestroy() { MatchRequest.Unbind(StartMatch); _boot.Dispose(); _runtime.Dispose(); }
+    void OnDestroy() { MatchRequest.Unbind(StartMatch); _runtime.Dispose(); _boot.Dispose(); }
 }

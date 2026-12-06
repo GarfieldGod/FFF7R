@@ -1,6 +1,7 @@
 using UnityEngine;
 using FFF7R;
 using System;
+using FFF7R.Localization;
 
 public class GamingPanel : UIPanel
 {
@@ -34,7 +35,12 @@ public class GamingPanel : UIPanel
         passButton.Active(seat == localSeat);
     }
 
-    public void OnMatchEnd(IGameQuery q) => Hide();
+    public void OnFocusChanged(Card card) => CardText.SetText(card == null ? string.Empty : Loc.CardDesc(card.CardCode));
 
-    public void OnFocusChanged(Card card) => CardText.SetText(card == null ? string.Empty : card.Description);
+    public void ResetState()
+    {
+        CardText.ResetState();
+        turnBanner.ResetState();
+        passButton.Active(false);
+    }
 }

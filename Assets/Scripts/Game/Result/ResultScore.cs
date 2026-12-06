@@ -48,4 +48,12 @@ public class ResultScore : MonoBehaviour
             .SetLoops(-1, LoopType.Restart)
             .SetLink(gameObject);
     }
+
+    public void ResetScore()
+    {
+        _seq?.Kill();
+        _numPulsFx.rectTransform.localScale = Vector3.one;
+        _numPulsFx.SetAlpha(0f);
+        _score.SetNumber(0, false);
+    }
 }

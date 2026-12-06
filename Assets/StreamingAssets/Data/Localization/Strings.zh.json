@@ -42,6 +42,8 @@
   "hud.lose": "失败",
   "hud.replay": "再来一局",
   "hud.menu": "菜单",
+  "hud.return_menu": "返回主页",
+  "hud.restart": "重新开始",
   "region.fallback": "无名地区",
   "region.Grasa.name": "格拉萨",
   "level.Grasa_01.place": "图隆",

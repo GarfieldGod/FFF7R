@@ -8,6 +8,9 @@ public class MatchDef
     [Tooltip("难度等级 1-11")]
     public int level;
 
+    [Tooltip("和关卡id相同")]
+    public string id;
+
     [Tooltip("对手名，留空则用 TaskName")]
     public string opponentName;
 

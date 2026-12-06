@@ -147,7 +147,7 @@ public class CardBoard : MonoBehaviour, IGameView
     }
 
     public void RefreshSelectedCard(PlayerSeat seat, int handIndex){
-        if (_gameQuery == null) return;
+        if (_gameQuery == null || _boardCells == null) return;
 
         foreach (var line in _boardCells)
         {

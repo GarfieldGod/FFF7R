@@ -21,7 +21,7 @@ public class MatchFlow : MonoBehaviour
         mapPage.OnMatchRequested += EnterMatch;
         MatchRequest.DeckConfirmed += StartMatch;
         MatchRequest.Cancelled += CancelMatch;
-        MatchRequest.Interrupted += InterruptMatch;
+        MatchRequest.Quit += QuitMatch;
     }
 
     void OnDestroy()
@@ -29,7 +29,7 @@ public class MatchFlow : MonoBehaviour
         mapPage.OnMatchRequested -= EnterMatch;
         MatchRequest.DeckConfirmed -= StartMatch;
         MatchRequest.Cancelled -= CancelMatch;
-        MatchRequest.Interrupted -= InterruptMatch;
+        MatchRequest.Quit -= QuitMatch;
 
         if (_coEnter != null) StopCoroutine(_coEnter);
         if (_coExit != null) StopCoroutine(_coExit);
@@ -119,7 +119,7 @@ public class MatchFlow : MonoBehaviour
         ExitMatch(true);
     }
 
-    public void InterruptMatch()
+    public void QuitMatch()
     {
         if (_busy) return;
         _pending = null;

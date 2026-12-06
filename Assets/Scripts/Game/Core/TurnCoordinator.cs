@@ -10,6 +10,8 @@ public class TurnCoordinator
     int _lastTurn = -1;
     bool _ended = false;
 
+    public bool Suspended { get; set; }
+
     public event Action<PlayerSeat> TurnBegan;
     public event Action<PlayerSeat> TurnEnd;
     public event Action<IGameQuery> MatchStarted;
@@ -25,6 +27,7 @@ public class TurnCoordinator
 
     public void Tick()
     {
+        if (Suspended) return;
         if (_runtime == null || _runtime.IsBusy) return;
         if (_runtime.Query == null) return;
 
@@ -58,5 +61,11 @@ public class TurnCoordinator
             TurnEnd?.Invoke(st.Current);
             seat.OnTurnEnd(actionSrc);
         }
+    }
+
+    public void Reset()
+    {
+        _lastTurn = -1;
+        _ended = false;
     }
 }

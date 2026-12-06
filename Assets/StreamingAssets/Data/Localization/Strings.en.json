@@ -42,6 +42,8 @@
   "hud.lose": "LOSE",
   "hud.replay": "Replay",
   "hud.menu": "Menu",
+  "hud.return_menu": "Menu",
+  "hud.restart": "Restart",
   "region.fallback": "Unnamed Region",
   "region.Grasa.name": "Grasa",
   "level.Grasa_01.place": "Tulon",

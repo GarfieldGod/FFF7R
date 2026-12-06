@@ -24,6 +24,7 @@ public class CardSelector : MonoBehaviour, IGameView
     public PlayerSeat seat = PlayerSeat.Player;
     public bool isLocal = true;
     public bool faceUp = true;
+    public bool InputBlocked { get; set; }
 
     private IGameQuery _gameQuery;
     private Quaternion ForwardToCam;
@@ -45,7 +46,9 @@ public class CardSelector : MonoBehaviour, IGameView
 
     public void Bind(IGameQuery gameQuery)
     {
+        bool newSession = !ReferenceEquals(_gameQuery, gameQuery);
         _gameQuery = gameQuery;
+        if (newSession) ResetSessionState();
         Resync();
     }
 
@@ -58,6 +61,29 @@ public class CardSelector : MonoBehaviour, IGameView
     {
         if (_gameQuery == null) return;
         UpdateHand(_gameQuery.Hand(seat));
+    }
+
+    // 重开游戏时重置状态
+    void ResetSessionState()
+    {
+        _canInput.Clear();
+        _lastHand = -1; _lastPos = Int2.Unknown; _hadPreview = false;
+
+        if (select.Current != null) { select.Current.Collider.enabled = true; select.Current = null; }
+        select.Action = SeatAction.None;
+        hover.Current = null;
+        if (_lastFocus != null) { _lastFocus = null; FocusChanged?.Invoke(null); }
+
+        if (board != null) { board.ClearPreview(); board.RefreshSelectedCard(seat, -1); }
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (cards[i] == null) continue;
+            cards[i].Fx.SetAuraFx(false, true, true);   // 第三参 immediately，别在 ReDispense 里慢慢淡出
+            cards[i].Fx.SetBanFx(false);
+        }
+
+        reDispense.Reset();
     }
 
     public void OnEvents(GameEventBatch batch)
@@ -102,6 +128,9 @@ public class CardSelector : MonoBehaviour, IGameView
         Card card = Instantiate(cardPrefab, transform);
         card.SetCardInHand(cardView, seat, faceUp);
         card.transform.position = DispenseCardSrc.position;
+        card.Motion.TargetPos   = DispenseCardSrc.position;
+        card.Motion.TargetRot   = ForwardToCam;
+        card.Motion.TargetScale = Vector3.one * layout.baseScale;
         cards.Add(card);
     }
 
@@ -255,7 +284,7 @@ public class CardSelector : MonoBehaviour, IGameView
     // 非己方回合也Tick的事件
     void LateUpdate()
     {
-        if (_gameQuery == null) return;
+        if (_gameQuery == null || InputBlocked) return;
         var st = _gameQuery.State;
 
         if (st.Status == MatchStatus.ReDispense)

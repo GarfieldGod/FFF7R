@@ -1,9 +1,9 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 using FFF7R;
 using DG.Tweening;
 using System.Collections;
+using System;
 
 public class ResultPanel : UIPanel
 {
@@ -21,11 +21,14 @@ public class ResultPanel : UIPanel
 
     [Header("名称")]
     [SerializeField] private CanvasGroup nameLayer;
+    [SerializeField] private TMP_Text playerText;
+    [SerializeField] private TMP_Text rivalText;
 
     private static readonly Color WIN_COLOR= new Color(241/255f, 193/255f, 92/255f);
     private static readonly Color LOSE_COLOR= new Color(177/255f, 180/255f, 177/255f);
 
-    public void OnMatchStart(IGameQuery q) => nameLayer.SetAlpha(1);
+    public event Action OnCountScoreComplete;
+    public void ShowName() => nameLayer.SetAlpha(1);
 
     public void OnMatchEnd(IGameQuery q) {
         scoreLayer.SetAlpha(1);
@@ -55,6 +58,7 @@ public class ResultPanel : UIPanel
             yield return new WaitForSeconds(1f);
         }
 
+        OnCountScoreComplete?.Invoke();
         ShowResult(q.State.Winner);
     }
 
@@ -71,5 +75,25 @@ public class ResultPanel : UIPanel
         resultLayer.SetAlpha(1, 1);
         resultLayer.SetInteractable(true);
         Debug.Log("Winner: " + winner);
+    }
+
+    public void SetPlayerAndRival(string player, string rival)
+    {
+        playerText.text = player;
+        rivalText.text = rival;
+    }
+
+    public void ResetState()
+    {
+        StopAllCoroutines();
+        resultLayer.SetAlpha(0);
+        resultLayer.SetInteractable(false);
+        winBg.SetAlpha(0);
+        loseBg.SetAlpha(0);
+        scoreLayer.SetAlpha(0);
+        resultText.text = string.Empty;
+        playerScore.ResetScore();
+        rivalScore.ResetScore();
+        nameLayer.SetAlpha(0);
     }
 }

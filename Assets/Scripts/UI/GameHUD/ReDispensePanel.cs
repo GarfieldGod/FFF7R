@@ -16,10 +16,4 @@ public class ReDispensePanel : UIPanel
     void OnDestroy() => rDButton.OnClick -= ReDispense;
 
     void ReDispense(TriggerButton btn) => ReDispenseRequested?.Invoke();
-
-    public void OnStageChanged(MatchStatus s)
-    {
-        if (s == MatchStatus.ReDispense) Show();
-        else Hide();
-    }
 }

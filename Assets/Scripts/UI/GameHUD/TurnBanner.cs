@@ -25,10 +25,10 @@ public class TurnBanner : MonoBehaviour
 
     private void ResetImage()
     {
-        bgImage.color = new Color(bgImage.color.r, bgImage.color.g, bgImage.color.b, 0f);
+        bgImage.SetAlpha(0f);
         bgImage.transform.localScale = new Vector3(0.5f, 0.9f, 1);
 
-        textImage.color = new Color(textImage.color.r, textImage.color.g, textImage.color.b, 0f);
+        textImage.SetAlpha(0f);
         textImage.transform.localScale = new Vector3(0.5f, 0.5f, 1);
     }
 
@@ -76,5 +76,11 @@ public class TurnBanner : MonoBehaviour
         _seq.Join(textImage.transform.DOScale(1.4f, transTime).SetEase(Ease.InQuad));
 
         _seq.SetLink(gameObject);
+    }
+
+    public void ResetState()
+    {
+        _seq?.Kill();
+        ResetImage();
     }
 }

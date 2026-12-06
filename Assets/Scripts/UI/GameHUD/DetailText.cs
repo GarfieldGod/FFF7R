@@ -37,7 +37,9 @@ public class DetailText : MonoBehaviour
         _fade = text.DOFade(1f, fadeInTime).SetUpdate(true);   // 从当前 alpha 淡入，不重置
     }
 
-    void OnDisable()
+    void OnDisable() => ResetState();
+
+    public void ResetState()
     {
         _fade?.Kill();
         text.text  = string.Empty;
