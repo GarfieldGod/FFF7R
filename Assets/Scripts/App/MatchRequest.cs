@@ -6,10 +6,12 @@ public static class MatchRequest
     public static event Action Cancelled;
     // 由 MatchFlow 订阅, 触发转场和开始
     public static event Action DeckConfirmed;
+    public static event Action Interrupted;
 
     public static void StartMatch(MatchDef matchDef, int deckIndex) => Requested?.Invoke(matchDef, deckIndex);
     public static void ConfirmDeck() => DeckConfirmed?.Invoke();
     public static void CancelMatch() => Cancelled?.Invoke();
+    public static void InterruptMatch() => Interrupted?.Invoke();
 
     public static void Bind(Action<MatchDef, int> handler)
     {

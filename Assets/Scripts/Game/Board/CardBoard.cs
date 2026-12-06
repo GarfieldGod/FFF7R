@@ -153,7 +153,7 @@ public class CardBoard : MonoBehaviour, IGameView
         {
             foreach(var cell in line)
             {
-                bool active = handIndex > 0 ? _gameQuery.CanPlace(seat, handIndex, cell.Pos, out var _) : false;
+                bool active = handIndex >= 0 ? _gameQuery.CanPlace(seat, handIndex, cell.Pos, out var _) : false;
                 cell.Anim.SetCardPlayableVFX(active);
             }
         }

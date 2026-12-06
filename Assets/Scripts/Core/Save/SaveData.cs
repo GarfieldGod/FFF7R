@@ -16,6 +16,7 @@ public class SaveData
 
     public List<string> clearedLevels = new List<string>();
     public string currentRegionId;
+    public string currentLevelId;
 }
 
 [Serializable]

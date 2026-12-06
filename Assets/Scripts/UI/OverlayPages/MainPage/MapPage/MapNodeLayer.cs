@@ -70,6 +70,7 @@ public class MapNodeLayer : MonoBehaviour
     {
         if (def == null) return MapNodeState.Locked;
         if (player.IsCleared(def.levelId)) return MapNodeState.Finished;
+        if (App.Save.DebugUnlockAll) return MapNodeState.Available;
 
         bool unlocked = true;
         if (def.unlockRequires != null)

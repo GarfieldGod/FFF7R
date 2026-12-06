@@ -1,4 +1,4 @@
 public class Defs
 {
-    public const int MaxLevel = 12;
+    public const int MaxLevel = 11;
 }

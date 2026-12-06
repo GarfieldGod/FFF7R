@@ -5,6 +5,9 @@ using UnityEngine;
 [Serializable]
 public class MatchDef
 {
+    [Tooltip("难度等级 1-11")]
+    public int level;
+
     [Tooltip("对手名，留空则用 TaskName")]
     public string opponentName;
 
@@ -14,9 +17,6 @@ public class MatchDef
     [Header("对手牌组")]
     [Tooltip("候选牌组池，手牌从这里抽")]
     public List<string> rivalPool = new List<string>();
-
-    [Tooltip("非空 = 直接发这几张，跳过抽牌")]
-    public List<string> rivalHand = new List<string>();
 
     [Tooltip("通关奖励卡牌Code, 可空")]
     public string rewardCardCode;
@@ -37,9 +37,6 @@ public class LevelNodeDef
 
     [Tooltip("任务显示名")]
     public string TaskName;
-
-    [Tooltip("难度等级 1-12")]
-    public int level;
 
     [Tooltip("归一化坐标, 左下角 (0,0), 右上角 (1,1)")]
     public Vector2 normalizedPos;

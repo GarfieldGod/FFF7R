@@ -4,6 +4,7 @@ public static class BannedCards
 {
     static readonly HashSet<string> Set = new HashSet<string>
     {
+        "Card066",
         "Card010","Card040","Card056","Card057","Card092","Card093","Card094","Card110","Card125",
         "Card039","Card051","Card052","Card054","Card060","Card118","Card143",
         // "Card069","Card071","Card085","Card098",

@@ -103,6 +103,12 @@ namespace FFF7R.Localization
         public static string LevelTitle(string levelId)
             => Get("level." + levelId + ".title", levelId);
 
+        public static string LevelPlace(string levelId)
+            => Get("level." + levelId + ".place", levelId);
+
+        public static string LevelRival(string levelId)
+            => Get("level." + levelId + ".rival", levelId);
+
         public static string RegionName(string regionId)
             => Get("region." + regionId + ".name", regionId);
 

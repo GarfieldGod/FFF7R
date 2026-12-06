@@ -48,7 +48,7 @@ public class StageInfoPanel : UIPanel
         stageNameText.text = Loc.LevelTitle(node.Def.levelId);
         _match = node.Def.match;
 
-        _icon.Set(UIUtils.LevelToIcon(node.Def.level, node.State));
+        _icon.Set(UIUtils.LevelToIcon(node.Def.match.level, node.State));
         Show();
     }
 

@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using FFF7R.Localization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,6 +13,7 @@ public enum MapNodeState { Locked, Available, Finished }
 public class MapNodeView : UIPanel, IPointerClickHandler
 {
     [SerializeField] Image _iconImage;
+    [SerializeField] TMP_Text _displayName;
 
     NodeInfo _context;
     SpriteBinder _icon;
@@ -43,9 +46,11 @@ public class MapNodeView : UIPanel, IPointerClickHandler
     {
         if (_context.Def == null) return;
 
-        int level = _context.Def.level;
+        int level = _context.Def.match.level;
         MapNodeState state = _context.State;
-        string iconName = UIUtils.LevelToIcon(level, state);
+        string iconName = App.Save.CurrentLevelId == _context.Def.levelId ? 
+            UIUtils.LevelToIcon(11) : UIUtils.LevelToIcon(level, state);
+        _displayName.text = Loc.LevelPlace(_context.Def.levelId);
         if (iconName == null) {
             Debug.LogError($"[MapNodeView] 图标加载失败: {level}, {state}", this);
             _icon.Clear(s => FlushVisible());

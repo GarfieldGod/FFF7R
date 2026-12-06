@@ -11,6 +11,46 @@ public sealed class PlayerData
 
     public bool DebugUnlockAll { get; set; }
 
+    public string Username {
+        get {
+            return _data.username;
+        }
+        set {
+            _data.username = value;
+            _dirty = true;
+        }
+    }
+
+    public int UserLevel {
+        get {
+            return _data.userLevel;
+        }
+        set {
+            _data.userLevel = value;
+            _dirty = true;
+        }
+    }
+
+    public string CurrentRegionId {
+        get {
+            return _data.currentRegionId;
+        }
+        set {
+            _data.currentRegionId = value;
+            _dirty = true;
+        }
+    }
+
+    public string CurrentLevelId {
+        get {
+            return _data.currentLevelId;
+        }
+        set {
+            _data.currentLevelId = value;
+            _dirty = true;
+        }
+    }
+
     public int CurrentDeckIndex {
         get {
             return _data.cardData.CurrentDeckIndex;
@@ -52,6 +92,11 @@ public sealed class PlayerData
         }
 
         SetDeck(0, firstDeck);
+
+        CurrentRegionId = "Grasa";
+        CurrentLevelId = "Grasa_01";
+        Username = "Cloud";
+        UserLevel = 1;
 
         _dirty = true;
         Flush();

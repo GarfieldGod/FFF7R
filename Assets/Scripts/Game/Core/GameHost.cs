@@ -2,6 +2,7 @@ using UnityEngine;
 using FFF7R;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using System.Linq;
 
 public sealed class GameHost : MonoBehaviour
 {
@@ -52,19 +53,34 @@ public sealed class GameHost : MonoBehaviour
         MatchRequest.Bind(StartMatch);
     }
 
-    private static void PreLoadCardAssets(IReadOnlyList<string> PlayerPool, IReadOnlyList<string> RivalPool)
-    {
-        foreach (var code in PlayerPool) GameAssets.Sprites.Request(code, _ => { });
-        foreach (var code in RivalPool)  GameAssets.Sprites.Request(code, _ => { });
-    }
-
     GameSetup BuildSetup(MatchDef m, int deckIndex)
     {
-        if (m == null) Debug.LogWarning("[GameHost] 无 MatchRequest，使用调试配置");
+        var player = new List<string>();
+        foreach (var code in App.Save.CardDeck(deckIndex))
+        {
+            if (player.Count >= DeckRules.DECK_SIZE) break;
+            if (!App.VerifyCardCode(code))
+            {
+                Debug.LogWarning($"[GameHost] 玩家卡组含无效卡，已跳过：{code}");
+                continue;
+            }
+            player.Add(code);
+        }
+        if (player.Count != DeckRules.DECK_SIZE)
+        {
+            Debug.LogWarning($"[GameHost] 卡组不可用：有效卡 {player.Count}/{DeckRules.DECK_SIZE}");
+            return null;
+        }
 
-        var player = App.Save.CardDeck(deckIndex);
-        var rival = m == null ? player : (m.rivalHand != null && m.rivalHand.Count > 0) ? m.rivalHand : m.rivalPool;
-        PreLoadCardAssets(player, rival);
+        int actualSeed = m == null ? seed : m.seed;
+        if (actualSeed == 0) actualSeed = new System.Random().Next(1, int.MaxValue);
+
+        // 对手卡组：预置卡过滤 + 限份，不足再用卡库补齐
+        var rival = new List<string>();
+        if (m != null) GameFlowUtils.AddPreset(rival, m.rivalPool);
+        GameFlowUtils.EnsurePool(rival, new System.Random(actualSeed), allowAdvanced: m.level > 6);
+
+        GameFlowUtils.PreLoadCardAssets(player, rival);
         return new GameSetup(
             playerPool: player, rivalPool: rival,
             boardWidth: boardWidth, boardHeight: boardHeight,
@@ -76,14 +92,22 @@ public sealed class GameHost : MonoBehaviour
     {
         if (deckIndex < 0 || deckIndex >= DeckRules.DECK_COUNT) {
             Debug.LogWarning("[GameHost] 无效的卡组索引");
+            MatchRequest.InterruptMatch();
             return;
         }
         if (App.Save.CardDeck(deckIndex).Count != DeckRules.DECK_SIZE) {
             Debug.LogWarning($"[GameHost] 卡组不可用！卡牌数量必须为 {DeckRules.DECK_SIZE} 张");
+            MatchRequest.InterruptMatch();
             return;
         }
 
         var setup = BuildSetup(match, deckIndex);
+        if (setup == null)
+        {
+            Debug.LogWarning("[GameHost] 无法创建对局");
+            MatchRequest.InterruptMatch();
+            return;
+        }
         StartGame(setup);
     }
 
