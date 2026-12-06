@@ -295,10 +295,9 @@ public class CardSelector : MonoBehaviour, IGameView
     bool HasAnyLegalPos(int handIndex)
     {
         var b = _gameQuery.Board;
-        for (int x = 0; x < b.Width; x++)
-            for (int y = 0; y < b.Height; y++)
-                if (_gameQuery.CanPlace(seat, handIndex, new Int2(x, y), out _))
-                    return true;
+        foreach (var cell in b.Cells)
+            if (_gameQuery.CanPlace(seat, handIndex, cell.Pos, out _))
+                return true;
         return false;
     }
 }
