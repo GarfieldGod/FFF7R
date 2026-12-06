@@ -1,5 +1,7 @@
 using System;
+using TMPro;
 using UnityEngine;
+using FFF7R.Localization;
 
 public class MapPage : UIPanel
 {
@@ -9,6 +11,7 @@ public class MapPage : UIPanel
     [SerializeField] MapCursor mapCursor;
     [SerializeField] StageInfoPanel stageInfoPanel;
     [SerializeField] Vector2 focusOffset = default;
+    [SerializeField] TMP_Text mapNameText;
 
     public event Action<MatchDef> OnMatchRequested;
 
@@ -53,6 +56,7 @@ public class MapPage : UIPanel
         }
 
         RegionDef region = world.regions[0];
+        mapNameText.text = Loc.RegionName(region.displayName);
         mapView.LoadMap(region.bgKey, () => mapNodeLayer.Build(region, mapView.MapSize));
     }
 

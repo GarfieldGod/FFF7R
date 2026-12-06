@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using FFF7R;
+using FFF7R.Localization;
 
 public class CardFace : MonoBehaviour
 {
@@ -91,7 +92,7 @@ public class CardFace : MonoBehaviour
         }
 
         PowerText.SetNumber(cardData.Level);
-        NameText.text = cardData.Name;
+        NameText.text = Loc.CardName(cardData.CardCode);
         SetCost(cardData.Cost);
         SetScope(cardData);
     }

@@ -2,6 +2,7 @@ using DG.Tweening;
 using FFF7R;
 using TMPro;
 using UnityEngine;
+using FFF7R.Localization;
 
 public class CardDetailPanel : UIPanel
 {
@@ -37,17 +38,17 @@ public class CardDetailPanel : UIPanel
     public void FlushCardInfo(CardDefView def)
     {
         if (cardUI != null) cardUI.Bind(def);
-        codeText.text = "卡片No." + def.CardCode.Substring(4);
+        codeText.text   = Loc.T("ui.card.code", def.CardCode.Substring(4)); 
         switch (def.Type) {
             case CardType.Advance:
-                typeText.text = "传说";
+                typeText.text   = Loc.T("ui.card.rarity.legend");
                 break;
             default:
-                typeText.text = "普通";
+                typeText.text   = Loc.T("ui.card.rarity.normal");
                 break;
         }
-        nameText.text = def.Name;
-        detailText.text = def.Description;
+        nameText.text   = Loc.CardName(def.CardCode);
+        detailText.text = Loc.CardDesc(def.CardCode);
     }
 
     protected override void OnShown() => _group.blocksRaycasts = false;

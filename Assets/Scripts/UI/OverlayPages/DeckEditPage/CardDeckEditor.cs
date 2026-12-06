@@ -170,14 +170,10 @@ public class CardDeckEditor : MonoBehaviour
         {
             var buttons = new List<(string, Action)>
             {
-                ("不保存内容结束变更", () =>
-                {
-                    OverlayPageStack.Close(false);
-                }
-                ),
-                ("继续编辑牌组", null)
+                ("ui.deck.exit_discard", () => OverlayPageStack.Close(false)),
+                ("ui.deck.continue", null)
             };
-            Popup.Show("此牌组无法参加卡片对战。\n请将15张卡片编成牌组以参加卡片对战。\n是否要结束编辑牌组？", buttons);
+            Popup.ShowKey("ui.deck.exit_confirm_body", buttons);
         }
     }
 

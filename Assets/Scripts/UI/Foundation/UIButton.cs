@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using FFF7R.Localization;
 
 public abstract class UIButton : UIInteractable
 {
@@ -26,8 +27,8 @@ public abstract class UIButton : UIInteractable
     [SerializeField] protected float textColorDuration = 0.5f;
     [SerializeField] protected Color textColorSelected = Color.black;
     [SerializeField] protected Color textColorDeselected = Color.white;
-    [SerializeField] protected string textDeselected = string.Empty;
-    [SerializeField] protected string textSelected = string.Empty;
+    [Tooltip("可选文本表 key, 不能直接填内容")] [SerializeField] protected string textDeselected = string.Empty;
+    [Tooltip("可选文本表 key, 不能直接填内容")] [SerializeField] protected string textSelected = string.Empty;
 
     public bool Selected => _selected;
 
@@ -75,7 +76,7 @@ public abstract class UIButton : UIInteractable
         if (!withText || text == null) return;
         text.SetColor(on ? textColorSelected : textColorDeselected, animate ? textColorDuration : 0f);
         var s = on ? textSelected : textDeselected;
-        if (!string.IsNullOrEmpty(s)) text.text = s;
+        if (!string.IsNullOrEmpty(s) && Loc.IsLoaded) text.text = Loc.T(s);
     }
 
     protected override void OnHover(bool on)

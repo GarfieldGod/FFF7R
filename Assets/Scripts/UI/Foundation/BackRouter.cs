@@ -11,6 +11,6 @@ public class BackRouter : MonoBehaviour
         if (OverlayPageStack.IsSuspended) return;     // 战斗中
         if (Popup.Visible) return;                    // 正在Backing
         if (OverlayPageStack.IsOpen) { OverlayPageStack.Back(); return; }
-        Popup.ShowConfirm("退出游戏？", menuFlow.ExitGame);
+        Popup.ShowConfirmKey("ui.popup.quit_title", menuFlow.ExitGame);
     }
 }

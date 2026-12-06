@@ -10,6 +10,6 @@ public class DeckEditPage : OverlayPage<bool>
     public override void OnBack()
     {
         if (!editor.IsDirty) { OverlayPageStack.Close(false); return; }
-        Popup.ShowConfirm("是否结束编辑?\n未保存的修改将会丢失", () => OverlayPageStack.Close(false));
+        Popup.ShowConfirmKey("ui.popup.exit_edit", () => OverlayPageStack.Close(false));
     }
 }

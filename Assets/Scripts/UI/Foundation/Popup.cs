@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using FFF7R.Localization;
 
 public class Popup : UIPanel
 {
@@ -13,6 +14,22 @@ public class Popup : UIPanel
     private List<Action> _actions;
     public int ButtonCount => buttons.Length;
     public static bool Visible => _instance != null && _instance.IsVisible;
+
+    public static void ShowKey(string tipKey, List<(string textKey, Action func)> buttons)
+    {
+        if (_instance == null) { Debug.LogWarning("[Popup] 未找到实例"); return; }
+
+        var list = new List<(string, Action)>(buttons.Count);
+        foreach (var b in buttons) list.Add((Loc.T(b.textKey), b.func));
+        _instance.DoShow(Loc.T(tipKey), list);
+    }
+
+    public static void ShowTipKey(string tipKey, string okKey = "ui.common.ok", Action onOk = null)
+        => ShowTip(Loc.T(tipKey), Loc.T(okKey), onOk);
+
+    public static void ShowConfirmKey(string tipKey, Action onYes, Action onNo = null,
+                                      string yesKey = "ui.common.ok", string noKey = "ui.common.cancel")
+        => ShowConfirm(Loc.T(tipKey), onYes, onNo, Loc.T(yesKey), Loc.T(noKey));
 
     public static void Show(string tip, List<(string text, Action func)> buttonContext)
     {

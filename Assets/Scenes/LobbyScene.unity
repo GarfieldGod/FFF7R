@@ -342,6 +342,7 @@ GameObject:
   - component: {fileID: 23667762}
   - component: {fileID: 23667764}
   - component: {fileID: 23667763}
+  - component: {fileID: 23667765}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -451,7 +452,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 65, y: 0, z: 0, w: 0}
+  m_margin: {x: 65, y: 0, z: -200, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -465,6 +466,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 23667761}
   m_CullTransparentMesh: 1
+--- !u!114 &23667765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23667761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.menu.multi
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &34079067
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,6 +915,7 @@ GameObject:
   - component: {fileID: 66016075}
   - component: {fileID: 66016077}
   - component: {fileID: 66016076}
+  - component: {fileID: 66016078}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -945,10 +962,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Edit Deck
+  m_text: "\u7F16\u8F91\u724C\u7EC4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
+  m_sharedMaterial: {fileID: -2220778116626008766, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1022,6 +1039,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 66016074}
   m_CullTransparentMesh: 1
+--- !u!114 &66016078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66016074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.edit
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &70345537
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,6 +1795,7 @@ GameObject:
   - component: {fileID: 112222224}
   - component: {fileID: 112222226}
   - component: {fileID: 112222225}
+  - component: {fileID: 112222227}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -1809,10 +1842,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Save
+  m_text: "\u4FDD\u5B58"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
+  m_sharedMaterial: {fileID: -2220778116626008766, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1886,6 +1919,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 112222223}
   m_CullTransparentMesh: 1
+--- !u!114 &112222227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 112222223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.save
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &124956680
 GameObject:
   m_ObjectHideFlags: 0
@@ -6991,6 +7039,7 @@ GameObject:
   - component: {fileID: 634340363}
   - component: {fileID: 634340365}
   - component: {fileID: 634340364}
+  - component: {fileID: 634340366}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -7100,7 +7149,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 65, y: 0, z: 0, w: 0}
+  m_margin: {x: 65, y: 0, z: -200, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -7114,6 +7163,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 634340362}
   m_CullTransparentMesh: 1
+--- !u!114 &634340366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 634340362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.menu.single
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &635945001
 GameObject:
   m_ObjectHideFlags: 0
@@ -8113,6 +8177,7 @@ GameObject:
   - component: {fileID: 698907349}
   - component: {fileID: 698907351}
   - component: {fileID: 698907350}
+  - component: {fileID: 698907352}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -8137,7 +8202,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &698907350
 MonoBehaviour:
@@ -8236,6 +8301,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698907348}
   m_CullTransparentMesh: 1
+--- !u!114 &698907352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698907348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.confirm
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &701380235
 GameObject:
   m_ObjectHideFlags: 0
@@ -10093,6 +10173,7 @@ GameObject:
   - component: {fileID: 798626035}
   - component: {fileID: 798626037}
   - component: {fileID: 798626036}
+  - component: {fileID: 798626038}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -10202,7 +10283,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 65, y: 0, z: 0, w: 0}
+  m_margin: {x: 65, y: 0, z: -200, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -10216,6 +10297,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798626034}
   m_CullTransparentMesh: 1
+--- !u!114 &798626038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798626034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.menu.quit
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &825113441
 GameObject:
   m_ObjectHideFlags: 0
@@ -12041,6 +12137,7 @@ GameObject:
   - component: {fileID: 1055121521}
   - component: {fileID: 1055121523}
   - component: {fileID: 1055121522}
+  - component: {fileID: 1055121524}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -12150,7 +12247,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 65, y: 0, z: 0, w: 0}
+  m_margin: {x: 65, y: 0, z: -200, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -12164,6 +12261,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1055121520}
   m_CullTransparentMesh: 1
+--- !u!114 &1055121524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055121520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.label
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &1058264217
 GameObject:
   m_ObjectHideFlags: 0
@@ -19575,6 +19687,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1623622686}
   m_CullTransparentMesh: 1
+--- !u!1 &1623872926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1623872927}
+  - component: {fileID: 1623872928}
+  m_Layer: 0
+  m_Name: LocBootstrap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1623872927
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623872926}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 708, y: 525, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1623872928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623872926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba552135f495c054e9c90ea5f49665b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultLanguage: 0
+  fontSet: {fileID: 0}
+  autoDetectOnFirstRun: 0
+  useHotfixInEditor: 0
 --- !u!1 &1627834516
 GameObject:
   m_ObjectHideFlags: 0
@@ -20251,6 +20411,7 @@ GameObject:
   - component: {fileID: 1667652936}
   - component: {fileID: 1667652938}
   - component: {fileID: 1667652937}
+  - component: {fileID: 1667652939}
   m_Layer: 5
   m_Name: RewardText
   m_TagString: Untagged
@@ -20375,6 +20536,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1667652935}
   m_CullTransparentMesh: 1
+--- !u!114 &1667652939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667652935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.reward
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &1669295181
 GameObject:
   m_ObjectHideFlags: 0
@@ -20611,6 +20787,7 @@ GameObject:
   - component: {fileID: 1683925942}
   - component: {fileID: 1683925944}
   - component: {fileID: 1683925943}
+  - component: {fileID: 1683925945}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -20634,7 +20811,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5, y: 50}
+  m_AnchoredPosition: {x: -5, y: 35}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1683925943
@@ -20734,6 +20911,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683925941}
   m_CullTransparentMesh: 1
+--- !u!114 &1683925945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683925941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.owned
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &1695509646
 GameObject:
   m_ObjectHideFlags: 0
@@ -21313,8 +21505,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Garsa
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
+  m_sharedMaterial: {fileID: -2220778116626008766, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -21587,6 +21779,7 @@ GameObject:
   - component: {fileID: 1754804801}
   - component: {fileID: 1754804803}
   - component: {fileID: 1754804802}
+  - component: {fileID: 1754804804}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -21696,7 +21889,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 65, y: 0, z: 0, w: 0}
+  m_margin: {x: 65, y: 0, z: -200, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -21710,6 +21903,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754804800}
   m_CullTransparentMesh: 1
+--- !u!114 &1754804804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754804800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.menu.settings
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &1756187814
 GameObject:
   m_ObjectHideFlags: 0
@@ -21782,6 +21990,7 @@ MonoBehaviour:
   mapCursor: {fileID: 576543962}
   stageInfoPanel: {fileID: 1967593242}
   focusOffset: {x: -200, y: 0}
+  mapNameText: {fileID: 1717093000}
 --- !u!225 &1756187819
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -22029,6 +22238,7 @@ GameObject:
   - component: {fileID: 1785758326}
   - component: {fileID: 1785758328}
   - component: {fileID: 1785758327}
+  - component: {fileID: 1785758329}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -22152,6 +22362,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785758325}
   m_CullTransparentMesh: 1
+--- !u!114 &1785758329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785758325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.menu.start
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!1 &1822017726
 GameObject:
   m_ObjectHideFlags: 0
@@ -23280,8 +23505,8 @@ MonoBehaviour:
   textColorDuration: 0
   textColorSelected: {r: 0.44705883, g: 0.44705883, b: 0.44705883, a: 1}
   textColorDeselected: {r: 1, g: 1, b: 1, a: 1}
-  textDeselected: "\u5F00\u59CB"
-  textSelected: "\u6B63\u5728\u5F00\u59CB"
+  textDeselected: ui.menu.start
+  textSelected: ui.menu.starting
   flashTime: 3
   flashChangesText: 1
 --- !u!1 &1880622934
@@ -43529,6 +43754,7 @@ GameObject:
   - component: {fileID: 3899345457387976382}
   - component: {fileID: 3463554851195303355}
   - component: {fileID: 7563724994401643471}
+  - component: {fileID: 7563724994401643472}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -49482,10 +49708,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Edit Deck
+  m_text: "\u7F16\u8F91\u724C\u7EC4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
+  m_sharedMaterial: {fileID: -2220778116626008766, guid: fb9154c475d3e32449484d7bb4f6d2cc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -49551,6 +49777,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7563724994401643472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5590670742739280852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 378e61fb37774924a977dd2f2ac7e253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: ui.deck.edit
+  switchFont: 0
+  fontMaterial: {fileID: 0}
 --- !u!222 &7573060161284603665
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -54572,3 +54813,4 @@ SceneRoots:
   - {fileID: 1201823828}
   - {fileID: 1938206299}
   - {fileID: 640648271}
+  - {fileID: 1623872927}

@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using FFF7R.Localization;
 
 public class StageInfoPanel : UIPanel
 {
@@ -44,7 +45,7 @@ public class StageInfoPanel : UIPanel
     {
         FlushStageMapView(node.PosOnMap);
         FlushRewardView(node.RewardCardCode);
-        stageNameText.text = node.Name;
+        stageNameText.text = Loc.LevelTitle(node.Def.levelId);
         _match = node.Def.match;
 
         _icon.Set(UIUtils.LevelToIcon(node.Def.level, node.State));

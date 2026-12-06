@@ -18,7 +18,7 @@ public class CardDeckPage : OverlayPage<int>
         var deck = App.Save.CardDeck(cardDeckViewer.CurrentIndex);
         if (deck == null || deck.Count != DeckRules.DECK_SIZE)
         {
-            Popup.ShowTip("该卡组不可用, 卡牌数量必须为15!");
+            Popup.ShowTipKey("ui.deck.invalid_body");
         }
         else
         {
@@ -33,7 +33,7 @@ public class CardDeckPage : OverlayPage<int>
 
     public override void OnBack()
     {
-        if (_pickForBattle) { Popup.ShowConfirm("是否要退出对战?", () => MatchRequest.CancelMatch()); return; }
+        if (_pickForBattle) { Popup.ShowConfirmKey("ui.popup.exit_battle", () => MatchRequest.CancelMatch()); return; }
         OverlayPageStack.Close();
     }
 }
