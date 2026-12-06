@@ -18,6 +18,9 @@ public class MatchDef
     [Tooltip("非空 = 直接发这几张，跳过抽牌")]
     public List<string> rivalHand = new List<string>();
 
+    [Tooltip("通关奖励卡牌Code, 可空")]
+    public string rewardCardCode;
+
     [Header("规则")]
     public int turnLimit;          // 0 = 不限
     public int seed;               // 0 = 随机
@@ -41,9 +44,6 @@ public class LevelNodeDef
     [Tooltip("归一化坐标, 左下角 (0,0), 右上角 (1,1)")]
     public Vector2 normalizedPos;
 
-    [Tooltip("通关奖励卡牌Code, 可空")]
-    public string rewardCardCode;
-
     [Tooltip("前置节点， 可空")]
     public List<string> unlockRequires;
 
@@ -61,5 +61,5 @@ public struct NodeInfo
     { Def = def; State = state; PosOnMap = posOnMap; }
 
     public string Name => Def.TaskName;
-    public string RewardCardCode => Def.rewardCardCode;
+    public string RewardCardCode => Def.match.rewardCardCode;
 }
