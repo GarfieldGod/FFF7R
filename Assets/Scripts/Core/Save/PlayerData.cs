@@ -47,7 +47,7 @@ public sealed class PlayerData
         for (int i = 0; i < all.Count && i < 25; i++)
         {
             var code = all[i];
-            _data.cardData.ObtainCard(code);
+            if (!_data.cardData.ObtainCard(code)) continue;
             if (firstDeck.Count < DeckRules.DECK_SIZE) firstDeck.Add(code);
         }
 
@@ -100,8 +100,13 @@ public sealed class PlayerData
         {
             _unlockAll = new List<string>();
             foreach (var code in App.Cards.AllCodes)
-                for (int i = 0; i < DeckRules.MaxCount(code); i++)
-                    _unlockAll.Add(code);
+            {
+                if (App.VerifyCardCode(code))
+                    for (int i = 0; i < DeckRules.MaxCount(code); i++)
+                    {
+                        _unlockAll.Add(code);
+                    }
+            }
         }
         return _unlockAll.AsReadOnly();
     }
