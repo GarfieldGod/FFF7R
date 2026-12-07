@@ -31,13 +31,15 @@ public static class GameFlowUtils
         }
         if (pool.Count == deck) return;
 
+        Debug.Log($"[GameHost] 补充牌池 {pool.Count}/{deck}");
+
         // 候选池：普通卡展开 2 份，其余 1 份
         var candidate = new List<string>();
         var caps = new Dictionary<string, int>();
         foreach (var code in App.Cards.AllCodes)
         {
-            if (!TryGetUsable(code, allowAdvanced, out var def)) continue;
-            int copies = MaxCopies(def.Type);
+            if (!TryGetUsable(code, allowAdvanced, out var def)) continue; // 如果不允许高级卡，且code是高级卡，跳过
+            int copies = MaxCopies(def.Type); // 普通卡最多 2 份，高级卡 1 份
             caps[code] = copies;
             for (int i = 0; i < copies; i++) candidate.Add(code);
         }
@@ -59,15 +61,17 @@ public static class GameFlowUtils
         foreach (var code in candidate)
         {
             if (pool.Count >= deck) break;
-            int cap  = caps[code];
-            int have = used.TryGetValue(code, out var n) ? n : 0;
-            if (have >= cap) continue;
+            int cap  = caps[code]; // 最大容量
+            int have = used.TryGetValue(code, out var n) ? n : 0; // 已有数量
+            if (have >= cap) continue; // 满额跳过
+            pool.Add(code);
+            used[code] = have + 1;
         }
     }
 
     public static void AddPreset(List<string> pool, IReadOnlyList<string> presets)
     {
-        if (presets == null) return;
+        if (presets == null || presets.Count == 0) return;
 
         var used = new Dictionary<string, int>();
         foreach (var code in pool)
