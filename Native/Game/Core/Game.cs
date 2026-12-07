@@ -79,6 +79,7 @@ namespace FFF7RCore {
         protected int gameTurns_ = 0;
         protected GameStatus gameStatus_ = GameStatus.INIT;
         protected PlayerType currentPlayer_ = PlayerType.Null;
+        protected int _skipTimes = 0;
 
         public Game(GameConfig GameConfig){
             gameConfig_ = GameConfig;
@@ -252,6 +253,8 @@ namespace FFF7RCore {
                 return false;
             }
 
+            _skipTimes = 0;
+
             ConsumeCard(input);
             NextTurn();
 
@@ -277,16 +280,17 @@ namespace FFF7RCore {
 
         private void CheckEnd()
         {
-            if (!HasNextTurn()) End();
+            if (!HasNextTurn() || _skipTimes >= 2) End();
         }
 
         /// <summary>
-        /// 跳过动不了的一方。只换边、不推进回合数 —— 否则 pass 会吃掉回合上限，
-        /// 让"回合上限 7"实际只够走三四手。
+        /// 如果上回合有一方跳过、本回合选择跳过将直接结束游戏。
         /// </summary>
         public bool PassTurn(PlayerType skipped = PlayerType.Null) {
             if (skipped == PlayerType.Null) skipped = currentPlayer_;
             else if (skipped != currentPlayer_) return false;
+
+            _skipTimes++;
 
             NextTurn();
             return true;
