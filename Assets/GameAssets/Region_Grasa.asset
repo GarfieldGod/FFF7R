@@ -26,7 +26,7 @@ MonoBehaviour:
       opponentName: "\u56FE\u9686"
       portraitKey: 
       rivalPool: []
-      rewardCardCode: 
+      rewardCardCode: Card001
       turnLimit: 0
       seed: 0
   - levelId: Grasa_02
@@ -41,7 +41,7 @@ MonoBehaviour:
       opponentName: "\u6258\u4F26"
       portraitKey: 
       rivalPool: []
-      rewardCardCode: 
+      rewardCardCode: Card009
       turnLimit: 0
       seed: 0
   - levelId: Grasa_03
@@ -56,7 +56,7 @@ MonoBehaviour:
       opponentName: "\u739B\u8482"
       portraitKey: 
       rivalPool: []
-      rewardCardCode: 
+      rewardCardCode: Card008
       turnLimit: 0
       seed: 0
   - levelId: Grasa_04
@@ -100,8 +100,9 @@ MonoBehaviour:
       id: Grasa_05
       opponentName: "\u9646\u884C\u9E1F\u9A6F\u517D\u5E08\u30FB\u57FA\u5FB7"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card107
+      rewardCardCode: Card107
       turnLimit: 0
       seed: 0
   - levelId: Grasa_06
@@ -115,8 +116,9 @@ MonoBehaviour:
       id: Grasa_06
       opponentName: "\u76D7\u8D3C\u9996\u9886\u30FB\u745E\u514B"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card042
+      rewardCardCode: Card042
       turnLimit: 0
       seed: 0
   - levelId: Grasa_07
@@ -130,8 +132,9 @@ MonoBehaviour:
       id: Grasa_07
       opponentName: "\u72C2\u6012\u707E\u517D"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card046
+      rewardCardCode: Card046
       turnLimit: 0
       seed: 0
   - levelId: Grasa_08
@@ -145,8 +148,9 @@ MonoBehaviour:
       id: Grasa_08
       opponentName: "\u96FE\u4E2D\u770B\u5B88\u30FB\u5E0C\u5C14\u8FBE"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card035
+      rewardCardCode: Card035
       turnLimit: 0
       seed: 0
   - levelId: Grasa_09
@@ -160,8 +164,9 @@ MonoBehaviour:
       id: Grasa_09
       opponentName: "\u6280\u5DE5\u30FB\u5E03\u4F26"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card090
+      rewardCardCode: Card090
       turnLimit: 0
       seed: 0
   - levelId: Grasa_10
@@ -175,8 +180,9 @@ MonoBehaviour:
       id: Grasa_10
       opponentName: "\u8001\u724C\u624B\u30FB\u7EF4\u5409\u5C14"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card095
+      rewardCardCode: Card095
       turnLimit: 0
       seed: 0
   - levelId: Grasa_11
@@ -190,7 +196,8 @@ MonoBehaviour:
       id: Grasa_11
       opponentName: "\u77FF\u6E0A\u5DE8\u5080"
       portraitKey: 
-      rivalPool: []
-      rewardCardCode: 
+      rivalPool:
+      - Card084
+      rewardCardCode: Card084
       turnLimit: 0
       seed: 0

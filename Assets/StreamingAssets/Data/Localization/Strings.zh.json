@@ -4,6 +4,7 @@
   "ui.menu.single": "单人游戏",
   "ui.menu.multi": "多人游戏",
   "ui.menu.start": "开始",
+  "ui.menu.start_game": "开始游戏",
   "ui.menu.settings": "设置",
   "ui.menu.quit": "退出游戏",
   "ui.menu.story": "剧情",
