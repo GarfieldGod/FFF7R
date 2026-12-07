@@ -28,7 +28,7 @@ namespace FFF7.UI
 
         public float Height => ((RectTransform)transform).anchoredPosition.y;
 
-        public new event Action<MenuItem> Hovered;
+        public event Action<MenuItem> ItemHovered;
         public event Action<MenuItem> Picked;
 
         private RectTransform _labelRT;
@@ -42,7 +42,7 @@ namespace FFF7.UI
             Hover(false, false);
         }
 
-        protected override void OnHover(bool on) { if (on) Hovered?.Invoke(this); }
+        protected override void OnHover(bool on) { if (on) ItemHovered?.Invoke(this); }
         protected override void OnClicked() => Picked?.Invoke(this);
 
         public void Hover(bool on, bool animate)

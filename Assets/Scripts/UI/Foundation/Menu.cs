@@ -34,9 +34,6 @@ namespace FFF7.UI
         public int Index { get; private set; }
         public bool Interactive { get; private set; }
 
-        /// <summary>从插入时刻起，到"高光开始亮"的时长。Controller 用它对齐 version。</summary>
-        public float HighlightAt => firstDelay + stagger * (items.Count - 1) + itemFadeIn;
-
         public event Action<int> Picked;
         public event Action<int> IntroFinished;
         public event Action<int> OutroFinished;
@@ -58,7 +55,7 @@ namespace FFF7.UI
                 _group[i] = items[i].GetComponent<CanvasGroup>();
                 _rect[i] = items[i].GetComponent<RectTransform>();
                 _basePos[i] = _rect[i].anchoredPosition;
-                items[i].Hovered += OnItemHovered;
+                items[i].ItemHovered += OnItemHovered;
                 items[i].Picked += OnItemPicked;
             }
         }
@@ -68,7 +65,7 @@ namespace FFF7.UI
             for (int i = 0; i < Count; i++)
             {
                 if (items[i] == null) continue;
-                items[i].Hovered -= OnItemHovered;
+                items[i].ItemHovered -= OnItemHovered;
                 items[i].Picked -= OnItemPicked;
             }
         }
@@ -89,6 +86,7 @@ namespace FFF7.UI
             if (highlight != null)
             {
                 highlight.DOKill();
+                highlight.DOFade(hlAlpha, hlSlide).SetLink(gameObject);
                 highlight.rectTransform.DOKill();
                 highlight.rectTransform.DOAnchorPosY(item.Height, hlSlide)
                             .SetEase(Ease.OutCubic)
@@ -124,19 +122,21 @@ namespace FFF7.UI
             _seq.Insert(hlAt, highlight.DOFade(hlAlpha, hlFadeIn));
             _seq.InsertCallback(hlAt, () =>
             {
-                for (int k = 0; k < Count; k++) items[k].Hover(k == 0, true);   // 不动高光
-                Index = 0;
+                SnapTo(PointerItem() ?? items[0]);
                 onHighlightReady?.Invoke();
+                Interactive = true;
             });
             _seq.InsertCallback(hlAt + hlFadeIn, StartBreath);
 
-            _seq.OnComplete(() => { Interactive = true; IntroFinished?.Invoke(Index); });
+            _seq.OnComplete(() => { IntroFinished?.Invoke(Index); });
             _seq.SetLink(gameObject);
         }
 
         public void PlayOutro(int except)
         {
             _seq?.Kill();
+            highlight?.DOKill();
+            highlight?.rectTransform.DOKill();
             Interactive = false;
 
             _seq = DOTween.Sequence();
@@ -146,9 +146,12 @@ namespace FFF7.UI
                 _seq.Insert(0f, _group[i].DOFade(0f, itemFadeOut));
                 _seq.Insert(0f, _rect[i].DOAnchorPos(_basePos[i] + introOffset, itemFadeOut));
             }
-            _seq.Insert(0f, highlight.DOFade(1f, itemFadeOut * 0.5f));
-            _seq.Insert(itemFadeOut * 0.5f, highlight.DOFade(hlAlpha, itemFadeOut * 0.5f));
-            _seq.Insert(itemFadeOut, highlight.DOFade(0f, finalDelay));
+            if (highlight != null)
+            {
+                _seq.Insert(0f, highlight.DOFade(1f, itemFadeOut * 0.5f));
+                _seq.Insert(itemFadeOut * 0.5f, highlight.DOFade(hlAlpha, itemFadeOut * 0.5f));
+                _seq.Insert(itemFadeOut, highlight.DOFade(0f, finalDelay));
+            }
             _seq.Insert(itemFadeOut, _group[except].DOFade(0f, finalDelay));
             _seq.Insert(itemFadeOut, _rect[except].DOAnchorPos(_basePos[except] + outroOffset, finalDelay));
 
@@ -167,6 +170,24 @@ namespace FFF7.UI
                 .SetLink(gameObject);
         }
 
+        MenuItem PointerItem()
+        {
+            for (int i = 0; i < Count; i++)
+                if (items[i] != null && items[i].Hovered) return items[i];
+            return null;
+        }
+
+        void SnapTo(MenuItem target)
+        {
+            Index = target == null ? 0 : Mathf.Max(0, items.IndexOf(target));
+
+            for (int k = 0; k < Count; k++)
+                if (items[k] != null) items[k].Hover(items[k] == target, true);
+
+            if (highlight != null)
+                highlight.rectTransform.anchoredPosition = _basePos[Index] + highlightOffset;
+        }
+
         public void ResetState() {
             if (highlight != null)
             {
@@ -180,15 +201,28 @@ namespace FFF7.UI
             for (int i = 0; i < Count; i++)
             {
                 if (_group[i] != null) _group[i].SetAlpha(0);
-                if (_rect[i] != null && _basePos[i] != null) _rect[i].anchoredPosition = _basePos[i] + introOffset;
+                if (_rect[i] != null) _rect[i].anchoredPosition = _basePos[i] + introOffset;
                 items[i].ResetState();
             }
+
+            Interactive = false;
         }
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.A)) PlayIntro();
-            if (Input.GetKeyDown(KeyCode.S)) PlayOutro(0);
+            if (!Interactive) return;
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+                if (Index + 1 < Count) OnItemHovered(items[Index + 1]);
+            }
+            if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                if (Index > 0) OnItemHovered(items[Index - 1]);
+            }
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                OnItemPicked(items[Index]);
+            }
         }
     }
 }

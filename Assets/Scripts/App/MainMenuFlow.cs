@@ -25,15 +25,12 @@ public class MainMenuFlow : MonoBehaviour
                 OpenMainPage();
                 break;
             case 1:
-                OpenMultiPlay();
-                break;
-            case 2:
                 OpenCardDeck();
                 break;
-            case 3:
+            case 2:
                 OpenSettings();
                 break;
-            case 4:
+            case 3:
                 ExitGame();
                 break;
             default:
