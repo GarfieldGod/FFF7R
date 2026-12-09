@@ -204,7 +204,9 @@ namespace FFF7RCore {
 
             padGrid.AddBuff(buff);
 
-            return NotifyLevelChanged(padGrid, before, buff, DoSelfPowerBuff);
+            if (DoSelfPowerBuff) return padGrid.Level != before;
+
+            return NotifyLevelChanged(padGrid, before, buff);
         }
 
         /// <summary>
@@ -216,7 +218,7 @@ namespace FFF7RCore {
         /// 这里把两者放在同一段里取前后值，净变化为 0 就完全静默。
         /// </para>
         /// </summary>
-        public bool ReplaceBuff(Int2D pos, Predicate<Buff> match, Buff buff, bool DoSelfPowerBuff = false)
+        public bool ReplaceBuff(Int2D pos, Predicate<Buff> match, Buff buff)
         {
             PadGrid padGrid = padGrids_[pos.x][pos.y];
             int before = padGrid.Level;
@@ -224,28 +226,29 @@ namespace FFF7RCore {
             if (match != null) padGrid.BuffList.RemoveAll(match);
             padGrid.AddBuff(buff);
 
-            return NotifyLevelChanged(padGrid, before, buff, DoSelfPowerBuff);
+            return NotifyLevelChanged(padGrid, before, buff);
         }
 
         // 统一出口：只有等级真的变了才广播；没变时仅维护首次被 buff 的标记（它读 padGrid.BuffValue 字段，与入参无关）。
-        private bool NotifyLevelChanged(PadGrid padGrid, int before, Buff buff, bool DoSelfPowerBuff)
+        private bool NotifyLevelChanged(PadGrid padGrid, int before, Buff buff)
         {
             int delta = padGrid.Level - before;
-            if (delta == 0)
-            {
-                if (!DoSelfPowerBuff) CheckFirstBuffed(padGrid);
-                return false;
-            }
+            CheckFirstBuffed(padGrid);
 
-            CheckBuffEvent(padGrid, delta, DoSelfPowerBuff, buff.source);
+            if (delta == 0) return false;
+
+            CheckOnBuffed(padGrid, delta);
+            InvokeBuffEvent(padGrid, delta, buff.source);
             return true;
         }
 
-        public void CheckBuffEvent(PadGrid padGrid, int buffValue, bool DoSelfPowerBuff = false, Int2D? source = null)
+        public void EvaluateBuffCondition(PadGrid padGrid)
         {
-            if (!DoSelfPowerBuff) CheckFirstBuffed(padGrid);
-            CheckOnBuffed(padGrid, buffValue);
-            if (!DoSelfPowerBuff) InvokeBuffEvent(padGrid, buffValue, source);
+            if (padGrid.Empty || padGrid.Chess.CardEffect == null) return;
+
+            int external = padGrid.BuffList.Compute(b => b.source != padGrid.Position);
+            CheckFirstBuffed(padGrid);
+            CheckOnBuffed(padGrid, external);
         }
 
         public void InvokeBuffEvent(PadGrid padGrid, int buffValue, Int2D? source = null)

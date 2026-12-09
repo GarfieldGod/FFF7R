@@ -50,6 +50,10 @@ namespace FFF7RCore {
             pad.EventSystem.RaiseChessPlaced(e);
 
             DoSelfPower(input, pad);
+
+            int external = padGrid.BuffList.Compute(b => b.source != input.pos);
+            if (external != 0) pad.InvokeBuffEvent(padGrid, external);
+
             DoCardEffect(input, pad);
             DoPosEffect(input, pad);
 
@@ -209,7 +213,7 @@ namespace FFF7RCore {
                 case EffectCondition.OnDeBuffed:
                 case EffectCondition.OnBuffedOrDeBuffed:
                     PadGrid padGrid = chessPad[input.pos];
-                    chessPad.CheckBuffEvent(padGrid, padGrid.BuffList.Compute(b => b.source != input.pos));
+                    chessPad.EvaluateBuffCondition(padGrid);
                     break;
                 case EffectCondition.OnFriendOrEnemyDead:
                 case EffectCondition.OnFriendDead:
