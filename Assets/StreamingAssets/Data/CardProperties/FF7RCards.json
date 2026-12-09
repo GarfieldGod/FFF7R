@@ -1,5 +1,6 @@
 [
   {
+    "Type": "Normal",
     "CardCode": "Card001",
     "Name": "Security Officer",
     "Level": 1,
@@ -15,6 +16,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card002",
     "Name": "Riot Trooper",
     "Level": 3,
@@ -30,6 +32,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card003",
     "Name": "Grenadier",
     "Level": 1,
@@ -58,6 +61,7 @@
     "Description": "配置时，特殊效果方格对手卡片的威力降低4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card004",
     "Name": "J-Unit Sweeper",
     "Level": 2,
@@ -73,6 +77,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card005",
     "Name": "Queen Bee",
     "Level": 1,
@@ -88,6 +93,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card006",
     "Name": "Toxirat",
     "Level": 2,
@@ -116,6 +122,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card007",
     "Name": "Levrikon",
     "Level": 2,
@@ -131,6 +138,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card008",
     "Name": "Grasslands Wolf",
     "Level": 2,
@@ -146,6 +154,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card009",
     "Name": "Mu",
     "Level": 1,
@@ -174,6 +183,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card010",
     "Name": "Mandragora",
     "Level": 1,
@@ -197,6 +207,7 @@
     "Description": "配置时，手牌增加“曼德拉草的伙伴”。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card011",
     "Name": "Elphadunk",
     "Level": 4,
@@ -212,6 +223,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card012",
     "Name": "Cactuar",
     "Level": 1,
@@ -240,6 +252,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card013",
     "Name": "Crystalline Crab",
     "Level": 1,
@@ -268,6 +281,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card014",
     "Name": "Quetzalcoatl",
     "Level": 3,
@@ -283,6 +297,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card015",
     "Name": "Zu",
     "Level": 2,
@@ -298,6 +313,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card016",
     "Name": "Devil Rider",
     "Level": 4,
@@ -313,6 +329,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card017",
     "Name": "Screamer",
     "Level": 1,
@@ -328,6 +345,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card018",
     "Name": "Flan",
     "Level": 2,
@@ -343,6 +361,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card019",
     "Name": "Crawler",
     "Level": 2,
@@ -358,6 +377,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card020",
     "Name": "Archdragon",
     "Level": 3,
@@ -386,6 +406,7 @@
     "Description": "配置时，特殊效果方格对手卡片的威力降低3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card021",
     "Name": "Ogre",
     "Level": 5,
@@ -401,6 +422,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card022",
     "Name": "Deathwheel",
     "Level": 1,
@@ -429,6 +451,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card023",
     "Name": "Fleetwing",
     "Level": 3,
@@ -444,6 +467,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card024",
     "Name": "Zemzelett",
     "Level": 1,
@@ -472,6 +496,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card025",
     "Name": "Ignilisk",
     "Level": 1,
@@ -500,6 +525,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card026",
     "Name": "Capparwire",
     "Level": 3,
@@ -528,6 +554,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card027",
     "Name": "Mindflayer",
     "Level": 1,
@@ -556,6 +583,7 @@
     "Description": "精神吸取者此卡片配置中，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card028",
     "Name": "Scrutineye",
     "Level": 1,
@@ -584,6 +612,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card029",
     "Name": "Hell Rider II",
     "Level": 5,
@@ -612,6 +641,7 @@
     "Description": "地狱骑士V R 2配置时，特殊效果方格对手卡片的威力降低3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card030",
     "Name": "Flametrooper",
     "Level": 3,
@@ -640,6 +670,7 @@
     "Description": "消失时，特殊效果方格我方·对手卡片的威力降低3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card031",
     "Name": "Spearhawk",
     "Level": 1,
@@ -668,6 +699,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card032",
     "Name": "Sea Devil",
     "Level": 1,
@@ -690,6 +722,7 @@
     "Description": "从手牌配置我方卡片时，此卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card033",
     "Name": "Shoalopod",
     "Level": 1,
@@ -718,6 +751,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card034",
     "Name": "Crown Lance",
     "Level": 2,
@@ -746,6 +780,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card035",
     "Name": "Tonberry King",
     "Level": 1,
@@ -768,6 +803,7 @@
     "Description": "我方卡片消失时，此卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card036",
     "Name": "Sandhog Pie",
     "Level": 1,
@@ -796,6 +832,7 @@
     "Description": "消失时，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card037",
     "Name": "Bloatfloat",
     "Level": 1,
@@ -824,6 +861,7 @@
     "Description": "消失时，特殊效果方格我方·对手卡片的威力降低4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card038",
     "Name": "Bagnadrana",
     "Level": 2,
@@ -846,6 +884,7 @@
     "Description": "从手牌配置对手卡片时，此卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card039",
     "Name": "Cockatrice",
     "Level": 3,
@@ -874,6 +913,7 @@
     "Description": "蛇鸡兽配置时，消灭特殊效果方格我方·对手卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card040",
     "Name": "Heatseeker",
     "Level": 1,
@@ -897,6 +937,7 @@
     "Description": "消失时，手牌增加“冠帽搜索者的伙伴”。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card041",
     "Name": "Bomb",
     "Level": 2,
@@ -925,6 +966,7 @@
     "Description": "消失时，特殊效果方格我方·对手卡片的威力降低4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card042",
     "Name": "Thug",
     "Level": 4,
@@ -940,6 +982,7 @@
     "Description": "没有特殊技能的普通卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card043",
     "Name": "Death Claw",
     "Level": 2,
@@ -962,6 +1005,7 @@
     "Description": "对手卡片消失时，此卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card044",
     "Name": "Landworm",
     "Level": 5,
@@ -984,6 +1028,7 @@
     "Description": "对手卡片消失时，此卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card045",
     "Name": "Sandspitter",
     "Level": 3,
@@ -1012,6 +1057,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card046",
     "Name": "Chimera",
     "Level": 4,
@@ -1034,6 +1080,7 @@
     "Description": "根据正在弱化中的对手卡片数量，威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card047",
     "Name": "Joker",
     "Level": 2,
@@ -1056,6 +1103,7 @@
     "Description": "我方·对手卡片消失时，此卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card048",
     "Name": "Amphidex",
     "Level": 2,
@@ -1084,6 +1132,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card049",
     "Name": "Frightflower",
     "Level": 1,
@@ -1112,6 +1161,7 @@
     "Description": "消失时，特殊效果方格我方·对手卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card050",
     "Name": "Gagighandi",
     "Level": 4,
@@ -1140,6 +1190,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格对手卡片的威力降低2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card051",
     "Name": "Insectoid Chimera",
     "Level": 2,
@@ -1162,6 +1213,7 @@
     "Description": "可覆盖配置我方卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card052",
     "Name": "Gigantoad",
     "Level": 3,
@@ -1184,6 +1236,7 @@
     "Description": "可覆盖配置并消灭我方卡片的卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card053",
     "Name": "Maloceros",
     "Level": 5,
@@ -1206,6 +1259,7 @@
     "Description": "列获胜时，获得10点积分奖励。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card054",
     "Name": "Grandhorn",
     "Level": 3,
@@ -1228,6 +1282,7 @@
     "Description": "可覆盖配置并消灭我方卡片的卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card055",
     "Name": "Great Malboro",
     "Level": 3,
@@ -1256,6 +1311,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低6。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card056",
     "Name": "Grangalan",
     "Level": 3,
@@ -1279,6 +1335,7 @@
     "Description": "配置时，将「巨岩巨兽幼体」加入手牌。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card057",
     "Name": "Amalgam",
     "Level": 1,
@@ -1302,6 +1359,7 @@
     "Description": "消失时，手牌增加“未知生命体：复活”。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card058",
     "Name": "Skeeskee",
     "Level": 1,
@@ -1324,6 +1382,7 @@
     "Description": "我方卡片消失时，此卡片的威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card059",
     "Name": "Griffon",
     "Level": 1,
@@ -1352,6 +1411,7 @@
     "Description": "可覆盖配置我方卡片，使特殊效果方格我方卡片提升和消灭卡片相同程度的威力。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card060",
     "Name": "Basilisk",
     "Level": 2,
@@ -1380,6 +1440,7 @@
     "Description": "配置时，消灭特殊效果方格对手卡片。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card061",
     "Name": "Reapertail",
     "Level": 3,
@@ -1408,6 +1469,7 @@
     "Description": "首次受到弱化时，特殊效果方格对手卡片的威力降低2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card062",
     "Name": "Jabberwock",
     "Level": 6,
@@ -1436,6 +1498,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card063",
     "Name": "Desert Sahagin",
     "Level": 3,
@@ -1464,6 +1527,7 @@
     "Description": "此卡片首次受到弱化时，特殊效果方格我方卡片的威力提升4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card064",
     "Name": "Cavestalker",
     "Level": 4,
@@ -1492,6 +1556,7 @@
     "Description": "隐密步伐者此卡片首次受到弱化时，特殊效果方格对手卡片的威力降低2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card065",
     "Name": "Stone Golem",
     "Level": 4,
@@ -1520,6 +1585,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格对手卡片的威力降低4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card066",
     "Name": "Two Face",
     "Level": 3,
@@ -1562,6 +1628,7 @@
     "Description": "强化此卡片时，特殊效果方格我方·对手卡片的威力提升4，弱化此卡片时，我方·对手卡片的威力降低4"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card067",
     "Name": "Gi Specter",
     "Level": 2,
@@ -1590,6 +1657,7 @@
     "Description": "可覆盖配置我方卡片，使特殊效果方格我方·对手卡片降低和消灭卡片相同程度的威力。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card068",
     "Name": "Valron",
     "Level": 3,
@@ -1612,6 +1680,7 @@
     "Description": "根据其他正在弱化中的我方卡片数量，威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card069",
     "Name": "Disgorgon",
     "Level": 3,
@@ -1634,6 +1703,7 @@
     "Description": "配置时，阵地等级提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card070",
     "Name": "Dragon",
     "Level": 5,
@@ -1662,6 +1732,7 @@
     "Description": "配置时，特殊效果方格对手卡片的威力降低4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card071",
     "Name": "Twin Brain",
     "Level": 1,
@@ -1684,6 +1755,7 @@
     "Description": "配置时，阵地等级提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card072",
     "Name": "Black Bat",
     "Level": 2,
@@ -1712,6 +1784,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card073",
     "Name": "Bahba Velamyu",
     "Level": 2,
@@ -1740,6 +1813,7 @@
     "Description": "消失时，特殊效果方格对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card074",
     "Name": "Rictus",
     "Level": 2,
@@ -1762,6 +1836,7 @@
     "Description": "根据正在弱化中的其他我方·对手卡片数量，威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card075",
     "Name": "Adjudicator",
     "Level": 1,
@@ -1792,6 +1867,7 @@
     "Description": "根据正在强化或弱化中的其他我方·对手卡片数量，威力提升1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card076",
     "Name": "Yin & Yang",
     "Level": 3,
@@ -1820,6 +1896,7 @@
     "Description": "可覆盖配置我方卡片，使特殊效果方格我方卡片提升和消灭卡片相同程度的威力。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card077",
     "Name": "Diabolic Variant",
     "Level": 2,
@@ -1848,6 +1925,7 @@
     "Description": "可覆盖配置，特殊效果方格我方·对手卡片的威力降低被覆盖卡片的威力数值。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card078",
     "Name": "Special Forces Operator",
     "Level": 2,
@@ -1876,6 +1954,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card079",
     "Name": "2-C SOLDIER Operator",
     "Level": 3,
@@ -1904,6 +1983,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card080",
     "Name": "Kelzmelzer",
     "Level": 3,
@@ -1932,6 +2012,7 @@
     "Description": "可覆盖配置我方卡片，使特殊效果方格我方·对手卡片降低和消灭卡片相同程度的威力。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card081",
     "Name": "Panthera Protector",
     "Level": 3,
@@ -1960,6 +2041,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格我方卡片的威力提升4。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card082",
     "Name": "Hecteyes",
     "Level": 1,
@@ -1988,6 +2070,7 @@
     "Description": "消失时，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card083",
     "Name": "Floating Death",
     "Level": 1,
@@ -2016,6 +2099,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card084",
     "Name": "Ironclad",
     "Level": 1,
@@ -2038,6 +2122,7 @@
     "Description": "根据正在强化中的对手卡片数量，威力提升3。"
   },
   {
+    "Type": "Normal",
     "CardCode": "Card085",
     "Name": "Moss-Grown Adamantoise",
     "Level": 4,
@@ -2060,6 +2145,7 @@
     "Description": "配置时，阵地等级提升3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card086",
     "Name": "Cloud",
     "Level": 3,
@@ -2089,6 +2175,7 @@
     "Description": "此卡片威力首次达到7时，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card087",
     "Name": "Barret",
     "Level": 4,
@@ -2117,6 +2204,7 @@
     "Description": "配置时，特殊效果方格对手卡片的威力降低8。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card088",
     "Name": "Tifa",
     "Level": 1,
@@ -2139,6 +2227,7 @@
     "Description": "列获胜时，获得5点积分奖励。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card089",
     "Name": "Aerith",
     "Level": 1,
@@ -2167,6 +2256,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card090",
     "Name": "Red XIII",
     "Level": 3,
@@ -2195,6 +2285,7 @@
     "Description": "首次受到弱化时，特殊效果方格对手卡片的威力降低2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card091",
     "Name": "Yuffie",
     "Level": 1,
@@ -2223,6 +2314,7 @@
     "Description": "可覆盖配置，特殊效果方格我方·对手卡片的威力降低被覆盖卡片的威力数值。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card092",
     "Name": "Cait Sith",
     "Level": 1,
@@ -2246,6 +2338,7 @@
     "Description": "配置时，将「莫古力」加入手牌。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card093",
     "Name": "Cid",
     "Level": 2,
@@ -2269,6 +2362,7 @@
     "Description": "配置时，将「小布郎号」加入手牌。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card094",
     "Name": "Vincent",
     "Level": 2,
@@ -2292,6 +2386,7 @@
     "Description": "消失时，将「加利安魔兽」加入手牌。"
   },
   {
+    "Type": "Special",
     "CardCode": "Card094_1",
     "Name": "Galian Beast",
     "Level": 4,
@@ -2320,6 +2415,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card095",
     "Name": "Ifrit",
     "Level": 5,
@@ -2342,6 +2438,7 @@
     "Description": "根据正在强化中的其他我方卡片数量，威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card096",
     "Name": "Shiva",
     "Level": 3,
@@ -2364,6 +2461,7 @@
     "Description": "配置时，对应我方闲置阵地等级，出现“钻石星尘”(威力2/4/6)。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card097",
     "Name": "Ramuh",
     "Level": 3,
@@ -2392,6 +2490,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card098",
     "Name": "Titan",
     "Level": 5,
@@ -2409,11 +2508,12 @@
       "Operation": "IncreaseFieldLevel",
       "ValueType": "Const",
       "Value": 2,
-      "Scope": null
+      "Scope": []
     },
     "Description": "配置时，阵地等级提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card099",
     "Name": "Kujata",
     "Level": 6,
@@ -2442,6 +2542,7 @@
     "Description": "首次受到强化时，特殊效果方格对手卡片的威力降低5。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card100",
     "Name": "Odin",
     "Level": 3,
@@ -2464,6 +2565,7 @@
     "Description": "根据正在强化中的对手卡片数量，威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card101",
     "Name": "Phoenix",
     "Level": 4,
@@ -2492,6 +2594,7 @@
     "Description": "消失时，特殊效果方格我方卡片的威力提升5。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card102",
     "Name": "Leviathan",
     "Level": 4,
@@ -2520,6 +2623,7 @@
     "Description": "此卡片配置中，特殊效果方格对手卡片的威力降低3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card103",
     "Name": "Alexander",
     "Level": 4,
@@ -2542,6 +2646,7 @@
     "Description": "根据其他正在弱化中的我方卡片数量，威力提升3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card104",
     "Name": "Bahamut",
     "Level": 5,
@@ -2570,6 +2675,7 @@
     "Description": "配置时，特殊效果方格对手卡片的威力降低5。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card105",
     "Name": "Bahamut Arisen",
     "Level": 4,
@@ -2592,6 +2698,7 @@
     "Description": "配置时，在我方空阵地生成「元素精灵」（消失时会进行强化的卡片）。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card106",
     "Name": "Gilgamesh",
     "Level": 3,
@@ -2620,6 +2727,7 @@
     "Description": "可覆盖配置，特殊效果方格我方·对手卡片的威力降低被覆盖卡片的威力数值。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card107",
     "Name": "Chocobo & Moogle",
     "Level": 1,
@@ -2642,6 +2750,7 @@
     "Description": "根据正在强化中的其他我方卡片数量，威力提升1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card108",
     "Name": "Fat Chocobo",
     "Level": 5,
@@ -2657,6 +2766,7 @@
     "Description": "配置时，在其周围生成大量阵地。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card109",
     "Name": "Posh Chocobo",
     "Level": 2,
@@ -2679,6 +2789,7 @@
     "Description": "列获胜时，积分奖励加3点。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card110",
     "Name": "Moogle Trio",
     "Level": 1,
@@ -2702,6 +2813,7 @@
     "Description": "配置时，将「莫古力法师」和「莫古力诗人」加入手牌。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card111",
     "Name": "Magic Pot",
     "Level": 1,
@@ -2730,6 +2842,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card112",
     "Name": "Materia Guardian",
     "Level": 5,
@@ -2758,6 +2871,7 @@
     "Description": "首次受到弱化时，特殊效果方格对手卡片的威力降低6。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card113",
     "Name": "Midgardsormr",
     "Level": 6,
@@ -2780,6 +2894,7 @@
     "Description": "我方·对手卡片消失时，此卡片的威力提升1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card114",
     "Name": "Mythril Golem",
     "Level": 8,
@@ -2795,6 +2910,7 @@
     "Description": "以如同秘银般坚硬的压倒性力量为傲的卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card115",
     "Name": "Terror of the Deep",
     "Level": 2,
@@ -2823,6 +2939,7 @@
     "Description": "摆尾龙鱼此卡片配置中，特殊效果方格我方·对手卡片的威力降低1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card116",
     "Name": "Grasptropod",
     "Level": 5,
@@ -2851,6 +2968,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格我方·对手卡片的威力降低4。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card117",
     "Name": "Custom Valkyrie",
     "Level": 4,
@@ -2879,6 +2997,7 @@
     "Description": "特装型螺旋飞行重炮配置时，特殊效果方格我方·对手卡片的威力降低4。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card118",
     "Name": "Gigatrice",
     "Level": 4,
@@ -2907,6 +3026,7 @@
     "Description": "配置时，消灭特殊效果方格的我方·对手卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card119",
     "Name": "Dyne",
     "Level": 4,
@@ -2935,6 +3055,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低5。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card120",
     "Name": "Anuran Suppressor",
     "Level": 2,
@@ -2957,6 +3078,7 @@
     "Description": "对手卡片消失时，此卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card121",
     "Name": "Specimen H1024",
     "Level": 6,
@@ -2985,6 +3107,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card122",
     "Name": "Crimson Mare Mk. II",
     "Level": 5,
@@ -3013,6 +3136,7 @@
     "Description": "首次受到弱化时，特殊效果方格我方·对手卡片的威力降低5。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card123",
     "Name": "Gi Nattak",
     "Level": 1,
@@ -3041,6 +3165,7 @@
     "Description": "可覆盖配置，特殊效果方格我方卡片的威力提升被覆盖卡片的威力数值。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card124",
     "Name": "Forgotten Specimen",
     "Level": 4,
@@ -3069,6 +3194,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升3。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card125",
     "Name": "Don Corneo & Abzu",
     "Level": 4,
@@ -3092,6 +3218,7 @@
     "Description": "古留根尾&阿勃祖配置时，手牌增加“古留仙人掌怪”及“提灯怪老大”卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card126",
     "Name": "Red Dragon",
     "Level": 6,
@@ -3120,6 +3247,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力降低4。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card127",
     "Name": "Demon Gate",
     "Level": 5,
@@ -3148,6 +3276,7 @@
     "Description": "消失时，特殊效果方格对手卡片的威力降低9。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card128",
     "Name": "Reno",
     "Level": 2,
@@ -3176,6 +3305,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card129",
     "Name": "Rude",
     "Level": 2,
@@ -3204,6 +3334,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card130",
     "Name": "Elena",
     "Level": 2,
@@ -3232,6 +3363,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格我方·对手卡片的威力降低99。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card131",
     "Name": "Tseng",
     "Level": 1,
@@ -3260,6 +3392,7 @@
     "Description": "此卡片首次受到强化时，特殊效果方格我方卡片的威力提升4。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card132",
     "Name": "Rufus",
     "Level": 4,
@@ -3275,6 +3408,7 @@
     "Description": "配置时，在其周围生成大量阵地。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card133",
     "Name": "Roche",
     "Level": 5,
@@ -3303,6 +3437,7 @@
     "Description": "罗榭配置时，特殊效果方格我方卡片的威力降低1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card134",
     "Name": "J-Squad",
     "Level": 2,
@@ -3326,6 +3461,7 @@
     "Description": "配置时，在我方空阵地生成「热血乔尼」（配置中会进行强化的卡片）。"
   },
   {
+    "Type": "Special",
     "CardCode": "Card134_1",
     "Name": "Hype Johnny I",
     "Level": 1,
@@ -3354,6 +3490,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升1。"
   },
   {
+    "Type": "Special",
     "CardCode": "Card134_2",
     "Name": "Hype Johnny II",
     "Level": 1,
@@ -3382,6 +3519,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升2。"
   },
   {
+    "Type": "Special",
     "CardCode": "Card134_3",
     "Name": "Hype Johnny III",
     "Level": 1,
@@ -3410,6 +3548,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升4。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card135",
     "Name": "Chocobo Jockey",
     "Level": 2,
@@ -3432,6 +3571,7 @@
     "Description": "列获胜时，获得10点积分奖励。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card136",
     "Name": "Space Ranger",
     "Level": 2,
@@ -3454,6 +3594,7 @@
     "Description": "根据正在强化中的对手卡片数量，威力提升1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card137",
     "Name": "Haunted Hotel",
     "Level": 1,
@@ -3482,6 +3623,7 @@
     "Description": "此卡片配置中，特殊效果方格我方卡片的威力提升2。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card138",
     "Name": "Skywheel",
     "Level": 2,
@@ -3497,6 +3639,7 @@
     "Description": "如同夜空中的摩天轮般扩张阵地的卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card139",
     "Name": "Loveless",
     "Level": 1,
@@ -3525,6 +3668,7 @@
     "Description": "配置时，特殊效果方格我方·对手卡片的威力提升1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card140",
     "Name": "Saucer Squad",
     "Level": 3,
@@ -3540,6 +3684,7 @@
     "Description": "以可爱力量让盘面热闹起来的卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card141",
     "Name": "Dio",
     "Level": 4,
@@ -3562,6 +3707,7 @@
     "Description": "根据其他正在强化中的我方·对手卡片数量，威力提升1。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card142",
     "Name": "Ultimate Party Animal",
     "Level": 1,
@@ -3584,6 +3730,7 @@
     "Description": "回合结束时若此卡片配置中，将各列败方的积分加给胜方。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card143",
     "Name": "Sephiroth",
     "Level": 4,
@@ -3612,6 +3759,7 @@
     "Description": "配置时，消灭特殊效果方格的对手卡片。"
   },
   {
+    "Type": "Legend",
     "CardCode": "Card144",
     "Name": "Emerald Witch",
     "Level": 2,
@@ -3640,7 +3788,7 @@
     "Description": "此卡片配置中，特殊效果方格我方·对手卡片的威力提升2。"
   },
   {
-    "Type": "Advance",
+    "Type": "Legend",
     "CardCode": "Card145",
     "Name": "Shadowblood Queen",
     "Level": 3,

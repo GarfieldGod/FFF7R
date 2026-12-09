@@ -40,7 +40,7 @@ public class CardDetailPanel : UIPanel
         if (cardUI != null) cardUI.Bind(def);
         codeText.text   = Loc.T("ui.card.code", def.CardCode.Substring(4)); 
         switch (def.Type) {
-            case CardType.Advance:
+            case CardType.Legend:
                 typeText.text   = Loc.T("ui.card.rarity.legend");
                 break;
             default:

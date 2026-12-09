@@ -19,6 +19,6 @@ public static class DeckRules
 
     public static int MaxCount(this CardDefView def)
     {
-        return def.Type == CardType.Advance ? ADVANCE_MAX_COUNT : NORMAL_MAX_COUNT;
+        return def.Type == CardType.Normal ? NORMAL_MAX_COUNT : ADVANCE_MAX_COUNT;
     }
 }

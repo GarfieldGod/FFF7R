@@ -47,7 +47,7 @@ public class CardFace : MonoBehaviour
         if (_cardCode == cardDef.CardCode) return;
         EnsureInited();
 
-        effectIcon.enabled = cardDef.EffectScope != null;
+        effectIcon.enabled = cardDef.HasEffect;
 
         NameText.enabled = true;
         SetCardData(cardDef);
@@ -63,7 +63,7 @@ public class CardFace : MonoBehaviour
         EnsureInited();
 
         var def = App.Cards.Get(cardCode);
-        effectIcon.enabled = def.EffectScope != null;
+        effectIcon.enabled = def.HasEffect;
 
         NameText.enabled = false;
 
@@ -105,7 +105,7 @@ public class CardFace : MonoBehaviour
 
     private void SetSprite(CardDefView def, bool onBoard = false)
     {
-        bool ad = def.Type == CardType.Advance;
+        bool ad = def.Type == CardType.Legend;
         string cardFrame = onBoard ? 
             ad ? CardFrameBoardSpecial : CardFrameBoardNormal : 
             ad ? CardFrameHandSpecial : CardFrameHandNormal;
