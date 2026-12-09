@@ -10,16 +10,17 @@ public class CardFx
     [SerializeField] private CardBanFX BanFX;
 
     int _auraFxActive = -1;
-    static readonly Color Negative = new Color(1, 0, 1, 1);
-    static readonly Color Positive = new Color(0, 1, 84/255f, 1);
+    public static readonly Color Purple = new Color(1, 0, 1, 1);
+    public static readonly Color Green = new Color(0, 1, 84/255f, 1);
+    public static readonly Color Blue = new Color(0, 92/255f, 153/255f, 1);
 
-    public void SetAuraFx(bool active, bool positive = true, bool immediately = false)
+    public void SetAuraFx(bool active, Color color = default, bool immediately = false)
     {
         if (active)
         {
             if (_auraFxActive == 1) return;
             _auraFxActive = 1;
-            AuraFX.tint = positive ? Positive : Negative;
+            AuraFX.tint = color;
 
             if (immediately) AuraFX.SnapOn(true);
             else AuraFX.SetOn(true);

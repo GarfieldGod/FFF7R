@@ -137,7 +137,7 @@ public class BoardGrid : MonoBehaviour
         currentCard?.SetPower(value);
         bool on = _baseLevel > 0 && value != _baseLevel;
         bool p = _baseLevel > 0 && value > _baseLevel;
-        currentCard?.Fx.SetAuraFx(on, p);
+        currentCard?.Fx.SetAuraFx(on, p ? CardFx.Green : CardFx.Purple);
     }
 
     void SetGridColor(PlayerSeat owner)

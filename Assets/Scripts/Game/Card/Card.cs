@@ -85,7 +85,7 @@ public class Card : MonoBehaviour
 
         if (_hidden)
         {
-            Fx.SetAuraFx(false, true, true);      // 第三参 immediately，别在这里慢慢淡
+            Fx.SetAuraFx(false, CardFx.Green, true);      // 第三参 immediately，别在这里慢慢淡
             Fx.SetBanFx(false);
         }
 

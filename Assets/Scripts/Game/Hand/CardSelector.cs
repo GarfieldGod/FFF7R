@@ -117,7 +117,7 @@ public class CardSelector : MonoBehaviour, IGameView
         for (int i = 0; i < cards.Count; i++)
         {
             if (cards[i] == null) continue;
-            cards[i].Fx.SetAuraFx(false, true, true);   // 第三参 immediately，别在 ReDispense 里慢慢淡出
+            cards[i].Fx.SetAuraFx(false, CardFx.Blue, true);   // 第三参 immediately，别在 ReDispense 里慢慢淡出
             cards[i].Fx.SetBanFx(false);
         }
 
@@ -432,7 +432,7 @@ public class CardSelector : MonoBehaviour, IGameView
     void RefreshPlayableFx()
     {
         foreach(var c in cards) {
-            if (c != select.Current && _canInput.Contains(c)) c.Fx.SetAuraFx(true);
+            if (c != select.Current && _canInput.Contains(c)) c.Fx.SetAuraFx(true, CardFx.Blue);
             else c.Fx.SetAuraFx(false);
         }
         if (_canInput.Count == 0) CanNotInput?.Invoke();
