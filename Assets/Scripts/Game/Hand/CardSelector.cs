@@ -46,6 +46,7 @@ public class CardSelector : MonoBehaviour, IGameView
     private BoardSnapshot _previewBefore;
     private BoardSnapshot _previewAfter;
     private int _hintKey = -1;
+    private Card _played;
 
     public bool Hidden
     {
@@ -133,6 +134,19 @@ public class CardSelector : MonoBehaviour, IGameView
     public void UpdateHand(HandSnapshot hand)
     {
         cards.RemoveAll(c => c == null);
+
+        if (_played != null)
+        {
+            Card p = _played; _played = null;
+            cards.Remove(p);
+            _canInput.Remove(p);
+            reDispense.Selected.Remove(p);
+            if (p == hover.Current) hover.Current = null;
+            if (p == _lastFocus) { _lastFocus = null; FocusChanged?.Invoke(null); }
+            if (p == select.Current) select.Current = null;    // 不走 UnSelect，它会碰 Collider
+            Destroy(p.gameObject);
+        }
+
         var pool = new List<CardView>(hand.Cards);
         var keep = new List<Card>(cards.Count);
 
@@ -237,10 +251,13 @@ public class CardSelector : MonoBehaviour, IGameView
     {
         var a = select.Action;
         select.Action = SeatAction.None;
+        if (a.ActionKind == SeatAction.Kind.Place) _played = select.Current;
         return a;
     }
 
-    public void OnInputSuccess() => select.UnSelect();
+    public void OnInputSuccess() { _played = null; select.UnSelect(); }
+
+    public void OnInputFailed() { _played = null; }
 
     // --------------------------------------------------------------------------------------------------------TickReDispense
     public void TickReDispense()

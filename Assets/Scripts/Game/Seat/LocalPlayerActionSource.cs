@@ -42,6 +42,7 @@ public sealed class LocalPlayerActionSource: ISeatActionSource
         {
             cardSelector.OnInputSuccess();
         } else {
+            cardSelector.OnInputFailed();
             Debug.Log($"无法落子：{result.Reason}");
         }
     }

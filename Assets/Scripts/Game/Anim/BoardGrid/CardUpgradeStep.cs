@@ -23,7 +23,7 @@ sealed class CardUpgradeStep : IAnimStep
     {
         _anim = _board[_pos].Anim;
         _anim.CardUpgradeVFX(_value);
-        _duration = _board[_pos].Anim.CardUpgradeVfxDuration;
+        _duration = _value == 0 ? 0 : _anim.CardUpgradeVfxDuration;
     }
 
     public bool Tick(float dt) { 

@@ -94,6 +94,7 @@ public class GridAnim
 
     public void CardUpgradeVFX(int value)
     {
+        if (value == 0) return;
         _cardUpgrade.colorTint = value > 0 ? new Color(0, 1, 62/255f, 1) : new Color(1, 0, 1, 1);
         _cardUpgrade.Play();
 
