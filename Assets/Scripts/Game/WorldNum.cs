@@ -24,6 +24,12 @@ public class WorldNum : MonoBehaviour
         Render(value);
     }
 
+    public void SetAlpha(float a)
+    {
+        foreach (var d in _digits) d.color = new Color(1f, 1f, 1f, a);
+        if (sign) sign.color = new Color(1f, 1f, 1f, a);
+    }
+
     void Render(int v)
     {
         string s = Mathf.Abs(v).ToString();

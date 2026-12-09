@@ -248,11 +248,13 @@ public class CardBoard : MonoBehaviour, IGameView
         {
             var goP = Instantiate(ScoreGridPrefab, ScoreGridGroup.transform, false);
             var gridP = goP.GetComponent<ScoreGrid>();
+            gridP.SetSeat(PlayerSeat.Player);
             _playerScores.Add(gridP);
             goP.transform.localPosition = _boardCells[i][0].transform.localPosition + new Vector3(ScoreGridOffset, ScoreGridHeight, 0);
 
             var goR = Instantiate(ScoreGridPrefab, ScoreGridGroup.transform, false);
             var gridR = goR.GetComponent<ScoreGrid>();
+            gridR.SetSeat(PlayerSeat.Rival);
             _rivalScores.Add(gridR);
             goR.transform.localPosition = _boardCells[i][^1].transform.localPosition + new Vector3(-ScoreGridOffset, ScoreGridHeight, 0);
         }
