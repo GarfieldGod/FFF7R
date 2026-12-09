@@ -55,6 +55,7 @@ namespace FFF7RCore {
         public GamePlayer Rival => rival_;
         public ChessPad ChessPad => chessPad_;
         public bool IgnoreTurnLimit = false;
+        public bool SkipTurnCausesGameOver => _skipTimes > 0;
 
         /// <summary>
         /// 本局实际使用的牌序种子。<see cref="GameConfig.seed"/> 为 0 时这里给出随机生成的值，
@@ -280,7 +281,7 @@ namespace FFF7RCore {
 
         private void CheckEnd()
         {
-            if (!HasNextTurn() || _skipTimes >= 2) End();
+            if (_skipTimes >= 2) End();
         }
 
         /// <summary>

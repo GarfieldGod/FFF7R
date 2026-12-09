@@ -14,12 +14,15 @@ namespace FFF7R
         /// <summary>胜方；未结束或平局为 <see cref="PlayerSeat.None"/>。</summary>
         public PlayerSeat Winner { get; }
 
-        public GameStateView(MatchStatus status, PlayerSeat current, int turns, PlayerSeat winner)
+        public bool SkipTurnCausesGameOver { get; }
+
+        public GameStateView(MatchStatus status, PlayerSeat current, int turns, PlayerSeat winner, bool skipTurnCausesGameOver)
         {
             Status = status;
             Current = current;
             Turns = turns;
             Winner = winner;
+            SkipTurnCausesGameOver = skipTurnCausesGameOver;
         }
 
         public bool IsGaming => Status == MatchStatus.Gaming;

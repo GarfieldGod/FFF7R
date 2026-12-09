@@ -71,7 +71,8 @@ namespace FFF7R.Adapter
                     status,
                     game_.CurrentPlayer.ToContract(),
                     game_.Turns,
-                    status == MatchStatus.GameOver ? game_.Winner.ToContract() : PlayerSeat.None);
+                    status == MatchStatus.GameOver ? game_.Winner.ToContract() : PlayerSeat.None,
+                    game_.SkipTurnCausesGameOver);
             }
         }
 
