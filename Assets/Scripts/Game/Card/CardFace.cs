@@ -17,7 +17,9 @@ public class CardFace : MonoBehaviour
     [Header("消耗")]
     [SerializeField] private GridLayoutGroup CostPanel;
     [SerializeField] private Image costCellPrefab;
+    [SerializeField] private Sprite costSprite, coverSprite;
     [Header("效果范围")]
+    [SerializeField] private Image effectIcon;
     [SerializeField] private GridLayoutGroup GridPanel;
     [SerializeField] private GridCellOnCard gridCellPrefab;
     private GridCellOnCard[,] gridCells = null;
@@ -27,6 +29,7 @@ public class CardFace : MonoBehaviour
     private static readonly string CardFrameHandNormal = "U_CardGame_CardFrame_Hand_Normal_Radius";
     private static readonly string CardFrameHandSpecial = "U_CardGame_CardFrame_Hand_Special_Radius";
     private string _cardCode;
+    private Image[] _costCells;
 
     private SpriteBinder character;
     private SpriteBinder frame;
@@ -44,6 +47,8 @@ public class CardFace : MonoBehaviour
         if (_cardCode == cardDef.CardCode) return;
         EnsureInited();
 
+        effectIcon.enabled = cardDef.EffectScope != null;
+
         NameText.enabled = true;
         SetCardData(cardDef);
 
@@ -58,6 +63,7 @@ public class CardFace : MonoBehaviour
         EnsureInited();
 
         var def = App.Cards.Get(cardCode);
+        effectIcon.enabled = def.EffectScope != null;
 
         NameText.enabled = false;
 
@@ -108,16 +114,35 @@ public class CardFace : MonoBehaviour
         character.Set(def.CardCode);
     }
 
+    void EnsureCostCells(int need)
+    {
+        if (_costCells == null) _costCells = new Image[0];
+        if (_costCells.Length >= need) return;
+
+        int old = _costCells.Length;
+        var grown = new Image[need];
+        System.Array.Copy(_costCells, grown, old);
+        for (int i = old; i < need; i++)
+        {
+            grown[i] = Instantiate(costCellPrefab, CostPanel.transform);
+            grown[i].gameObject.SetActive(false);
+        }
+        _costCells = grown;
+    }
+
     void SetCost(int cost)
     {
-        for (int i = CostPanel.transform.childCount - 1; i >= 0; i--)
-        {
-            Destroy(CostPanel.transform.GetChild(i).gameObject);
-        }
+        bool cover = cost <= 0;
+        int count  = cover ? 1 : cost;
 
-        for (int i = 0; i < cost; i++)
+        EnsureCostCells(count);
+
+        Sprite s = cover ? coverSprite : costSprite;
+        for (int i = 0; i < _costCells.Length; i++)
         {
-            Instantiate(costCellPrefab, CostPanel.transform);
+            bool on = i < count;
+            _costCells[i].gameObject.SetActive(on);
+            if (on) _costCells[i].sprite = s;
         }
     }
 
