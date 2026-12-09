@@ -6,11 +6,11 @@ using FFF7R.Localization;
 public class GamingPanel : UIPanel
 {
     [SerializeField] private TurnBanner turnBanner;
-    [SerializeField] private VisibilityButton passButton;
     [SerializeField] private DetailText CardText;
     [SerializeField] private PlayerSeat localSeat = PlayerSeat.Player;
     [SerializeField] private CardSelector cardSelector;
     [SerializeField] private CardDetailPanel cardDetailPanel;
+    [SerializeField] private PassTurnButton passButton;
 
     public event Action PassRequested;
 
@@ -20,6 +20,7 @@ public class GamingPanel : UIPanel
 
         cardSelector.FocusChanged += OnFocusChanged;
         cardSelector.BoardFocusChanged += OnBoardFocusChanged;
+        cardSelector.CanNotInput += OnCanNotInput;
         passButton.OnClick += PassTurn;
     }
 
@@ -28,16 +29,31 @@ public class GamingPanel : UIPanel
         if (cardSelector != null) {
             cardSelector.FocusChanged -= OnFocusChanged;
             cardSelector.BoardFocusChanged -= OnBoardFocusChanged;
+            cardSelector.CanNotInput -= OnCanNotInput;
         }
         if (passButton != null) passButton.OnClick -= PassTurn;
     }
 
     void PassTurn() => PassRequested?.Invoke();
 
-    public void OnTurnBegin(PlayerSeat seat)
+    public void OnTurnBegin(IGameQuery q)
     {
-        turnBanner.Show(seat);
-        passButton.Active(seat == localSeat);
+        var state = q.State;
+        passButton.ResetState();
+
+        turnBanner.Show(state.Current);
+        passButton.ActiveButton(state.Current == localSeat);
+
+        if (state.SkipTurnCausesGameOver)
+        {
+            passButton.ShowTip("hud.fold_end");
+        }
+    }
+
+    public void OnCanNotInput()
+    {
+        passButton.ShowTip("hud.fold_no_card");
+        passButton.PlayButtonFx();
     }
 
     public void OnFocusChanged(Card card) => CardText.SetText(card == null ? string.Empty : Loc.CardDesc(card.CardCode));
@@ -55,6 +71,6 @@ public class GamingPanel : UIPanel
     {
         CardText.ResetState();
         turnBanner.ResetState();
-        passButton.Active(false);
+        passButton.ResetState();
     }
 }

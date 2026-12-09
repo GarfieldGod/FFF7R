@@ -37,6 +37,8 @@
   "ui.popup.exit_edit": "是否结束编辑?\n未保存的修改将会丢失",
   "hud.start": "开始游戏",
   "hud.fold": "放弃出牌",
+  "hud.fold_end": "放弃出牌将会结束游戏",
+  "hud.fold_no_card": "没有可放置的卡片",
   "hud.select_swap": "请选择想交换的卡片",
   "hud.rival": "对手",
   "hud.win": "胜利",

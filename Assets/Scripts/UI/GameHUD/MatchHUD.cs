@@ -52,12 +52,12 @@ public class MatchHUD : MonoBehaviour
         resultPanel.OnMatchEnd(q);
     }
 
-    public void OnTurnStart(PlayerSeat seat)
+    public void OnTurnStart(IGameQuery q)
     {
-        gamingPanel.OnTurnBegin(seat);
+        gamingPanel.OnTurnBegin(q);
     }
 
-    public void OnTurnEnd(PlayerSeat seat)
+    public void OnTurnEnd(IGameQuery q)
     {
         
     }

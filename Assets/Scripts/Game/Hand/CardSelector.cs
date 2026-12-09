@@ -11,6 +11,7 @@ public class CardSelector : MonoBehaviour, IGameView
     public SeatAction Action => select.Action;
     public Action<Card> FocusChanged;
     public Action<(Card card, Int2 pos)> BoardFocusChanged;
+    public Action CanNotInput;
 
     [Header("设置")]
     [SerializeField] private CardBoard board;
@@ -407,6 +408,7 @@ public class CardSelector : MonoBehaviour, IGameView
             if (c != select.Current && _canInput.Contains(c)) c.Fx.SetAuraFx(true);
             else c.Fx.SetAuraFx(false);
         }
+        if (_canInput.Count == 0) CanNotInput?.Invoke();
     }
 
     void ClearPlayableFx()

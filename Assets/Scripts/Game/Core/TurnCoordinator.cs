@@ -12,8 +12,8 @@ public class TurnCoordinator
 
     public bool Suspended { get; set; }
 
-    public event Action<PlayerSeat> TurnBegan;
-    public event Action<PlayerSeat> TurnEnd;
+    public event Action<IGameQuery> TurnBegan;
+    public event Action<IGameQuery> TurnEnd;
     public event Action<IGameQuery> MatchStarted;
     public event Action<IGameQuery> MatchEnded;
 
@@ -49,7 +49,7 @@ public class TurnCoordinator
         {
             if (st.Turns == 0) { MatchStarted?.Invoke(_runtime.Query); }
             _lastTurn = st.Turns;
-            TurnBegan?.Invoke(st.Current);
+            TurnBegan?.Invoke(_runtime.Query);
             seat.OnTurnStart(actionSrc);
         }
 
@@ -58,7 +58,7 @@ public class TurnCoordinator
         var newSt = _runtime.Query.State;
         if (st.Turns != newSt.Turns)
         {
-            TurnEnd?.Invoke(st.Current);
+            TurnEnd?.Invoke(_runtime.Query);
             seat.OnTurnEnd(actionSrc);
         }
     }

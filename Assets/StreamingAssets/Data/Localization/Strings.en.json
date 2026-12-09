@@ -37,6 +37,8 @@
   "ui.popup.exit_edit": "Finish editing?\nUnsaved changes will be lost.",
   "hud.start": "Start Game",
   "hud.fold": "Pass",
+  "hud.fold_end": "Giving up playing will end the game",
+  "hud.fold_no_card": "No cards available for placement",
   "hud.select_swap": "Select cards to swap",
   "hud.rival": "Rival",
   "hud.win": "WIN",
