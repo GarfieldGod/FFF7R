@@ -7,6 +7,7 @@ public class CellHintView : MonoBehaviour
     static readonly Color Positive = new Color(0, 1, 84/255f, 1);
 
     [SerializeField] SpriteRenderer frame;
+    [SerializeField] float frameAlpha = 0.8f;
     [SerializeField] Color _ceColor = Color.white;
     [SerializeField] Color _peColor = Color.white;
 
@@ -41,13 +42,13 @@ public class CellHintView : MonoBehaviour
         bool showFrame = ce || pe || canPlace;
 
         frame.enabled = showFrame;
-        if (canPlace) frame.color = corner.Color;
-        if (pe) frame.color = _peColor;
+        if (canPlace) frame.color = corner.Color.WithAlpha(frameAlpha);
+        if (pe) frame.color = _peColor.WithAlpha(frameAlpha);
         if (ce)
         {
-            if (h.tint > 0) frame.color = Positive;
-            else if (h.tint < 0) frame.color = Negative;
-            else frame.color = _ceColor;
+            if (h.tint > 0) frame.color = Positive.WithAlpha(frameAlpha);
+            else if (h.tint < 0) frame.color = Negative.WithAlpha(frameAlpha);
+            else frame.color = _ceColor.WithAlpha(frameAlpha);
         }
 
         if (corner) corner.SetActive(h.canPlace);

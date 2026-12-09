@@ -8,18 +8,22 @@ using UnityEngine;
 [Serializable]
 public class GridAnim
 {
-    [Header("Cell Upgrade")]
+    [Header("场地升级")]
     [SerializeField] private BoardCellUpgradeGroup _cellUpgrade;
-    [Header("Card Placed")]
+    [SerializeField] private ParticleSystem _cellUpgradeParticle;
+    [Header("卡片放置")]
     [SerializeField] private BoardCellUpgradeGroup _cardPlaced;
     [SerializeField] private float PlaceLiftSpeed = 0.5f;
     [SerializeField] private float PlaceDownSpeed = 0.5f;
     [SerializeField] private float PlaceStart = 2;
     [SerializeField] private float PlaceLift = 4;
     [SerializeField] private float PlaceFinal = 0.5f;
-    [Header("Card Upgrade")]
+    [SerializeField] private ParticleSystem _cardPlacedParticle;
+    [Header("卡片升级")]
     [SerializeField] private BoardCellUpgradeGroup _cardUpgrade;
-    [Header("Card Death")]
+    [SerializeField] private ParticleSystem _cardUpgradeParticle;
+    [SerializeField] private ParticleSystem _cardDegradeParticle;
+    [Header("卡片死亡")]
     [SerializeField] private CardCrumbleFX _cardDeath;
 
     private BoardGrid _boardGrid;
@@ -41,6 +45,7 @@ public class GridAnim
     {
         _cellUpgrade.colorTint = delta.Owner == PlayerSeat.Player ? Color.white : Color.red;
         _cellUpgrade.Play(delta.After);
+        _cellUpgradeParticle.Play();
     }
 
     public void StopCellUpgradeVFX() {}
@@ -49,6 +54,7 @@ public class GridAnim
     public void CardPlaceVFX()
     {
         _cardPlaced.Play();
+        _cardPlacedParticle.Play();
     }
 
     public void StopCardPlaceVFX() {}
@@ -90,6 +96,11 @@ public class GridAnim
     {
         _cardUpgrade.colorTint = value > 0 ? new Color(0, 1, 62/255f, 1) : new Color(1, 0, 1, 1);
         _cardUpgrade.Play();
+
+        if (value > 0)
+            _cardUpgradeParticle.Play();
+        else
+            _cardDegradeParticle.Play();
     }
 
     public void StopCardUpgradeVFX() {}

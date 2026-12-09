@@ -85,4 +85,6 @@ public static class UIUtils
         if (active) target.Show(immediate);
         else target.Hide(immediate);
     }
+
+    public static Color WithAlpha(this Color c, float a) => new Color(c.r, c.g, c.b, a);
 }
