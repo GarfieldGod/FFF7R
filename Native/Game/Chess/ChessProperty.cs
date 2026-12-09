@@ -4,7 +4,7 @@ namespace FFF7RCore {
 
     public enum ChessType {
         Normal,
-        Advance,
+        Legend,
         Special
     }
 
@@ -39,13 +39,13 @@ namespace FFF7RCore {
         }
         public void Init()
         {
-            if (PosEffect != null)
+            if (PosEffect != null && PosEffect.Count > 0)
             {
                 var posOffsetList = EffectsParser.ParseEffectsInRelative(PosEffect);
                 PosOffsetDict = new Dictionary<Int2D, int>(posOffsetList);
             }
 
-            if (CardEffect != null && CardEffect.Scope != null)
+            if (CardEffect != null && CardEffect.Scope != null && CardEffect.Scope.Count > 0)
             {
                 var cardOffsetList = EffectsParser.ParseEffectsInRelative(CardEffect.Scope);
                 CardOffsetDict = new Dictionary<Int2D, int>(cardOffsetList);

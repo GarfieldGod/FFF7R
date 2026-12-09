@@ -8,6 +8,12 @@ namespace FFF7RCore.Effect
         public static Dictionary<Int2D, int> ParseEffectsInRelative(List<List<int>> effects, bool ignoreSelf = true)
         {
             var result = new Dictionary<Int2D, int>();
+            // 空作用域是合法数据形态（"Scope": [] 表示不额外限定格子）。没有这道守卫时
+            // 下一行 effects[0] 会抛 ArgumentOutOfRangeException，被 Property 的文件级
+            // try/catch 吞掉，导致整个卡表从该卡起停止加载。
+            if (effects == null || effects.Count == 0 || effects[0] == null || effects[0].Count == 0)
+                return result;
+
             var midPos = new Int2D((effects.Count - 1) / 2, (effects[0].Count - 1) / 2);
             for (int i = 0; i < effects.Count; i++) {
                 for (int j = 0; j < effects[i].Count; j++) {

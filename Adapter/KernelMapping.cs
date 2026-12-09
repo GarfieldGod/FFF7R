@@ -109,7 +109,7 @@ namespace FFF7R.Adapter
             switch (v)
             {
                 case ChessType.Normal: return CardType.Normal;
-                case ChessType.Advance: return CardType.Advance;
+                case ChessType.Legend: return CardType.Legend;
                 case ChessType.Special: return CardType.Special;
                 default: return CardType.Normal;
             }
@@ -133,7 +133,8 @@ namespace FFF7R.Adapter
                 ? 0
                 : property.CardEffect.Operation == EffectOperation.PowerUp ? 1
                 : property.CardEffect.Operation == EffectOperation.PowerDown || property.CardEffect.Operation == EffectOperation.DestroyCard ? -1
-                : 0);
+                : 0,
+                property.CardEffect != null);
         }
 
         private static string SummarizeEffect(CardEffectEntry effect)

@@ -1,6 +1,6 @@
 namespace FFF7R
 {
-    public enum CardType { Normal, Advance, Special }
+    public enum CardType { Normal, Legend, Special }
     /// <summary>
     /// 卡牌静态定义（只读视图）。对应内核的 ChessProperty，但剥掉了 PosOffsetDict 之类的内部缓存。
     /// 由 <see cref="ICardCatalog"/> 提供，生命周期与对局无关，可缓存。
@@ -30,6 +30,8 @@ namespace FFF7R
 
         public int EffectSign { get; }
 
+        public bool HasEffect { get; }
+
         public CardDefView(
             CardType type,
             string cardCode,
@@ -40,7 +42,8 @@ namespace FFF7R
             GridPattern posEffect,
             GridPattern effectScope,
             string effectSummary,
-            int effectSign)
+            int effectSign,
+            bool hasEffect)
         {
             Type = type;
             CardCode = cardCode;
@@ -52,6 +55,7 @@ namespace FFF7R
             EffectScope = effectScope;
             EffectSummary = effectSummary;
             EffectSign = effectSign;
+            HasEffect = hasEffect;
         }
     }
 }

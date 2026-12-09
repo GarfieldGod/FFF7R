@@ -132,7 +132,18 @@ namespace FFF7RCore {
                     Log.TestLine($"Duplicate CardCode skip: {chess.CardCode}");
                     continue;
                 }
-                chess.Init();
+                // 单卡失败不能连累整张表：Init 内部会跑效果图解析，早期版本里一张
+                // 数据异常的卡抛出后会被 LoadChessProperties 的文件级 catch 吞掉，
+                // 该卡之后的所有卡都不再入库，最终表现为"某张卡查不到 → NRE"。
+                try
+                {
+                    chess.Init();
+                }
+                catch (Exception ex)
+                {
+                    Log.TestLine($"Init failed, skip {chess.CardCode}: {ex.Message}");
+                    continue;
+                }
                 ChessPropertiesDict_.Add(chess.CardCode, chess);
                 // Log.TestLine($"Load chess property: {chess.CardCode}");
             }

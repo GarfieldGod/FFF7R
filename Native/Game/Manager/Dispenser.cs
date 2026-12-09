@@ -44,6 +44,10 @@ namespace FFF7RCore {
             List<Chess> chessPool = new List<Chess>{};
             foreach(string name in chessName) {
                 ChessProperty chessProperty = Property.GetChessProperty(name);
+                // 查不到就必须立刻指名报错：原本这里会一路走到 ChessProperty 的拷贝构造
+                // 才抛 NRE，堆栈里完全看不出是哪个卡号的数据缺失。
+                if (chessProperty == null)
+                    throw new InvalidOperationException($"Card property not found: '{name}'");
                 Chess chess = new Chess(chessProperty);
                 chessPool.Add(chess);
             }
