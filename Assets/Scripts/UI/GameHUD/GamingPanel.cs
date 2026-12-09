@@ -10,6 +10,7 @@ public class GamingPanel : UIPanel
     [SerializeField] private DetailText CardText;
     [SerializeField] private PlayerSeat localSeat = PlayerSeat.Player;
     [SerializeField] private CardSelector cardSelector;
+    [SerializeField] private CardDetailPanel cardDetailPanel;
 
     public event Action PassRequested;
 
@@ -18,12 +19,16 @@ public class GamingPanel : UIPanel
         base.Awake();
 
         cardSelector.FocusChanged += OnFocusChanged;
+        cardSelector.BoardFocusChanged += OnBoardFocusChanged;
         passButton.OnClick += PassTurn;
     }
 
     void OnDestroy()
     {
-        if (cardSelector != null) cardSelector.FocusChanged -= OnFocusChanged;
+        if (cardSelector != null) {
+            cardSelector.FocusChanged -= OnFocusChanged;
+            cardSelector.BoardFocusChanged -= OnBoardFocusChanged;
+        }
         if (passButton != null) passButton.OnClick -= PassTurn;
     }
 
@@ -36,6 +41,15 @@ public class GamingPanel : UIPanel
     }
 
     public void OnFocusChanged(Card card) => CardText.SetText(card == null ? string.Empty : Loc.CardDesc(card.CardCode));
+
+    public void OnBoardFocusChanged((Card card, Int2 pos) boardCard) {
+        if (boardCard.card != null)
+        {
+            cardDetailPanel.Show();
+            cardDetailPanel.ShowCardDetail(boardCard.card.CardCode);
+        }
+        else cardDetailPanel.Hide();
+    }
 
     public void ResetState()
     {
