@@ -23,7 +23,7 @@ public sealed class AnimQueue : IAnimGate
                 _current = _pending.Dequeue();
                 _current.Begin();          // ← 只在轮到时 Begin
             }
-            if (!_current.Tick(dt * Speed)) return;
+            if (!_current.Tick(dt * Speed)) return; // 等待当前动画播放完
             _current.Finish();
             _current = null;
             // 本帧剩余时间不滚入下一步，避免一步动画吃掉下一步的时长

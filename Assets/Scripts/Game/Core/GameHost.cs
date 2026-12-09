@@ -57,6 +57,9 @@ public sealed class GameHost : MonoBehaviour
 
     GameSetup BuildSetup(MatchDef m, int deckIndex)
     {
+        int actualSeed = m == null ? seed : m.seed;
+        if (actualSeed == 0) actualSeed = new System.Random().Next(1, int.MaxValue);
+
         var player = new List<string>();
         foreach (var code in App.Save.CardDeck(deckIndex))
         {
@@ -73,9 +76,6 @@ public sealed class GameHost : MonoBehaviour
             Debug.LogWarning($"[GameHost] 卡组不可用：有效卡 {player.Count}/{DeckRules.DECK_SIZE}");
             return null;
         }
-
-        int actualSeed = m == null ? seed : m.seed;
-        if (actualSeed == 0) actualSeed = new System.Random().Next(1, int.MaxValue);
 
         // 对手卡组：预置卡过滤 + 限份，不足再用卡库补齐
         var rival = new List<string>();

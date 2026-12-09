@@ -55,6 +55,7 @@ public class PowerNumDisplay : MonoBehaviour
 
     void Render(int value)
     {
+        if (value < 0) value = 0;
         string s = Mathf.Abs(value).ToString();
         EnsureLayout(s.Length);
 

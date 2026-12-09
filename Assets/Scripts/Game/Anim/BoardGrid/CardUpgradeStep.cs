@@ -7,22 +7,20 @@ sealed class CardUpgradeStep : IAnimStep
     readonly Int2 _pos;
     readonly int _value;
 
-    readonly Action _onBegin;
+    readonly Action _onFinished;
     GridAnim _anim;
     float _duration = 0;
     float _t;
 
-    public CardUpgradeStep(CardBoard board, Int2 pos, int value, Action onBegin) {
+    public CardUpgradeStep(CardBoard board, Int2 pos, int value, Action onFinished) {
         _board = board;
         _pos = pos;
-        _onBegin = onBegin; 
+        _onFinished = onFinished; 
         _value = value;
     }
 
     public void Begin()
     {
-        _onBegin?.Invoke();
-
         _anim = _board[_pos].Anim;
         _anim.CardUpgradeVFX(_value);
         _duration = _board[_pos].Anim.CardUpgradeVfxDuration;
@@ -35,6 +33,7 @@ sealed class CardUpgradeStep : IAnimStep
 
     public void Finish()
     {
+        _onFinished?.Invoke();
         _anim.StopCardUpgradeVFX();
     }
 }

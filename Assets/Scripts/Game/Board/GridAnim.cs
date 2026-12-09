@@ -19,8 +19,8 @@ public class GridAnim
     [SerializeField] private float PlaceFinal = 0.5f;
     [Header("Card Upgrade")]
     [SerializeField] private BoardCellUpgradeGroup _cardUpgrade;
-    [Header("Card Playable")]
-    [SerializeField] private GameObject _cardPlayable;
+    [Header("Card Death")]
+    [SerializeField] private CardCrumbleFX _cardDeath;
 
     private BoardGrid _boardGrid;
 
@@ -28,6 +28,8 @@ public class GridAnim
     public float FlightDuration => PlaceLiftSpeed + PlaceDownSpeed;
     public float PlaceVfxDuration => _cardPlaced != null ? _cardPlaced.TotalDuration : 0f;
     public float CardUpgradeVfxDuration => _cardUpgrade != null ? _cardUpgrade.TotalDuration : 0f;
+    public float CardDeathVfxDuration => _cardDeath != null ? _cardDeath.duration : 0f;
+    public float CardDeathProgress => _cardDeath != null ? _cardDeath.progress : 0f;
 
     public void SetBoardGrid(BoardGrid boardGrid)
     {
@@ -92,7 +94,12 @@ public class GridAnim
 
     public void StopCardUpgradeVFX() {}
 
-    // ----------------------------------------------------------------------------------------CardPlayable
+    // ----------------------------------------------------------------------------------------CardDeath
 
-    public void SetCardPlayableVFX(bool active) =>  _cardPlayable.SetActive(active);
+    public void CardDeathVFX()
+    {
+        _cardDeath.Play();
+    }
+
+    public void StopCardDeathVFX() {}
 }

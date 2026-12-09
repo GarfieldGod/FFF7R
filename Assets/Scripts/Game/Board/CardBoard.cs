@@ -68,23 +68,48 @@ public class CardBoard : MonoBehaviour, IGameView
         ClearHint();
         BoardSnapshot final = _gameQuery.Board;
 
-        // ① 预扫描：Grid 按落子位置分桶。用 Queue，防止同 Pos 出现两次
+        // 预扫描可能的棋子死亡
+        var deadSet = new HashSet<Int2>();
+        foreach (var e in batch.Events)
+            if (e is ChessDeadEvent d) deadSet.Add(d.Pos);
+
+        // 预扫描：Grid 按落子位置分桶。用 Queue，防止同 Pos 出现两次
         var gridByPos = new Dictionary<Int2, Queue<IAnimStep>>();
         foreach (var e in batch.Events)
         {
-            if (e is GridLevelsChangedEvent g)
+            if (e is not GridLevelsChangedEvent g) continue;
+
+            IReadOnlyList<CellDelta> cells = g.Cells;
+            if (deadSet.Count > 0) // 跳过死棋位置的地形等级变化事件
             {
-                if (!gridByPos.TryGetValue(g.Pos, out var q))
-                    gridByPos[g.Pos] = q = new Queue<IAnimStep>();
-                q.Enqueue(AnimDirector.EventToAnimStep(this, g, TranslateEvent(g)));
+                var list = new List<CellDelta>(g.Cells.Count);
+                foreach (var c in g.Cells) if (!deadSet.Contains(c.Pos)) list.Add(c);
+                if (list.Count == 0) continue;          // 全死 → 这条事件没有可播内容，整条不入队
+                cells = list;
             }
+
+            if (!gridByPos.TryGetValue(g.Pos, out var q))
+                gridByPos[g.Pos] = q = new Queue<IAnimStep>();
+
+            // 棋盘格升级动画步
+            Action onBegin = () => {
+                foreach (var c in cells) this[c.Pos].SetGridLevel(c.After, c.Owner);
+            };
+            q.Enqueue(new CellUpgradeStep(this, cells, onBegin));
         }
 
+        // 处理各类事件
         foreach (var e in batch.Events)
         {
             if (e is ChessPlacedEvent p)
             {
-                var placed = AnimDirector.EventToAnimStep(this, p, TranslateEvent(p));
+                // 棋子放置动画步
+                Action onBegin = () => { 
+                    this[p.Pos].SetGridCard(p.CardCode, p.Owner, p.BasePower);
+                    this[p.Pos].SetPower(p.CurrentPower);
+                };
+
+                var placed = new CardPlacedStep(this, p.Pos, p.CardCode, p.Owner, onBegin);
                 if (placed != null) Anim.Enqueue(placed);
 
                 if (gridByPos.TryGetValue(p.Pos, out var q))
@@ -94,38 +119,44 @@ public class CardBoard : MonoBehaviour, IGameView
             {
                 continue;
             }
-            else
+            else if (e is ChessDeadEvent d)
             {
-                var s = AnimDirector.EventToAnimStep(this, e, TranslateEvent(e));
+                Action onFinished = () => {
+                    var cv = final != null ? final[d.Pos] : default;
+                    this[d.Pos].SetGridLevel(cv.State.ToLevel(), cv.Owner);
+                };
+                var s = new CardDeathStep(this, d.Pos, d.CardCode, onFinished);
                 if (s != null) Anim.Enqueue(s);
             }
+            else if (e is ChessBuffedEvent b)
+            {
+                Action onBegin = () => { this[b.Pos].SetPower(b.AfterPower); };
+                var s = new CardUpgradeStep(this, b.Pos, b.Value, onBegin);
+                if (s != null) Anim.Enqueue(s);
+            }
+            else if (e is BuffsExpiredEvent x)
+            {
+                Action onBegin = () => { foreach (var c in x.Cells) this[c.Pos].SetPower(c.After); };
+                var s = new ActionStep(onBegin);
+                if (s != null) Anim.Enqueue(s);
+            }
+            else if (e is TurnEndedEvent t)
+            {
+                continue;
+            }
+            else if (e is GameEndedEvent end)
+            {
+                continue;
+            }
+            else
+                continue;
         }
 
-        foreach (var q in gridByPos.Values)                   // ③ 兜底 flush
+        foreach (var q in gridByPos.Values)                   // 兜底 flush，完全刷新整个棋盘
             while (q.Count > 0) Anim.Enqueue(q.Dequeue());
 
         SyncScoreGrids(final);
         Anim.Enqueue(new ActionStep(() => ApplySnapshot(final)));
-    }
-
-    public Action TranslateEvent(GameEvent e)
-    {
-        switch (e) {
-            case ChessPlacedEvent p:
-                return () => { this[p.Pos].SetGridCard(p.CardCode, p.Owner, p.BasePower); this[p.Pos].SetPower(p.CurrentPower); };
-            case ChessBuffedEvent b:
-                return () => { this[b.Pos].SetPower(b.AfterPower); };
-            case ChessDeadEvent d:
-                return () => { this[d.Pos].SetGridLevel(1, d.Owner); };
-            case GridLevelsChangedEvent g:
-                return () => { foreach (var c in g.Cells) {int level = c.After; this[c.Pos].SetGridLevel(c.After, c.Owner);} };
-            case BuffsExpiredEvent x:
-                return () => { foreach (var c in x.Cells) this[c.Pos].SetPower(c.After); };
-            case TurnEndedEvent t:
-            case GameEndedEvent end:
-            default:
-                return null;
-        }
     }
 
     public void ShowPreview(BoardSnapshot snapshot)

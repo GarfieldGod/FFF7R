@@ -181,4 +181,10 @@ public class BoardGrid : MonoBehaviour
     public void SetHint(in CellHint h)       => hintView.Apply(h);
 
     public void ClearHint()                  => hintView.Apply(CellHint.None);
+
+    public void DetachCard()
+    {
+        if (currentCard != null) { Destroy(currentCard.gameObject); currentCard = null; }
+        _baseLevel = 0;
+    }
 }
