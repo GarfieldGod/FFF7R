@@ -128,7 +128,12 @@ namespace FFF7R.Adapter
                 property.Description,
                 ToPattern(property.PosEffect),
                 ToPattern(property.CardEffect?.Scope),
-                SummarizeEffect(property.CardEffect));
+                SummarizeEffect(property.CardEffect),
+                property.CardEffect == null
+                ? 0
+                : property.CardEffect.Operation == EffectOperation.PowerUp ? 1
+                : property.CardEffect.Operation == EffectOperation.PowerDown || property.CardEffect.Operation == EffectOperation.DestroyCard ? -1
+                : 0);
         }
 
         private static string SummarizeEffect(CardEffectEntry effect)
@@ -181,7 +186,10 @@ namespace FFF7R.Adapter
                         state,
                         property != null ? property.CardCode : null,
                         grid.Level,                                // 含 buff
-                        property != null ? property.Level : 0);    // 基础战力
+                        property != null ? property.Level : 0,     // 基础战力
+                        PendingBuff(grid, PlayerType.PLAYER),
+                        PendingBuff(grid, PlayerType.RIVAL)
+                        );
 
                     if (state == CellState.OccupiedPlayer) ps += grid.Level;
                     else if (state == CellState.OccupiedRival) rs += grid.Level;
@@ -191,6 +199,24 @@ namespace FFF7R.Adapter
             }
 
             return new BoardSnapshot(w, h, cells, playerScoreList, rivalScoreList);
+        }
+
+        static int PendingBuff(PadGrid g, PlayerType wouldBe)
+        {
+            int sum = 0;
+            foreach (Buff b in g.BuffList)
+            {
+                bool ok = b.dstType switch
+                {
+                    EffectTarget.FriendAndEnemy => true,
+                    EffectTarget.Self           => false,      // 自身战力那条，不是“吃到的 buff”
+                    EffectTarget.FriendOnly     => b.srcType == wouldBe,
+                    EffectTarget.EnemyOnly      => b.srcType != wouldBe,
+                    _ => false
+                };
+                if (ok) sum += b.value;
+            }
+            return sum;
         }
     }
 }

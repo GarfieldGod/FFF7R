@@ -28,6 +28,8 @@ namespace FFF7R
         /// <summary>效果的人读摘要，仅用于 tooltip；null 表示没有额外效果。</summary>
         public string EffectSummary { get; }
 
+        public int EffectSign { get; }
+
         public CardDefView(
             CardType type,
             string cardCode,
@@ -37,7 +39,8 @@ namespace FFF7R
             string description,
             GridPattern posEffect,
             GridPattern effectScope,
-            string effectSummary)
+            string effectSummary,
+            int effectSign)
         {
             Type = type;
             CardCode = cardCode;
@@ -48,6 +51,7 @@ namespace FFF7R
             PosEffect = posEffect ?? GridPattern.Empty;
             EffectScope = effectScope;
             EffectSummary = effectSummary;
+            EffectSign = effectSign;
         }
     }
 }

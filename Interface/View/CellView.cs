@@ -22,7 +22,13 @@ namespace FFF7R
         /// <summary>不含 buff 的基础战力。</summary>
         public int BaseLevel { get; }
 
-        public CellView(Int2 pos, CellState state, string cardCode, int level, int baseLevel)
+        public int BuffForPlayer { get; }
+
+        public int BuffForRival  { get; }
+        /// <summary>若这格上的卡属于 cardOwner，它能吃到多少 buff（不含自身战力）。有卡时等于 Level - BaseLevel。</summary>
+        public int BuffFor(PlayerSeat cardOwner) => cardOwner == PlayerSeat.Rival ? BuffForRival : BuffForPlayer;
+
+        public CellView(Int2 pos, CellState state, string cardCode, int level, int baseLevel, int buffForPlayer, int buffForRival)
         {
             Pos = pos;
             State = state;
@@ -30,6 +36,8 @@ namespace FFF7R
             CardCode = cardCode;
             Level = level;
             BaseLevel = baseLevel;
+            BuffForPlayer = buffForPlayer;
+            BuffForRival = buffForRival;
         }
 
         public bool IsEmpty => CardCode == null;
