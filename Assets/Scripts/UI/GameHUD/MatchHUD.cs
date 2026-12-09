@@ -16,6 +16,9 @@ public class MatchHUD : MonoBehaviour
     public event Action RequestQuit;
     public event Action RequestRestart;
     public event Action<bool> PauseChanged;
+    public event Action OnCountScoreStart;
+    public event Action<int> OnCountLineStart;
+    public event Action OnCountScoreComplete;
 
     public void ResetState()
     {
@@ -64,10 +67,14 @@ public class MatchHUD : MonoBehaviour
 
     public void SetPlayerAndRival(string playerName, string rivalName) => resultPanel.SetPlayerAndRival(playerName, rivalName);
 
-    void OnCountScoreComplete()
+    private void CountScoreStart() => OnCountScoreStart?.Invoke();
+    void CountScoreComplete()
     {
+        gamingPanel.SetHandVisibility(false);
         pausePanel.ShowButtons();
+        OnCountScoreComplete?.Invoke();
     }
+    private void CountLineStart(int i) => OnCountLineStart?.Invoke(i);
 
     private void Restart() => RequestRestart?.Invoke();
     private void Quit() => RequestQuit?.Invoke();
@@ -79,7 +86,9 @@ public class MatchHUD : MonoBehaviour
     {
         gamingPanel.PassRequested += Pass;
         reDispensePanel.ReDispenseRequested += SubmitReDispense;
-        resultPanel.OnCountScoreComplete += OnCountScoreComplete;
+        resultPanel.OnCountScoreStart += CountScoreStart;
+        resultPanel.OnCountScoreComplete += CountScoreComplete;
+        resultPanel.OnCountLineStart += CountLineStart;
         pausePanel.RequestRestart += Restart;
         pausePanel.RequestQuit += Quit;
         pausePanel.PauseChanged += OnPauseStateChanged;
@@ -90,7 +99,9 @@ public class MatchHUD : MonoBehaviour
     {
         gamingPanel.PassRequested -= Pass;
         reDispensePanel.ReDispenseRequested -= SubmitReDispense;
-        resultPanel.OnCountScoreComplete -= OnCountScoreComplete;
+        resultPanel.OnCountScoreStart -= CountScoreStart;
+        resultPanel.OnCountScoreComplete -= CountScoreComplete;
+        resultPanel.OnCountLineStart -= CountLineStart;
         pausePanel.RequestRestart -= Restart;
         pausePanel.RequestQuit -= Quit;
         pausePanel.PauseChanged -= OnPauseStateChanged;

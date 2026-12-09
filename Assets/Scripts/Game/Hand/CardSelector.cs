@@ -14,6 +14,7 @@ public class CardSelector : MonoBehaviour, IGameView
     public Action CanNotInput;
 
     [Header("设置")]
+    [SerializeField] private bool hidden;
     [SerializeField] private CardBoard board;
     [SerializeField] private Card cardPrefab;
     [SerializeField] private Transform DispenseCardSrc;
@@ -21,6 +22,7 @@ public class CardSelector : MonoBehaviour, IGameView
     [SerializeField] private CardReDispense reDispense = new CardReDispense();
     [SerializeField] private CardLayout layout = new CardLayout();
     [SerializeField] private CardSelect select = new CardSelect();
+
     private CardHover hover = new CardHover();
 
     public PlayerSeat seat = PlayerSeat.Player;
@@ -44,6 +46,31 @@ public class CardSelector : MonoBehaviour, IGameView
     private BoardSnapshot _previewBefore;
     private BoardSnapshot _previewAfter;
     private int _hintKey = -1;
+
+    public bool Hidden
+    {
+        get => hidden;
+        set
+        {
+            if (hidden == value) return;
+            hidden = value;
+
+            for (int i = 0; i < cards.Count; i++)
+                if (cards[i] != null) cards[i].SetCardHidden(value);
+
+            if (value)
+            {
+                if (select.Current != null) select.UnSelect();
+                if (_hadPreview) { board.ClearPreview(); _hadPreview = false; }
+                if (board != null) board.ClearHint();
+                _hintKey = -1;
+            }
+            else
+            {
+                RefreshPlayableFx();
+            }
+        }
+    }
 
     public void Start()
     {

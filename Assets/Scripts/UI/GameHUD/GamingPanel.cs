@@ -67,10 +67,13 @@ public class GamingPanel : UIPanel
         else cardDetailPanel.Hide();
     }
 
+    public void SetHandVisibility(bool visible) => cardSelector.Hidden = !visible;
+
     public void ResetState()
     {
         CardText.ResetState();
         turnBanner.ResetState();
         passButton.ResetState();
+        cardSelector.Hidden = false;
     }
 }

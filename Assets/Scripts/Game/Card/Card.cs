@@ -15,6 +15,8 @@ public class Card : MonoBehaviour
     public string Description;
     public BoxCollider Collider;
 
+    private bool _hidden;
+
     public CardMotion.CStatus Status
     {
         get => Motion.Status;
@@ -66,5 +68,27 @@ public class Card : MonoBehaviour
         CardCode = "__back";
         Face.gameObject.SetActive(false);
         CardMask.gameObject.SetActive(true);
+    }
+
+    public void SetCardHidden(bool hidden)
+    {
+        _hidden = hidden;
+        ApplyVisibility();
+    }
+
+    void ApplyVisibility()
+    {
+        bool back = CardCode == "__back";        // 背面状态由 SetCardInvisible 写入
+
+        Face.gameObject.SetActive(!_hidden && !back);
+        CardMask.gameObject.SetActive(!_hidden && back);
+
+        if (_hidden)
+        {
+            Fx.SetAuraFx(false, true, true);      // 第三参 immediately，别在这里慢慢淡
+            Fx.SetBanFx(false);
+        }
+
+        Collider.enabled = !_hidden;
     }
 }

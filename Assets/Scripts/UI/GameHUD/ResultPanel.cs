@@ -27,7 +27,10 @@ public class ResultPanel : UIPanel
     private static readonly Color WIN_COLOR= new Color(241/255f, 193/255f, 92/255f);
     private static readonly Color LOSE_COLOR= new Color(177/255f, 180/255f, 177/255f);
 
+    public event Action OnCountScoreStart;
     public event Action OnCountScoreComplete;
+    public event Action<int> OnCountLineStart;
+    public event Action<int> OnCountLineComplete;
     public void ShowName() => nameLayer.SetAlpha(1);
 
     public void OnMatchEnd(IGameQuery q) {
@@ -37,12 +40,18 @@ public class ResultPanel : UIPanel
 
     public IEnumerator CountScoreRoutine(IGameQuery q)
     {
+        OnCountScoreStart?.Invoke();
+
         var ps = q.Board.PlayerScoreList;
         var rs = q.Board.RivalScoreList;
 
         int pcs = 0, rcs = 0;
         for (int i = 0; i < ps.Count; i++)
         {
+            OnCountLineStart?.Invoke(i);
+
+            yield return new WaitForSeconds(1f);
+
             int p = ps[i], r = rs[i];
             if (p == r) continue;
 
@@ -56,10 +65,12 @@ public class ResultPanel : UIPanel
                 yield return tween.WaitForCompletion();
 
             yield return new WaitForSeconds(1f);
+
+            OnCountLineComplete?.Invoke(i);
         }
 
-        OnCountScoreComplete?.Invoke();
         ShowResult(q.State.Winner);
+        OnCountScoreComplete?.Invoke();
     }
 
     void ShowResult(PlayerSeat winner)
