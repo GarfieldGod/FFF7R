@@ -8,7 +8,6 @@ public class BoardGrid : MonoBehaviour
 {
     public Int2 Pos;
     public Card currentCard;
-    public GridAnim Anim = new GridAnim();
 
     [Header("卡牌")]
     [SerializeField] float CardHeight = 0.5f; 
@@ -21,6 +20,10 @@ public class BoardGrid : MonoBehaviour
     [SerializeField] int GemSlot = 3;
     [SerializeField] Material PlayerGem;
     [SerializeField] Material RivalGem;
+    [Header("预览提示")]
+    [SerializeField] CellHintView hintView;
+    [Header("动画")]
+    public GridAnim Anim = new GridAnim();
 
     private readonly Dictionary<GameObject, Material[]> _matCache = new();
     private List<GameObject> _balls = new List<GameObject>();
@@ -31,8 +34,14 @@ public class BoardGrid : MonoBehaviour
         Anim.SetBoardGrid(this);
     }
 
-    public void SyncGrid(CellView cellView)
+    public void SyncGrid(CellView cellView, bool keepCard = false)
     {
+        if (keepCard && currentCard != null)
+        {
+            SetPower(0); // 卡面数字归零，表达"战力已耗尽"
+            return;
+        }
+
         switch (cellView.State)
         {
             case CellState.OccupiedPlayer:
@@ -75,7 +84,7 @@ public class BoardGrid : MonoBehaviour
         SetBalls(0, owner);
         if (string.IsNullOrEmpty(cardCode))
         {
-            if (currentCard != null) {currentCard.gameObject.SetActive(false);}
+            if (currentCard != null) { Destroy(currentCard.gameObject); currentCard = null; }
             return;
         }
 
@@ -101,7 +110,7 @@ public class BoardGrid : MonoBehaviour
         if (level > 3) return;
 
         _baseLevel = 0;
-        if (currentCard != null) currentCard.gameObject.SetActive(false);
+        if (currentCard != null) { Destroy(currentCard.gameObject); currentCard = null; }
 
         SetBalls(level, owner);
     }
@@ -168,4 +177,8 @@ public class BoardGrid : MonoBehaviour
         var n = Layout[level][index];
         return new Vector3(n.x * LevelSpacing, n.y * LevelHeight, n.z * LevelSpacing);
     }
+
+    public void SetHint(in CellHint h)       => hintView.Apply(h);
+
+    public void ClearHint()                  => hintView.Apply(CellHint.None);
 }

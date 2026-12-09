@@ -55,8 +55,6 @@ public sealed class CardSelect
 
         Current = card;
         Current.Collider.enabled = false;
-    
-        _context.board.RefreshSelectedCard(_context.seat, Current.HandIndex);
         _context.RefreshPlayableFx?.Invoke();
 
         return true;
@@ -64,7 +62,6 @@ public sealed class CardSelect
 
     public void UnSelect()
     {
-        _context.board.RefreshSelectedCard(_context.seat, -1);
         if (Current == null) return;
 
         var card = Current;

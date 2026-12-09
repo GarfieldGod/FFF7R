@@ -10,6 +10,7 @@ public class CardSelector : MonoBehaviour, IGameView
     public List<Card> cards = new List<Card>();
     public SeatAction Action => select.Action;
     public Action<Card> FocusChanged;
+    public Action<(Card card, Int2 pos)> BoardFocusChanged;
 
     [Header("设置")]
     [SerializeField] private CardBoard board;
@@ -34,6 +35,14 @@ public class CardSelector : MonoBehaviour, IGameView
     private bool _hadPreview;
     private Card _lastFocus;
     private List<Card> _canInput = new List<Card>();
+
+    // 棋盘预览
+    private (Card card, Int2 pos) _lastBoardFocus;
+    private Int2 _selectPos = Int2.Unknown;
+    private int  _selectPosFrame = -1;
+    private BoardSnapshot _previewBefore;
+    private BoardSnapshot _previewAfter;
+    private int _hintKey = -1;
 
     public void Start()
     {
@@ -68,13 +77,14 @@ public class CardSelector : MonoBehaviour, IGameView
     {
         _canInput.Clear();
         _lastHand = -1; _lastPos = Int2.Unknown; _hadPreview = false;
+        _hintKey = -1;
 
         if (select.Current != null) { select.Current.Collider.enabled = true; select.Current = null; }
         select.Action = SeatAction.None;
         hover.Current = null;
         if (_lastFocus != null) { _lastFocus = null; FocusChanged?.Invoke(null); }
 
-        if (board != null) { board.ClearPreview(); board.RefreshSelectedCard(seat, -1); }
+        if (board != null) { board.ClearPreview(); board.ClearHint(); }
 
         for (int i = 0; i < cards.Count; i++)
         {
@@ -158,31 +168,41 @@ public class CardSelector : MonoBehaviour, IGameView
             };
 
             select.Tick(ctx, out var pos);
-
-            bool want = select.Current != null && pos != Int2.Unknown;
-            if (!want)
-            {
-                if (_hadPreview) { board.ClearPreview(); _hadPreview = false; }
-                _lastHand = -1; _lastPos = Int2.Unknown;
-                return;
-            }
-
-            bool changed = !_hadPreview || pos != _lastPos || select.Current.HandIndex != _lastHand;
-            if (!changed) return;                       // 目标没变，什么都不做
-
-            var snapshot = _gameQuery.Preview(seat, select.Current.HandIndex, pos);
-            _lastHand = select.Current.HandIndex;
-            _lastPos  = pos;
-
-            if (snapshot == null)
-            {
-                _hadPreview = false;
-                board.ClearPreview();
-                return;
-            }
-            _hadPreview = true;
-            board.ShowPreview(_gameQuery.Preview(seat, _lastHand, pos));
+            TickSelectBoardPreview(pos);
         }
+    }
+
+    void TickSelectBoardPreview(Int2 pos)
+    {
+        _selectPos      = pos;
+        _selectPosFrame = Time.frameCount;
+
+        bool want = select.Current != null && pos != Int2.Unknown;
+        if (!want)
+        {
+            if (_hadPreview) { board.ClearPreview(); _hadPreview = false; }
+            _lastHand = -1; _lastPos = Int2.Unknown;
+            return;
+        }
+
+        bool changed = !_hadPreview || pos != _lastPos || select.Current.HandIndex != _lastHand;
+        if (!changed) return; // 目标没变，什么都不做
+
+        var snapshot = _gameQuery.Preview(seat, select.Current.HandIndex, pos);
+        _lastHand = select.Current.HandIndex;
+        _lastPos  = pos;
+
+        if (!_hadPreview) _previewBefore = _gameQuery.Board;   // 盘面没变才取一次
+        _previewAfter = snapshot;
+
+        if (snapshot == null)
+        {
+            _hadPreview = false;
+            board.ClearPreview();
+            return;
+        }
+        _hadPreview = true;
+        board.ShowPreview(_gameQuery.Preview(seat, _lastHand, pos));
     }
 
     public SeatAction TakeAction()
@@ -276,9 +296,12 @@ public class CardSelector : MonoBehaviour, IGameView
     {
         TickSelect();
     }
+
     public void TurnEnd()
     {
         ClearPlayableFx();
+        if (board != null) board.ClearHint();
+        _hintKey = -1;   // 盘面要变了，下一帧重算
     }
 
     // 非己方回合也Tick的事件
@@ -298,6 +321,68 @@ public class CardSelector : MonoBehaviour, IGameView
 
         layout.Refresh(cards, select.Current, hover.Current, ForwardToCam);
         UpdateFocus();
+        UpdateBoardHover();
+        RefreshHint();
+    }
+
+    void RefreshHint()
+    {
+        // 落点只在 select.Tick 那一帧可信，其余帧一律视为无
+        Int2 pos = _selectPosFrame == Time.frameCount ? _selectPos : Int2.Unknown;
+
+        int mode;  // 0 无 / 1 悬停棋盘卡 / 2 选牌未指格（或预览不可用）/ 3 选牌 + 落点
+        if (select.Current != null)
+        {
+            // 非法格 / 有卡格 / 快照还没到: Preview 会是 null。
+            // 这时不能什么都不做，否则上一格的框会原地冻住。
+            bool previewReady = pos != Int2.Unknown && _hadPreview && _previewAfter != null;
+            mode = previewReady ? 3 : 2;
+        }
+        else if (hover.BoardHover.card != null) mode = 1;
+        else mode = 0;
+    
+        // 计算key是否变化，不变表示上一帧已经计算过，无需重复计算
+        int key = HintKey(mode, select.Current?.HandIndex ?? -1, select.Current, pos);
+        if (key == _hintKey) return;
+        _hintKey = key;
+
+        if (mode == 0) { board.ClearHint(); return; }
+
+        CellHint[][] hints = null;
+        switch (mode)
+        {
+            case 3:
+                hints = CellHintBuilder.BuildPreview(
+                            _previewBefore, _previewAfter, pos,
+                            App.Cards.Get(select.Current.CardCode),
+                            _gameQuery, seat, select.Current.HandIndex);
+                break;
+
+            case 2:
+                hints = CellHintBuilder.BuildPlayable(
+                            _gameQuery.Board, _gameQuery, seat, select.Current.HandIndex);
+                break;
+
+            case 1:
+                var bh = hover.BoardHover;
+                hints = CellHintBuilder.BuildScope(
+                            _gameQuery.Board, bh.pos, App.Cards.Get(bh.card.CardCode));
+                break;
+        }
+
+        if (hints != null) board.ShowHint(hints);
+        else board.ClearHint();
+    }
+
+    // 计算Hint输入指纹，22bit
+    static int HintKey(int mode, int hand, Card card, Int2 pos)
+    {
+        int cardId = card != null ? card.GetInstanceID() & 0xFFF : 0;
+        return (mode & 0x3)                          // bit 0-1
+            | (((hand + 1) & 0x7) << 2)             // bit 2-4：-1..4 → 0..5
+            | ((cardId & 0xFFF) << 5)               // bit 5-16
+            | (((pos.X + 1) & 0x3) << 17)           // bit 17-18：-1..2 → 0..3
+            | (((pos.Y + 1) & 0x7) << 19);          // bit 19-21：-1..4 → 0..5
     }
 
     void UpdateFocus()
@@ -306,6 +391,14 @@ public class CardSelector : MonoBehaviour, IGameView
         if (focus == _lastFocus) return;
         _lastFocus = focus;
         FocusChanged?.Invoke(focus);
+    }
+
+    void UpdateBoardHover()
+    {
+        (Card card, Int2 pos) focus = (select.Current != null || hover.Current != null) ? (null, default) : hover.BoardHover;
+        if (focus == _lastBoardFocus) return;
+        _lastBoardFocus = focus;
+        BoardFocusChanged?.Invoke(focus);
     }
 
     void RefreshPlayableFx()

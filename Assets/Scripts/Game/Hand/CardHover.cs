@@ -27,7 +27,8 @@ public sealed class CardHover
         else
             Current = null;
 
-        if (go.CompareTag("GridInBoard") && go.TryGetComponent<BoardGrid>(out var b) && b.currentCard != null)
+        if (go.CompareTag("GridInBoard") && go.TryGetComponent<BoardGrid>(out var b)
+            && b.currentCard != null && b.currentCard.gameObject.activeSelf)
             BoardHover = (b.currentCard, b.Pos);
         else
             BoardHover = (null, default);

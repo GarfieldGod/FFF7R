@@ -65,6 +65,7 @@ public class CardBoard : MonoBehaviour, IGameView
     {
         if (_gameQuery == null) return;
         ClearPreview();
+        ClearHint();
         BoardSnapshot final = _gameQuery.Board;
 
         // ① 预扫描：Grid 按落子位置分桶。用 Queue，防止同 Pos 出现两次
@@ -132,7 +133,35 @@ public class CardBoard : MonoBehaviour, IGameView
         if (snapshot == null) return;
         if (!_previewing) _previewBase = _gameQuery.Board;
         _previewing = true;
-        UpdateBoard(snapshot);
+
+        BoardSnapshot basis = _previewBase ?? _gameQuery.Board;
+        UpdateBoard(basis);
+        UpdateBoard(snapshot, DeathKeepSet(basis, snapshot));
+    }
+
+    static HashSet<Int2> DeathKeepSet(BoardSnapshot b, BoardSnapshot a)
+    {
+        var keep = new HashSet<Int2>();
+        for (int x = 0; x < b.Height; x++)
+            for (int y = 0; y < b.Width; y++)
+                if (b[x, y].CardCode != null && a[x, y].CardCode == null) keep.Add(new Int2(x, y));
+        return keep;
+    }
+
+    public void ShowHint(CellHint[][] hints)
+    {
+        if (_boardCells == null || hints == null) return;
+        for (int x = 0; x < _boardCells.Count; x++)
+            for (int y = 0; y < _boardCells[x].Count; y++)
+                _boardCells[x][y].SetHint(hints[x][y]);
+    }
+
+    public void ClearHint()
+    {
+        if (_boardCells == null) return;
+        for (int x = 0; x < _boardCells.Count; x++)
+            for (int y = 0; y < _boardCells[x].Count; y++)
+                _boardCells[x][y].ClearHint();
     }
 
     public void ClearPreview()
@@ -146,23 +175,10 @@ public class CardBoard : MonoBehaviour, IGameView
         else if (_gameQuery != null) UpdateBoard(_gameQuery.Board);   // 兜底
     }
 
-    public void RefreshSelectedCard(PlayerSeat seat, int handIndex){
-        if (_gameQuery == null || _boardCells == null) return;
-
-        foreach (var line in _boardCells)
-        {
-            foreach(var cell in line)
-            {
-                bool active = handIndex >= 0 ? _gameQuery.CanPlace(seat, handIndex, cell.Pos, out var _) : false;
-                cell.Anim.SetCardPlayableVFX(active);
-            }
-        }
-    }
-
-    private void UpdateBoard(BoardSnapshot board)
+    private void UpdateBoard(BoardSnapshot board, HashSet<Int2> keep = null)
     {
         if (board == null) return;
-        SyncGrids(board);
+        SyncGrids(board, keep);
         SyncScoreGrids(board);
     }
 
@@ -211,7 +227,7 @@ public class CardBoard : MonoBehaviour, IGameView
         }
     }
 
-    private void SyncGrids(BoardSnapshot board)
+    private void SyncGrids(BoardSnapshot board, HashSet<Int2> keep = null)
     {
         if (board == null) return;
         if (_boardCells == null || _boardCells.Count != board.Height || (_boardCells.Count > 0 && _boardCells[0].Count != board.Width))
@@ -224,7 +240,7 @@ public class CardBoard : MonoBehaviour, IGameView
             for (int y = 0; y < board.Width; y++)
             {
                 CellView cellView = board[x, y];
-                _boardCells[x][y].SyncGrid(cellView);
+                _boardCells[x][y].SyncGrid(cellView, keep != null && keep.Contains(new Int2(x, y)));
             }
         }
     }
