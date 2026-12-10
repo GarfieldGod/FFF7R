@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Unity 忽略以 ~ 结尾的目录；产物对 AssetDatabase 完全不可见 -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj~\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)bin~\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

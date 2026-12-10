@@ -233,12 +233,18 @@ namespace FFF7RCore {
         private bool NotifyLevelChanged(PadGrid padGrid, int before, Buff buff)
         {
             int delta = padGrid.Level - before;
-            CheckFirstBuffed(padGrid);
+            if (delta == 0)
+            {
+                CheckFirstBuffed(padGrid);   // 净变化为 0 时静默，仅维护首次标记
+                return false;
+            }
 
-            if (delta == 0) return false;
-
-            CheckOnBuffed(padGrid, delta);
+            // 1. 先把「这一格变了多少」广播出去，同步结算所有 BuffedNum 类监听者
             InvokeBuffEvent(padGrid, delta, buff.source);
+
+            // 2. 再跑本格自己的反应；它产生的新事件自然排在本次之后
+            CheckFirstBuffed(padGrid);
+            CheckOnBuffed(padGrid, delta);
             return true;
         }
 
