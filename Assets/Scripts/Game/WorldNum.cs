@@ -15,6 +15,8 @@ public class WorldNum : MonoBehaviour
     int _layoutCount = -1;
     int _value = int.MinValue;
     float _signX;
+    
+    public int Value => _value;
 
     public void SetNumber(int value)
     {

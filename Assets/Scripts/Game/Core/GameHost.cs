@@ -50,6 +50,7 @@ public sealed class GameHost : MonoBehaviour
         hud.RequestRestart += RestartMatch;
         hud.RequestQuit += QuitMatch;
         hud.PauseChanged += OnPauseChanged;
+        hud.OnCountLineStart += board.DoLineScoreFx;
         board.Anim = _runtime.Anim;
 
         MatchRequest.Bind(StartMatch);

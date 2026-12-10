@@ -53,7 +53,10 @@ public class ResultPanel : UIPanel
             yield return new WaitForSeconds(1f);
 
             int p = ps[i], r = rs[i];
-            if (p == r) continue;
+            if (p == r) {
+                yield return new WaitForSeconds(2f);
+                continue;
+            }
 
             bool playerWins = p > r;
             if (playerWins) pcs += p;

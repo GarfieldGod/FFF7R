@@ -39,6 +39,8 @@ public class CardBoard : MonoBehaviour, IGameView
     {
         Anim.Clear();
         _gameQuery = gameQuery;
+
+        ResetScoreGrids();
         Resync();
     }
 
@@ -355,5 +357,22 @@ public class CardBoard : MonoBehaviour, IGameView
         col.center = new Vector3(0, 0, 0);
         col.size = new Vector3(sizeX, heightY, sizeZ);
         col.isTrigger = true;
+    }
+
+    public void DoLineScoreFx(int index)
+    {
+        if (_playerScores.Count != _rivalScores.Count) return;
+        if (index >= _playerScores.Count || index < 0) return;
+
+        if (_playerScores[index].Invalid) _playerScores[index].Vanish();
+        if (_rivalScores[index].Invalid) _rivalScores[index].Vanish();
+    }
+
+    void ResetScoreGrids()
+    {
+        if (_playerScores != null)
+            foreach (var g in _playerScores) if (g != null) g.ResetState();
+        if (_rivalScores != null)
+            foreach (var g in _rivalScores) if (g != null) g.ResetState();
     }
 }
