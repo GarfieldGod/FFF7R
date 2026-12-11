@@ -1,0 +1,232 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41416666d63c9fd4ea8f86649f511b02, type: 3}
+  m_Name: SfxBank
+  m_EditorClassIdentifier: 
+  board:
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 982bc1ba1ca57bd4a956ca7c220aa852, type: 3}
+    - {fileID: 8300000, guid: 51658e0bee2fcdb41ad7e16edf02360e, type: 3}
+    - {fileID: 8300000, guid: a1ff5c047cc67bf44aaa518cf1ce0969, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.97, y: 1.03}
+    cooldown: 0
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 495e26970abd8ed4480a454b2bd7ec41, type: 3}
+    - {fileID: 8300000, guid: f0cc8baa7380cc248a18d46a7775cff4, type: 3}
+    - {fileID: 8300000, guid: 4d0e63e0f5974d943b836747648f0c30, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.97, y: 1.03}
+    cooldown: 0
+  - id: 3
+    clips:
+    - {fileID: 8300000, guid: a41d496846059774ebb1a3d73385ff14, type: 3}
+    bus: 0
+    volume: 0.6
+    pitch: {x: 0.97, y: 1.05}
+    cooldown: 0.12
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: b55a2378321197048a348160ec5da00b, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0
+  - id: 5
+    clips:
+    - {fileID: 8300000, guid: 0da910425398ac545a79c67661c926cc, type: 3}
+    bus: 0
+    volume: 0.85
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0
+  - id: 6
+    clips:
+    - {fileID: 8300000, guid: 2ccd482a6fca22d4887aadc4490d908c, type: 3}
+    bus: 0
+    volume: 0.85
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0
+  - id: 7
+    clips:
+    - {fileID: 8300000, guid: c07b3b833bdb6594d82dcac6637616be, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0
+  - id: 8
+    clips:
+    - {fileID: 8300000, guid: 9117fdc9b621b0247aadef3d24d71ef9, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0
+  - id: 9
+    clips:
+    - {fileID: 8300000, guid: c26a0a4c18fff564e913bbefe42ceffe, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.97, y: 1.03}
+    cooldown: 0
+  - id: 10
+    clips:
+    - {fileID: 8300000, guid: c680db221880f314eb6e16506b334f45, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.97, y: 1.03}
+    cooldown: 0.1
+  hand:
+  - id: 11
+    clips:
+    - {fileID: 8300000, guid: a4f3d21ec703ace458d38535769734b0, type: 3}
+    bus: 0
+    volume: 0.7
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.06
+  - id: 12
+    clips:
+    - {fileID: 8300000, guid: da48e88d607966b4a99028b0adc45b66, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.06
+  - id: 13
+    clips:
+    - {fileID: 8300000, guid: 032821ec396d2c7478ce92a1ae1d80cf, type: 3}
+    bus: 0
+    volume: 0.8
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.06
+  - id: 14
+    clips:
+    - {fileID: 8300000, guid: 8141c3070f770524c927e3a212e11b8d, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.97, y: 1.03}
+    cooldown: 0.1
+  mulligan:
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: 85816e157b2133a47aaa278b97ceed45, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.06
+  - id: 16
+    clips:
+    - {fileID: 8300000, guid: d6569e45ffe1663488a869fba59d3b2c, type: 3}
+    bus: 0
+    volume: 0.8
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.06
+  - id: 17
+    clips:
+    - {fileID: 8300000, guid: ae5868fb6d3caef4893bdd699df8e7b1, type: 3}
+    bus: 0
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  ui:
+  - id: 18
+    clips:
+    - {fileID: 8300000, guid: 85816e157b2133a47aaa278b97ceed45, type: 3}
+    bus: 1
+    volume: 0.4
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+  - id: 19
+    clips:
+    - {fileID: 8300000, guid: 8a2c042c1b9d1ce42b9b76fc28dbbae2, type: 3}
+    bus: 1
+    volume: 2
+    pitch: {x: 0.95, y: 1.12}
+    cooldown: 0.055
+  - id: 20
+    clips:
+    - {fileID: 8300000, guid: a3bd4ce87a4de3b48a945a37dd7e8bdd, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 0.98, y: 1.02}
+    cooldown: 0.08
+  - id: 21
+    clips:
+    - {fileID: 8300000, guid: cdfddf31d07008b4abe2188cf4ea6035, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 22
+    clips:
+    - {fileID: 8300000, guid: 60b5276738d1d424ca0573a79bfd5b6d, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 23
+    clips:
+    - {fileID: 8300000, guid: b6e4c58e558d0694fa40ce2f868089c9, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 24
+    clips:
+    - {fileID: 8300000, guid: 3dbf2051335cbf8478255676bc5d439a, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 25
+    clips:
+    - {fileID: 8300000, guid: 44f649969385dc94d86d3e0a58044934, type: 3}
+    bus: 1
+    volume: 1.5
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 26
+    clips:
+    - {fileID: 8300000, guid: 8581fc39b347eb642bcc568879c2ad76, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 27
+    clips:
+    - {fileID: 8300000, guid: 60c609d718957ce44913ad7e59789e39, type: 3}
+    bus: 1
+    volume: 1.5
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 28
+    clips:
+    - {fileID: 8300000, guid: 9645bfb551f09ef4eaa626495ccb2842, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 29
+    clips:
+    - {fileID: 8300000, guid: 0a5faaa3afe96b249b60dbdbb8294159, type: 3}
+    bus: 1
+    volume: 1
+    pitch: {x: 1, y: 1}
+    cooldown: 0
+  - id: 30
+    clips:
+    - {fileID: 8300000, guid: 620a174d2acdec349a0586b70bb1a6f4, type: 3}
+    bus: 1
+    volume: 2.5
+    pitch: {x: 1, y: 1}
+    cooldown: 0
