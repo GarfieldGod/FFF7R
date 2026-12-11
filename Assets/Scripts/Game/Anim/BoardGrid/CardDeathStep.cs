@@ -16,6 +16,8 @@ sealed class CardDeathStep : IAnimStep
     public float HideProgress = 0.66f;
     public float delay = 0.3f;
 
+    public Int2 Pos => _pos;
+
     public CardDeathStep(CardBoard board, Int2 pos, string cardCode, Action onFinished) {
         _board = board;
         _pos = pos;

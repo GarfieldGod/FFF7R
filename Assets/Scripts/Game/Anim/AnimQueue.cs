@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public sealed class AnimQueue : IAnimGate
@@ -7,6 +8,10 @@ public sealed class AnimQueue : IAnimGate
 
     public bool IsBusy => _current != null || _pending.Count != 0;
     public float Speed = 1f;
+    public IAnimStep Current => _current;
+
+    /// <summary>某一步开始播放时触发一次。音频/其他表现层挂在这里，不用去动每个 step。</summary>
+    public Action<IAnimStep> OnStepBegin;
 
     public void Enqueue(IAnimStep step)
     {
@@ -22,6 +27,7 @@ public sealed class AnimQueue : IAnimGate
                 if (_pending.Count == 0) return;
                 _current = _pending.Dequeue();
                 _current.Begin();          // ← 只在轮到时 Begin
+                OnStepBegin?.Invoke(_current);
             }
             if (!_current.Tick(dt * Speed)) return; // 等待当前动画播放完
             _current.Finish();

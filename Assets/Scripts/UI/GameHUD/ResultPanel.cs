@@ -81,6 +81,11 @@ public class ResultPanel : UIPanel
         if (winner == PlayerSeat.None) resultText.text = "DRAW";
         else resultText.text = me == winner ? "WIN" : "LOSE";
 
+        // 只播 UI 版；Fire 版是 3D 模型上的，等模型接进来再挂
+        if (winner == PlayerSeat.None) AudioDirector.I?.ResultDraw();
+        else if (me == winner) AudioDirector.I?.ResultWin();
+        else AudioDirector.I?.ResultLose();
+
         resultText.color = me == winner ? WIN_COLOR : LOSE_COLOR;
     
         if (me == winner) winBg.SetAlpha(1);

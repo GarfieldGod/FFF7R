@@ -48,6 +48,9 @@ public class CardSelector : MonoBehaviour, IGameView
     private int _hintKey = -1;
     private Card _played;
 
+    // 打出卡时 select.UnSelect() 也会走「取消选中」分支，但那一刻已经有落地音了，别再叠一个
+    private bool _suppressHandSound;
+
     public bool Hidden
     {
         get => hidden;
@@ -184,6 +187,9 @@ public class CardSelector : MonoBehaviour, IGameView
         card.Motion.TargetRot   = ForwardToCam;
         card.Motion.TargetScale = Vector3.one * layout.baseScale;
         cards.Add(card);
+
+        // 开局一次发 5 张 → 靠 AudioService 的同 clip 节流合成 1 声
+        if (isLocal) AudioDirector.I?.CardDraw();
     }
 
     // --------------------------------------------------------------------------------------------------------TickSelect
@@ -209,13 +215,27 @@ public class CardSelector : MonoBehaviour, IGameView
                 board = board
             };
 
+            Card prevCurrent = select.Current;
             select.Tick(ctx, out var pos);
             TickSelectBoardPreview(pos);
+
+            // 选中态变化才有声音；同一张卡 hover→select 不会重复播（UpdateFocus 那侧也做了过滤）
+            if (select.Current != prevCurrent)
+            {
+                if (select.Current != null) AudioDirector.I?.HandSelect();
+                else if (!_suppressHandSound) AudioDirector.I?.HandUnselect();
+                _suppressHandSound = false;
+            }
+            else _suppressHandSound = false;      // 没发生转换就清掉，避免压制下一次真的取消
         }
     }
 
     void TickSelectBoardPreview(Int2 pos)
     {
+        // 拖动跨格才响一次。同格每帧都播会糊成一片——OnDrag 是每帧触发的，不能挂在它上面
+        if (pos != _selectPos && pos != Int2.Unknown && select.Current != null)
+            AudioDirector.I?.CardDrag();
+
         _selectPos      = pos;
         _selectPosFrame = Time.frameCount;
 
@@ -255,9 +275,9 @@ public class CardSelector : MonoBehaviour, IGameView
         return a;
     }
 
-    public void OnInputSuccess() { _played = null; select.UnSelect(); }
+    public void OnInputSuccess() { _played = null; _suppressHandSound = true; select.UnSelect(); }
 
-    public void OnInputFailed() { _played = null; }
+    public void OnInputFailed() { _played = null; AudioDirector.I?.InvalidInput(); }
 
     // --------------------------------------------------------------------------------------------------------TickReDispense
     public void TickReDispense()
@@ -435,6 +455,10 @@ public class CardSelector : MonoBehaviour, IGameView
         Card focus = select.Current != null ? select.Current : hover.Current;
         if (focus == _lastFocus) return;
         _lastFocus = focus;
+
+        // 只在「没拿卡」的时候算悬浮音；拿起/放下的声响由 TickSelect 的选中态变化负责
+        if (focus != null && select.Current == null) AudioDirector.I?.HandHover();
+
         FocusChanged?.Invoke(focus);
     }
 

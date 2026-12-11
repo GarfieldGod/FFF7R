@@ -62,26 +62,35 @@ public sealed class GameHost : MonoBehaviour
         if (actualSeed == 0) actualSeed = new System.Random().Next(1, int.MaxValue);
 
         var player = new List<string>();
-        foreach (var code in App.Save.CardDeck(deckIndex))
-        {
-            if (player.Count >= DeckRules.DECK_SIZE) break;
-            if (!App.VerifyCardCode(code))
+        if (m != null) {
+            foreach (var code in App.Save.CardDeck(deckIndex))
             {
-                Debug.LogWarning($"[GameHost] 玩家卡组含无效卡，已跳过：{code}");
-                continue;
+                if (player.Count >= DeckRules.DECK_SIZE) break;
+                if (!App.VerifyCardCode(code))
+                {
+                    Debug.LogWarning($"[GameHost] 玩家卡组含无效卡，已跳过：{code}");
+                    continue;
+                }
+                player.Add(code);
             }
-            player.Add(code);
-        }
-        if (player.Count != DeckRules.DECK_SIZE)
+            if (player.Count != DeckRules.DECK_SIZE)
+            {
+                Debug.LogWarning($"[GameHost] 卡组不可用：有效卡 {player.Count}/{DeckRules.DECK_SIZE}");
+                return null;
+            }
+        } 
+        else
         {
-            Debug.LogWarning($"[GameHost] 卡组不可用：有效卡 {player.Count}/{DeckRules.DECK_SIZE}");
-            return null;
+            player.AddRange(new string[] { "Card048", "Card001", "Card001","Card006", "Card013", "Card026", "Card061" });
         }
 
         // 对手卡组：预置卡过滤 + 限份，不足再用卡库补齐
         var rival = new List<string>();
-        if (m != null) GameFlowUtils.AddPreset(rival, m.rivalPool);
-        GameFlowUtils.EnsurePool(rival, new System.Random(actualSeed), allowAdvanced: m == null ?  true : m.level > 6);
+        if (m != null)
+        {
+            GameFlowUtils.AddPreset(rival, m.rivalPool);
+            GameFlowUtils.EnsurePool(rival, new System.Random(actualSeed), allowAdvanced: m == null ?  true : m.level > 6);
+        }
 
         GameFlowUtils.PreLoadCardAssets(player, rival);
         return new GameSetup(

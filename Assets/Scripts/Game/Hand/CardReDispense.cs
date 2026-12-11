@@ -23,8 +23,10 @@ public sealed class CardReDispense
             if (hit != null && hit.CompareTag("CardInHand") && hit.TryGetComponent(out Card card) && cards.Contains(card)) {
                 if (Selected.Contains(card)) {
                     Selected.Remove(card);
+                    AudioDirector.I?.MulliganCancel();
                 } else {
                     Selected.Add(card);
+                    AudioDirector.I?.MulliganSelect();
                 }
             }
 

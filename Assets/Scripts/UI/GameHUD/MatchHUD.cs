@@ -36,6 +36,8 @@ public class MatchHUD : MonoBehaviour
 
     public void OnMatchStart(IGameQuery q)
     {
+        AudioDirector.I?.StartGame();
+
         gamingPanel.Show();
 
         resultPanel.ResetState();

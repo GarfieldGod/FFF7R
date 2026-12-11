@@ -53,5 +53,11 @@ public class UIInteractable : MonoBehaviour,
 
     protected virtual void OnHover(bool on) { }
     protected virtual void OnPress(bool on) { }
-    protected virtual void OnClicked() => Clicked?.Invoke();
+
+    /// <summary>所有按钮的统一点击出口——UI 音挂这里，一处覆盖全部。</summary>
+    protected virtual void OnClicked()
+    {
+        AudioDirector.I?.UiClick();
+        Clicked?.Invoke();
+    }
 }

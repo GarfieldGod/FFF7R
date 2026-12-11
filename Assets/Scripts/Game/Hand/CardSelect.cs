@@ -107,6 +107,7 @@ public sealed class CardSelect
                 Select(card);
             } else {
                 card.Fx.PlayBanFxOnce();
+                AudioDirector.I?.InvalidInput();     // 和「点棋盘不能放」走的是两条路，这个分支不产生 Action
             }
         }
     }

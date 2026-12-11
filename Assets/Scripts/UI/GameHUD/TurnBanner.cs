@@ -57,6 +57,9 @@ public class TurnBanner : MonoBehaviour
         _seq?.Kill();
         ResetImage();
 
+        // 图片加载完、真正开始展开的这一刻才有声，不是在调用 Show(seat) 时
+        AudioDirector.I?.TurnTip();
+
         _seq = DOTween.Sequence();
 
         // 第一段：淡入 + 展开

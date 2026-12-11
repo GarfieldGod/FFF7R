@@ -15,5 +15,9 @@ public class ReDispensePanel : UIPanel
 
     void OnDestroy() => rDButton.OnClick -= ReDispense;
 
-    void ReDispense(TriggerButton btn) => ReDispenseRequested?.Invoke();
+    void ReDispense(TriggerButton btn)
+    {
+        AudioDirector.I?.MulliganFinish();
+        ReDispenseRequested?.Invoke();
+    }
 }

@@ -21,6 +21,9 @@ public class PowerNumDisplay : MonoBehaviour
     public Ease animEase = Ease.OutQuad;
     public event Action OnAnimeEnd;
 
+    /// <summary>滚动动画中整数位每变一次触发（不含直接 SetNumber 的瞬时值）。结算的数字跳动音靠它。</summary>
+    public event Action<int> OnValueChanged;
+
     readonly List<Image> _digits = new List<Image>();
     int   _layoutCount = -1;
     int   _target;
@@ -47,7 +50,14 @@ public class PowerNumDisplay : MonoBehaviour
 
         _tween = DOTween.To(
             () => _shown, // 起点 = 当前显示值
-            x => { _shown = x; Render(Mathf.RoundToInt(x)); },
+            x =>
+            {
+                int prev = Mathf.RoundToInt(_shown);
+                _shown = x;
+                int now = Mathf.RoundToInt(x);
+                if (now != prev) OnValueChanged?.Invoke(now);
+                Render(now);
+            },
             (float)value, // 终点
             animDuration
         ).SetEase(animEase).SetLink(gameObject).OnComplete(() => OnAnimeEnd?.Invoke());

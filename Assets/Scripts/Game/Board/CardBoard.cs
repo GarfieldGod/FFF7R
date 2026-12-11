@@ -364,8 +364,11 @@ public class CardBoard : MonoBehaviour, IGameView
         if (_playerScores.Count != _rivalScores.Count) return;
         if (index >= _playerScores.Count || index < 0) return;
 
-        if (_playerScores[index].Invalid) _playerScores[index].Vanish();
-        if (_rivalScores[index].Invalid) _rivalScores[index].Vanish();
+        // 一行只响一次：两边同时消失也只播一下
+        bool vanished = false;
+        if (_playerScores[index].Invalid) { _playerScores[index].Vanish(); vanished = true; }
+        if (_rivalScores[index].Invalid)  { _rivalScores[index].Vanish();  vanished = true; }
+        if (vanished) AudioDirector.I?.ScoreVanish();
     }
 
     void ResetScoreGrids()

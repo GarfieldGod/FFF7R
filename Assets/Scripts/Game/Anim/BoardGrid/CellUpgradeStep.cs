@@ -12,6 +12,9 @@ sealed class CellUpgradeStep : IAnimStep
     float _duration = 0;
     float _t;
 
+    /// <summary>本步涉及的所有格。一次可能 1~3 个，所以播声音时整步只取一次，别逐格播。</summary>
+    public IReadOnlyList<CellDelta> Cells => _deltas;
+
     public CellUpgradeStep(CardBoard board, IReadOnlyList<CellDelta> deltas, Action onBegin) {
         _board = board;
         _deltas = deltas;

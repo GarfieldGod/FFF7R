@@ -93,5 +93,9 @@ public class PassTurnButton : MonoBehaviour
         HideTip();
     }
 
-    void OnButtonClick() => OnClick?.Invoke();
+    void OnButtonClick()
+    {
+        AudioDirector.I?.Pass();
+        OnClick?.Invoke();
+    }
 }

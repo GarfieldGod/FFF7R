@@ -15,6 +15,12 @@ sealed class CardPlacedStep : IAnimStep
     float _t;
     bool _vfxPlayed = false;
 
+    /// <summary>卡落到格面那一帧触发（和 CardPlaceVFX 同帧）。不要用 Begin——那时卡还在天上飞。</summary>
+    public event Action Landed;
+
+    public Int2 Pos => _pos;
+    public PlayerSeat Owner => _owner;
+
     public CardPlacedStep(CardBoard board, Int2 pos, string card, PlayerSeat owner, Action onBegin) {
         _card = card;
         _onBegin = onBegin;
@@ -34,7 +40,12 @@ sealed class CardPlacedStep : IAnimStep
         if (_board == null) return true;
         _t += dt;
         _anim.CardPlaceFlight(_t);
-        if (!_vfxPlayed && _t >= _anim.FlightDuration) { _vfxPlayed = true; _anim.CardPlaceVFX(); }
+        if (!_vfxPlayed && _t >= _anim.FlightDuration)
+        {
+            _vfxPlayed = true;
+            _anim.CardPlaceVFX();
+            Landed?.Invoke();
+        }
         return _t >= _anim.FlightDuration + _anim.PlaceVfxDuration * 0.01f;
     }
 

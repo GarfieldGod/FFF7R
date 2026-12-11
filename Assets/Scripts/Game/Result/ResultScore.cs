@@ -17,8 +17,21 @@ public class ResultScore : MonoBehaviour
 
     public event Action OnScoreSet;
 
-    void Awake() { pulseDuration = _score.animDuration / pulseTimes; _score.OnAnimeEnd += OnScoreOK; }
-    void OnDestroy() => _score.OnAnimeEnd -= OnScoreOK;
+    void Awake()
+    {
+        pulseDuration = _score.animDuration / pulseTimes;
+        _score.OnAnimeEnd += OnScoreOK;
+        _score.OnValueChanged += OnValueTick;
+    }
+
+    void OnDestroy()
+    {
+        _score.OnAnimeEnd -= OnScoreOK;
+        _score.OnValueChanged -= OnValueTick;
+    }
+
+    /// <summary>滚动中每跳一个数响一下；密度由 SfxBank 里 ScoreTick 的 cooldown 压住。</summary>
+    void OnValueTick(int value) => AudioDirector.I?.ScoreTick();
 
     void Start() => _score.SetNumber(0, false);
 

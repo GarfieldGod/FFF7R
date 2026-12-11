@@ -12,6 +12,11 @@ sealed class CardUpgradeStep : IAnimStep
     float _duration = 0;
     float _t;
 
+    public Int2 Pos => _pos;
+
+    /// <summary>本次战力变化量。>0 强化、&lt;0 弱化、0 静默（不播任何音）。</summary>
+    public int Value => _value;
+
     public CardUpgradeStep(CardBoard board, Int2 pos, int value, Action onFinished) {
         _board = board;
         _pos = pos;
