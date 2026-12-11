@@ -82,8 +82,11 @@ public sealed class AudioService : MonoBehaviour
 
         if (IsThrottled(clip, cooldown)) return; // cd中
 
-        AudioSource src = _pool[_cursor];
-        _cursor = (_cursor + 1) % _pool.Length;
+        // 暂停中不要占用 source：连属性都别改，否则解冻后会把没播出来的那一条接着播
+        // （节流表上面已经更新过，所以不会在解冻瞬间连响）
+        if (_paused) return;
+
+        AudioSource src = Rent();
 
         src.Stop();
         src.clip = clip;
@@ -108,8 +111,41 @@ public sealed class AudioService : MonoBehaviour
             src.panStereo = Mathf.Clamp(pan, -1f, 1f);
         }
 
-        if (_paused) return;                     // 暂停中也要更新节流表，否则解冻瞬间连响
         src.Play();
+    }
+
+    /// <summary>
+    /// 借一个 source。两级策略，避免「20 个都在响 → 直接抢 _cursor 那条」把长音砍掉：
+    ///   ① 从 _cursor 往后找第一个空闲的（公平轮转，不会总用同一条）
+    ///   ② 全在响 → 抢「离播完最近」的那条，损失最小
+    /// 20 条同时响的场景只有连锁 buff 的极端情况，正常一局最多 5~6 条。
+    /// </summary>
+    private AudioSource Rent()
+    {
+        AudioSource fallback = null;
+        float bestRemain = float.MaxValue;
+
+        for (int i = 0; i < _pool.Length; i++)
+        {
+            int k = (_cursor + i) % _pool.Length;
+            AudioSource s = _pool[k];
+            if (s == null) continue;
+
+            if (!s.isPlaying)
+            {
+                _cursor = (k + 1) % _pool.Length;
+                return s;
+            }
+
+            float remain = s.clip != null ? s.clip.length - s.time : 0f;
+            if (remain < bestRemain)
+            {
+                bestRemain = remain;
+                fallback = s;
+            }
+        }
+
+        return fallback != null ? fallback : _pool[_cursor];
     }
 
     // 是否处于cd状态

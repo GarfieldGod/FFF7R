@@ -12,6 +12,9 @@ public static class UIUtils
         if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
         else
         {
+            // 立即赋值必须同时杀掉在跑的补间：否则上一次 DOFade 会在下一帧把它顶回去
+            // （结算面板「重置了又自己淡回来」就是这么来的）
+            target.DOKill();
             var c = target.color;
             c.a = a;
             target.color = c;
@@ -23,7 +26,7 @@ public static class UIUtils
         if (target == null) return;
 
         if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
-        else target.alpha = a;
+        else { target.DOKill(); target.alpha = a; }
     }
 
     public static void SetAlpha(this CanvasGroup target, float a, float duration = 0)
@@ -31,7 +34,7 @@ public static class UIUtils
         if (target == null) return;
 
         if (duration > 0) { target.DOKill(); target.DOFade(a, duration).SetLink(target.gameObject); }
-        else target.alpha = a;
+        else { target.DOKill(); target.alpha = a; }
     }
 
     public static void SetColor(this TMP_Text target, Color targetColor, float duration = 0)

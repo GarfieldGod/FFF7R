@@ -61,6 +61,17 @@ public class ScoreGrid : MonoBehaviour
     public void ResetState()
     {
         scoreRoot.SetActive(true);
+
+        // 特效必须一起归零，否则它是「一次性」的：
+        // 覆盖阶段把目标 SpriteRenderer 全 enabled=false，且播完**不自动恢复**；
+        // _covered 一旦为 true，SweepTargets 每 4 帧会把它们再关一遍，
+        // 表现就是「消失过的分数格下一局再也回不来」。
+        if (vanishFX != null)
+        {
+            vanishFX.RestoreTargets();   // 先按 _baseOn 放回来（_covered=false 时也强制恢复）
+            vanishFX.SetProgress(0f);    // 再清进度：清掉灰壳、停掉还在跑的那一次
+        }
+
         Invalid = true;
     }
 }

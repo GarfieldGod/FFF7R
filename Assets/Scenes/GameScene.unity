@@ -4465,6 +4465,77 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &938368786
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 938368788}
+  - component: {fileID: 938368787}
+  m_Layer: 0
+  m_Name: BgmPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &938368787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938368786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfbc29dc8103cb9409bd686c6b51f2a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bgmGroup: {fileID: 5753109717600605555, guid: e2becf21861f9e54db356a6bc21b6d94, type: 2}
+  sets:
+  - id: 1
+    tracks:
+    - {fileID: 8300000, guid: 05ea980a816aecb48ba60046beec088e, type: 3}
+    loop: 1
+  - id: 2
+    tracks:
+    - {fileID: 8300000, guid: 69e36cd0cf7736b4ca5eceb7f23088d4, type: 3}
+    - {fileID: 8300000, guid: 9e9bc7ffb27fd6543b352b279d330f4f, type: 3}
+    - {fileID: 8300000, guid: 77db20d36855b074fa0b694d120af265, type: 3}
+    loop: 1
+  - id: 3
+    tracks:
+    - {fileID: 8300000, guid: 11241c4312144b3468b1661fe00e2a13, type: 3}
+    loop: 0
+  - id: 4
+    tracks:
+    - {fileID: 8300000, guid: dbd0d87177e9cec4db9e0c0d2cad6b69, type: 3}
+    loop: 0
+  - id: 5
+    tracks:
+    - {fileID: 8300000, guid: 4de133671660cd84ebb819c8b2f1b510, type: 3}
+    loop: 0
+  volume: 0.6
+  crossfade: 0.8
+  stopFade: 0.4
+--- !u!4 &938368788
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938368786}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.6937828, y: 8.783521, z: 5.0703483}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &960204975
 GameObject:
   m_ObjectHideFlags: 0
@@ -8275,3 +8346,4 @@ SceneRoots:
   - {fileID: 206450440}
   - {fileID: 2019333347}
   - {fileID: 925451053}
+  - {fileID: 938368788}

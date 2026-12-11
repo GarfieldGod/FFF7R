@@ -89,6 +89,10 @@ public class MatchFlow : MonoBehaviour
     public void ExitMatch(bool cancel = false)
     {
         if (_busy) return;
+
+        // 离开对局清理bgm
+        BgmPlayer.I?.Stop(fadeTime);
+
         _coExit = StartCoroutine(ExitRoutine(cancel));
     }
 

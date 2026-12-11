@@ -27,6 +27,10 @@ public class ResultPanel : UIPanel
     private static readonly Color WIN_COLOR= new Color(241/255f, 193/255f, 92/255f);
     private static readonly Color LOSE_COLOR= new Color(177/255f, 180/255f, 177/255f);
 
+    /// <summary>结算面板淡入时长。按钮要等它走完才亮——否则面板还在淡入就能点重开，
+    /// 重置和那条 DOFade 撞在一起（虽然 ResetState 现在会 DOKill，但手感也不该这样）。</summary>
+    private const float ResultFadeIn = 1f;
+
     public event Action OnCountScoreStart;
     public event Action OnCountScoreComplete;
     public event Action<int> OnCountLineStart;
@@ -73,6 +77,10 @@ public class ResultPanel : UIPanel
         }
 
         ShowResult(q.State.Winner);
+
+        // 面板淡入完再放按钮：否则「面板还在出现」就能点重开/返回，手感像点空
+        yield return new WaitForSeconds(ResultFadeIn);
+
         OnCountScoreComplete?.Invoke();
     }
 
@@ -82,16 +90,29 @@ public class ResultPanel : UIPanel
         else resultText.text = me == winner ? "WIN" : "LOSE";
 
         // 只播 UI 版；Fire 版是 3D 模型上的，等模型接进来再挂
-        if (winner == PlayerSeat.None) AudioDirector.I?.ResultDraw();
-        else if (me == winner) AudioDirector.I?.ResultWin();
-        else AudioDirector.I?.ResultLose();
+        // BGM 同步切到结算曲（Combat → Result 交叉淡化 0.8s；Result 组 loop=false，播完淡出停）
+        if (winner == PlayerSeat.None)
+        {
+            AudioDirector.I?.ResultDraw();
+            BgmPlayer.I?.Play(BgmId.ResultDraw);
+        }
+        else if (me == winner)
+        {
+            AudioDirector.I?.ResultWin();
+            BgmPlayer.I?.Play(BgmId.ResultWin);
+        }
+        else
+        {
+            AudioDirector.I?.ResultLose();
+            BgmPlayer.I?.Play(BgmId.ResultLose);
+        }
 
         resultText.color = me == winner ? WIN_COLOR : LOSE_COLOR;
     
         if (me == winner) winBg.SetAlpha(1);
         else loseBg.SetAlpha(1);
 
-        resultLayer.SetAlpha(1, 1);
+        resultLayer.SetAlpha(1, ResultFadeIn);
         resultLayer.SetInteractable(true);
         Debug.Log("Winner: " + winner);
     }

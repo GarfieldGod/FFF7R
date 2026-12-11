@@ -30,6 +30,11 @@ public class MatchHUD : MonoBehaviour
 
     public void OnStageChanged(MatchStatus state)
     {
+        // 准备阶段（确认卡组 → 重抽）播 Menu；重抽提交进 Gaming 才切对局三首循环。
+        // 注意 OnMatchStart 是 MatchStarted 事件、发生在进入 Gaming 之后，不能拿来判准备阶段。
+        if (state == MatchStatus.ReDispense) BgmPlayer.I?.Play(BgmId.Prepare);
+        else if (state == MatchStatus.Gaming) BgmPlayer.I?.Play(BgmId.Combat);
+
         if (state == MatchStatus.ReDispense) reDispensePanel.Show();
         else reDispensePanel.Hide();
     }
